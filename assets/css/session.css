@@ -5,22 +5,11 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body.mkp { margin: 0; background: #fff; color: var(--mk-ink); font: 400 17px/1.55 var(--mk-font); -webkit-font-smoothing: antialiased; }
 .mkp a { color: inherit; }
 .mkp img { display: block; max-width: 100%; }
-.mkp-wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+.mkp-wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
 @media (min-width: 768px) { .mkp-wrap { padding: 0 32px; } }
 .mkp :focus-visible { outline: 3px solid var(--mk-green); outline-offset: 3px; border-radius: 8px; }
-.mkp-skip { position: absolute; left: -999px; top: 8px; background: var(--mk-ink); color: #fff !important; padding: 12px 16px; border-radius: 12px; z-index: 10; }
+.mkp-skip { position: absolute; left: -999px; top: 8px; background: var(--mk-ink); color: #fff !important; padding: 12px 16px; border-radius: 12px; z-index: 100; }
 .mkp-skip:focus { left: 8px; }
-
-/* Header: visible navigation, no hamburger */
-.mkp-header { position: sticky; top: 0; z-index: 5; background: rgba(255,255,255,.86); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid var(--mk-line); }
-.mkp-header-in { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-.mkp-brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font: 700 18px/1 var(--mk-font); letter-spacing: -0.01em; white-space: nowrap; }
-.mkp-brand img { width: 34px; height: 34px; }
-.mkp-nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; margin-right: -10px; }
-.mkp-nav::-webkit-scrollbar { display: none; }
-.mkp-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font: 500 16px/1 var(--mk-font); text-decoration: none; color: var(--mk-ink); border-radius: 10px; white-space: nowrap; }
-.mkp-nav a:hover { background: var(--mk-panel); }
-@media (max-width: 420px) { .mkp-brand span { display: none; } .mkp-nav .nav-hide-sm { display: none; } }
 
 /* Intro */
 .mkp-back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 12px; font: 500 16px/1 var(--mk-font); color: var(--mk-mute) !important; text-decoration: none; }

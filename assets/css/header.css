@@ -1,0 +1,82 @@
+/* MK Chess site header, shared by the homepage and the session pages.
+   Logo + name on the left, the main tasks as visible links, everything else under a labelled Menu.
+   It stays at the top while you scroll; on phones it slides away as you scroll down and comes back when you scroll up. */
+
+.mkh-host { position: sticky; top: 0; z-index: 60; transition: top .32s cubic-bezier(.2, .8, .2, 1); }
+.mkh-host.mkh-up { top: -72px; }
+/* Clip rather than hide overflow: "hidden" turns these into scroll boxes, which stops the header sticking.
+   Carrd's own header rows (homepage) are replaced by this header. */
+body { overflow-x: clip !important; }
+.site-wrapper { overflow: clip; }
+#header.mkh-host > .container-component { display: none !important; }
+#footer > #sidebar, #footer > #sidebar2 { display: none !important; }   /* the old slide-out menus: unused, and their links were invisible tab stops */
+
+.mkh { --mkh-h: 56px; --mkh-pad: 16px; position: relative; isolation: isolate; color: var(--mk-ink);
+  font-family: var(--mk-font); -webkit-font-smoothing: antialiased; text-align: left; }
+.mkh::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(255, 255, 255, .92);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0); transition: box-shadow .2s ease; }
+.mkh-scrolled .mkh::before, .mkh-open .mkh::before { box-shadow: 0 1px 0 var(--mk-line); }
+.mkh *, .mkh *::before, .mkh *::after { box-sizing: border-box; }
+
+.mkh-bar { display: flex; align-items: center; height: var(--mkh-h); padding: 0 var(--mkh-pad); }
+.mkh-brand { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; margin-right: auto; padding-right: 8px;
+  color: var(--mk-ink) !important; text-decoration: none !important; font: 700 18px/1 var(--mk-font); letter-spacing: -0.02em; white-space: nowrap; }
+.mkh-brand img { display: block; width: 32px; height: 32px; }
+
+.mkh-nav { display: flex; align-items: center; gap: 2px; }
+.mkh-nav a { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; border-radius: 10px;
+  color: var(--mk-ink) !important; text-decoration: none !important; font: 500 16px/1 var(--mk-font); letter-spacing: 0; white-space: nowrap;
+  transition: background-color .15s ease; }
+.mkh-nav a:hover { background: var(--mk-panel); }
+.mkh-nav a[aria-current]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 7px; height: 2px; border-radius: 2px; background: var(--mk-green); }
+
+.mkh-btn { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; margin: 0 0 0 4px;
+  padding: 0 14px 0 11px; border: 1px solid var(--mk-line); border-radius: 999px; background: #fff; color: var(--mk-ink);
+  font: 500 16px/1 var(--mk-font); letter-spacing: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: border-color .15s ease; }
+.mkh-btn:hover { border-color: #c7c7cc; }
+.mkh-ico { display: block; width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.mkh-btn .mkh-x, .mkh-open .mkh-btn .mkh-bars { display: none; }
+.mkh-open .mkh-btn .mkh-x { display: block; }
+.mkh a:focus-visible, .mkh-btn:focus-visible { outline: 2px solid var(--mk-ink); outline-offset: 2px; }
+
+.mkh-md, .mkh-lg { display: none !important; }
+
+/* Menu: a full-screen sheet on phones and tablets, a panel under the header on desktop. */
+.mkh-panel { position: fixed; top: var(--mkh-h); left: 0; right: 0; bottom: 0; z-index: 2; overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; box-shadow: inset 0 1px 0 var(--mk-line); opacity: 0; transform: translateY(-8px);
+  transition: opacity .2s ease, transform .2s ease; }
+.mkh-panel[hidden] { display: none !important; }
+.mkh-panel.is-open { opacity: 1; transform: none; }
+.mkh-panel-in { display: grid; gap: 28px; padding: 20px var(--mkh-pad) calc(48px + env(safe-area-inset-bottom)); }
+.mkh-gh { margin: 0 0 4px; font: 600 13px/1.3 var(--mk-font); letter-spacing: .06em; text-transform: uppercase; color: var(--mk-mute); }
+.mkh-group ul { list-style: none; margin: 0; padding: 0; }
+.mkh-group a { display: flex; flex-direction: column; justify-content: center; min-height: 48px; padding: 6px 0;
+  color: var(--mk-ink) !important; text-decoration: none !important; font: 600 20px/1.25 var(--mk-font); letter-spacing: -0.01em; }
+.mkh-group a small { display: block; margin-top: 2px; font: 400 16px/1.3 var(--mk-font); letter-spacing: 0; color: var(--mk-mute); }
+.mkh-group a:hover, .mkh-group a[aria-current] { color: var(--mk-green-ink) !important; }
+.mkh-scrim { position: fixed; inset: 0; z-index: -2; background: rgba(0, 0, 0, .2); opacity: 0; pointer-events: none; transition: opacity .2s ease; }
+html.mkh-lock { overflow: hidden !important; }      /* lock the page behind the menu (root only, so the header keeps sticking) */
+
+@media (min-width: 600px) {
+  .mkh-md { display: inline-flex !important; }
+  .mkh-panel-in { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+}
+@media (min-width: 768px) {
+  .mkh { --mkh-h: 64px; --mkh-pad: 32px; }
+}
+@media (min-width: 900px) {
+  .mkh-lg { display: inline-flex !important; }
+  .mkh-nav { position: absolute; left: 50%; transform: translateX(-50%); }
+  .mkh-panel { position: absolute; top: 100%; bottom: auto; max-height: calc(100vh - var(--mkh-h)); transform: translateY(-6px);
+    box-shadow: inset 0 1px 0 var(--mk-line), 0 30px 60px -20px rgba(0, 0, 0, .22); }
+  .mkh-panel-in { grid-template-columns: 1.35fr 1fr 1fr; column-gap: 48px; max-width: 1080px; margin: 0 auto; padding: 32px var(--mkh-pad) 40px; }
+  .mkh-group a { min-height: 44px; font-size: 17px; font-weight: 500; }
+  .mkh-open .mkh-scrim { opacity: 1; pointer-events: auto; }
+}
+@media (max-width: 359px) {
+  .mkh-nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mkh-host, .mkh::before, .mkh-panel, .mkh-scrim { transition: none !important; }
+}
