@@ -424,6 +424,6 @@
 .cm-chessboard .markers .marker.marker-bevel { stroke: #1b2b12; stroke-width: 3.5px; opacity: .22; }
 .cm-chessboard .keyboard-focus-indicator .keyboard-focus { stroke: #1d1d1f; stroke-width: 3px; }
 .cm-chessboard .keyboard-focus-indicator .keyboard-from-square { fill: rgba(244, 230, 79, .45); stroke: #1d1d1f; }
-.cm-chessboard svg:focus { outline: none; }
+svg.cm-chessboard:focus, .cm-chessboard svg:focus { outline: none; }
 /* the square-by-square keyboard cursor only shows when the board is used with a keyboard */
-.cm-chessboard svg:not(:focus-visible) .keyboard-focus-indicator { display: none; }
+svg.cm-chessboard:not(:focus-visible) .keyboard-focus-indicator, .cm-chessboard svg:not(:focus-visible) .keyboard-focus-indicator { display: none; }
