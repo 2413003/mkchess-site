@@ -138,6 +138,8 @@
       });
     }
     out.sort(function (a, b) { return a.date - b.date || a.session.start.localeCompare(b.session.start); });
+    var now = Date.now();   // a session that finished earlier today is no longer upcoming
+    out = out.filter(function (o) { return o.date > t0 || times(o).end.getTime() > now; });
     if (opts.includeCancelled === false) out = out.filter(function (o) { return !o.cancelled; });
     return out.slice(0, count);
   }
@@ -161,6 +163,23 @@
     return d.getUTCFullYear() + pad(d.getUTCMonth() + 1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
   }
 
+  function times(o) { return { start: new Date(iso(o, 'start')), end: new Date(iso(o, 'end')) }; }
+
+  // Live countdown: {state: 'later'|'soon'|'now'|'ended', text}. "Starts in 2 days 4 hours", "On now", ...
+  function countdown(o, now) {
+    now = now || new Date();
+    var t = times(o);
+    if (now >= t.end) return { state: 'ended', text: '' };
+    if (now >= t.start) return { state: 'now', text: 'On now', until: clock(o.session.end) };
+    var mins = Math.ceil((t.start - now) / 60000), hours = Math.floor(mins / 60), days = Math.floor(hours / 24);
+    function n(x, w) { return x + ' ' + w + (x === 1 ? '' : 's'); }
+    var text = days >= 7 ? n(days, 'day')
+      : days >= 1 ? n(days, 'day') + (hours % 24 ? ' ' + n(hours % 24, 'hour') : '')
+      : hours >= 1 ? n(hours, 'hour') + (mins % 60 ? ' ' + n(mins % 60, 'min') : '')
+      : n(mins, 'minute');
+    return { state: days >= 1 ? 'later' : 'soon', text: 'Starts in ' + text };
+  }
+
   // ---------- formatting ----------
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
   var DAYS_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
@@ -174,6 +193,7 @@
 
   window.MKC = {
     SESSIONS: SESSIONS, upcoming: upcoming, next: next, iso: iso, utcStamp: utcStamp,
-    DAYS: DAYS, DAYS_LONG: DAYS_LONG, MONTHS: MONTHS, timeRange: timeRange, dateKey: key
+    DAYS: DAYS, DAYS_LONG: DAYS_LONG, MONTHS: MONTHS, timeRange: timeRange, dateKey: key,
+    times: times, countdown: countdown, clock: clock
   };
 })();

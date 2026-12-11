@@ -1,0 +1,15 @@
+{
+  "name": "mkchess-puzzle",
+  "private": true,
+  "type": "module",
+  "description": "Source for assets/js/puzzle.js (puzzle of the day). Not needed to run the site.",
+  "scripts": {
+    "build": "node build.mjs",
+    "classics": "node make_classics.mjs"
+  },
+  "devDependencies": {
+    "chess.js": "1.4.0",
+    "cm-chessboard": "8.15.8",
+    "esbuild": "0.28.2"
+  }
+}
