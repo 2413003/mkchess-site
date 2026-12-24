@@ -17,13 +17,13 @@
     { key: 'bletchley', date: 'first-wednesday-date-abbreviated1', time: 'text116', img: 'image78', title: 'text80' },
     { key: 'badminton', date: 'second-thursday-date-abbreviated1', time: 'text132', img: 'image79', title: 'text114', thurs: true }
   ];
-  // Session pages: the date line at the top. A weekly session has no date line,
-  // so its notice (only shown when the next one is cancelled) goes after `after`.
+  // Session pages: the date line at the top shows the next session that is on. A weekly
+  // session has no date line, so its note (only there when a date is cancelled) goes after `after`.
   var PAGES = [
     { key: 'learn', date: 'last-friday-date' },
-    { key: 'bletchley', date: 'first-wednesday-date1', left: true },     // this page's text is left-aligned
+    { key: 'bletchley', date: 'first-wednesday-date1' },
     { key: 'badminton', date: 'second-thursday-date2' },
-    { key: 'lionsun', after: 'text242' }
+    { key: 'lionsun', after: 'text242', center: true }
   ];
 
   var ABBR = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -53,9 +53,9 @@
   }
   function show(b) { tipFor = b; tipEl().textContent = b.getAttribute('data-why'); place(); tip.classList.add('is-visible'); }
   function hide() { tipFor = null; if (tip) tip.classList.remove('is-visible'); }
-  function infoButton(cls, reason, label) {
+  function infoButton(cls, reason) {
     var b = d.createElement('button');
-    b.type = 'button'; b.className = cls; if (label) b.textContent = label;
+    b.type = 'button'; b.className = cls;
     b.setAttribute('data-why', reason);
     b.setAttribute('aria-label', 'Cancellation reason: ' + reason);
     b.addEventListener('mouseenter', function () { show(b); });
@@ -98,29 +98,34 @@
   }
 
   // ---------- session pages ----------
+  // "24 and 31 December", "31 December and 7 January", "17, 24 and 31 December"
+  function datesText(list) {
+    var parts = list.map(function (o, i) {
+      var last = i === list.length - 1 || list[i + 1].date.getMonth() !== o.date.getMonth();
+      return o.date.getDate() + (last ? ' ' + MKC.MONTHS[o.date.getMonth()] : '');
+    });
+    return parts.length < 2 ? parts[0] : parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1];
+  }
+  // The date line keeps its usual look and shows the next session that is on. If dates before
+  // it are cancelled, one small line under it says which: "25 December cancelled · Christmas Day".
   function page(p) {
-    var o = MKC.next(p.key), line = p.date ? d.getElementById(p.date) : null, anchor = line || d.getElementById(p.after);
+    var list = MKC.upcoming({ keys: [p.key], count: 12 }), i = 0, off = [];
+    while (i < list.length && list[i].cancelled) off.push(list[i++]);
+    var nx = list[i] || null, line = p.date ? d.getElementById(p.date) : null, anchor = line || d.getElementById(p.after);
     if (!anchor) return;
-    var st = stateOf(o);
+    var st = stateOf(nx) + '>' + off.map(stateOf).join(',');
     if (p.state === st) return;
     p.state = st;
-    if (p.block && p.block.parentNode) p.block.parentNode.removeChild(p.block);
-    p.block = null;
-    if (line) { line.style.display = ''; line.textContent = o && !o.cancelled ? longDate(o.date, true) : ''; }
-    if (!o || !o.cancelled) return;
-
-    // Cancelled: the date struck through, CANCELLED with its reason, then the next date that is on.
-    var nx = MKC.next(p.key, false), r = why(o.reason), b = d.createElement('div'), old = d.createElement('div'),
-      mid = d.createElement('div'), row = d.createElement('div'), word = d.createElement('span');
-    b.className = 'mk-cancel-block' + (p.left ? ' mk-left' : '');
-    old.className = 'mk-old-date'; old.textContent = longDate(o.date, false);
-    row.className = 'mk-cancel-row'; word.textContent = 'CANCELLED'; row.appendChild(word);
-    if (r) row.appendChild(infoButton('mk-cancel-info', r, 'i'));
-    mid.appendChild(row); b.appendChild(old); b.appendChild(mid);
-    if (nx) { var nd = d.createElement('div'); nd.className = 'mk-next-date'; nd.textContent = longDate(nx.date, true); b.appendChild(nd); }
-    if (line) line.style.display = 'none';
-    anchor.parentNode.insertBefore(b, anchor.nextSibling);
-    p.block = b;
+    if (p.note && p.note.parentNode) p.note.parentNode.removeChild(p.note);
+    p.note = null;
+    if (line) line.textContent = nx ? longDate(nx.date, true) : '';
+    if (!off.length) return;
+    var n = d.createElement('p'), r = off.length === 1 ? off[0].reason : '';
+    n.className = 'mk-note' + (p.center ? ' mk-center' : '');
+    n.textContent = datesText(off) + ' cancelled';
+    if (r && !/^cancelled$/i.test(r)) { var why2 = d.createElement('span'); why2.textContent = ' \u00b7 ' + r; n.appendChild(why2); }
+    anchor.parentNode.insertBefore(n, anchor.nextSibling);
+    p.note = n;
   }
 
   function apply() {
