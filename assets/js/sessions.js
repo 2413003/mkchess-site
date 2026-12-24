@@ -7,6 +7,9 @@
     '2027-02-11|badminton': 'Venue closed',
   Session keys: learn, bletchley, badminton, lionsun, sunday.
   (Rules match the MK Chess calendar app.)
+
+  After any change here, run  node tools/make-feed.mjs  and publish calendar.ics with it.
+  That file is the feed people add to their own calendar, and it is written from this one.
 */
 (function () {
   'use strict';

@@ -1,0 +1,2066 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//MK Chess//Sessions//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:MK Chess
+NAME:MK Chess
+X-WR-CALDESC:Chess sessions in Milton Keynes. https://mkchess.co.uk/
+DESCRIPTION:Chess sessions in Milton Keynes. https://mkchess.co.uk/
+X-WR-TIMEZONE:Europe/London
+REFRESH-INTERVAL;VALUE=DURATION:PT12H
+X-PUBLISHED-TTL:PT12H
+BEGIN:VEVENT
+UID:learn-2026-12-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20261225T180000Z
+DTEND:20261225T193000Z
+SUMMARY:Cancelled: Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Cancelled · Christmas Day\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2026-12-31@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20261231T180000Z
+DTEND:20261231T200000Z
+SUMMARY:Cancelled: Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:Cancelled · New Year's Eve\nhttps://mkchess.co.uk/lion-and-sun
+ /
+URL:https://mkchess.co.uk/lion-and-sun/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-01-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270106T180000Z
+DTEND:20270106T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-01-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270107T180000Z
+DTEND:20270107T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-01-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270114T180000Z
+DTEND:20270114T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-01-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270114T180000Z
+DTEND:20270114T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-01-21@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270121T180000Z
+DTEND:20270121T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-01-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270128T180000Z
+DTEND:20270128T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-01-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270129T180000Z
+DTEND:20270129T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-02-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270203T180000Z
+DTEND:20270203T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-02-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270204T180000Z
+DTEND:20270204T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-02-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270211T180000Z
+DTEND:20270211T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-02-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270211T180000Z
+DTEND:20270211T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-02-18@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270218T180000Z
+DTEND:20270218T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-02-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270225T180000Z
+DTEND:20270225T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-02-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270226T180000Z
+DTEND:20270226T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-03-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270303T180000Z
+DTEND:20270303T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-03-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270304T180000Z
+DTEND:20270304T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-03-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270311T180000Z
+DTEND:20270311T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-03-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270311T180000Z
+DTEND:20270311T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-03-18@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270318T180000Z
+DTEND:20270318T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-03-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270325T180000Z
+DTEND:20270325T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-03-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270326T180000Z
+DTEND:20270326T193000Z
+SUMMARY:Cancelled: Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Cancelled · Good Friday\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-04-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270401T170000Z
+DTEND:20270401T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-04-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270407T170000Z
+DTEND:20270407T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-04-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270408T170000Z
+DTEND:20270408T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-04-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270408T170000Z
+DTEND:20270408T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-04-15@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270415T170000Z
+DTEND:20270415T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-04-22@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270422T170000Z
+DTEND:20270422T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-04-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270429T170000Z
+DTEND:20270429T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-04-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270430T170000Z
+DTEND:20270430T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-05-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270505T170000Z
+DTEND:20270505T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-05-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270506T170000Z
+DTEND:20270506T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-05-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270513T170000Z
+DTEND:20270513T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-05-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270513T170000Z
+DTEND:20270513T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-05-20@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270520T170000Z
+DTEND:20270520T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-05-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270527T170000Z
+DTEND:20270527T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-05-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270528T170000Z
+DTEND:20270528T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-06-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270602T170000Z
+DTEND:20270602T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-06-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270603T170000Z
+DTEND:20270603T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-06-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270610T170000Z
+DTEND:20270610T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-06-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270610T170000Z
+DTEND:20270610T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-06-17@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270617T170000Z
+DTEND:20270617T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-06-24@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270624T170000Z
+DTEND:20270624T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-06-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270625T170000Z
+DTEND:20270625T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-07-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270701T170000Z
+DTEND:20270701T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-07-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270707T170000Z
+DTEND:20270707T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-07-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270708T170000Z
+DTEND:20270708T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-07-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270708T170000Z
+DTEND:20270708T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-07-15@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270715T170000Z
+DTEND:20270715T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-07-22@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270722T170000Z
+DTEND:20270722T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-07-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270729T170000Z
+DTEND:20270729T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-07-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270730T170000Z
+DTEND:20270730T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-08-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270804T170000Z
+DTEND:20270804T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-08-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270805T170000Z
+DTEND:20270805T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-08-12@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270812T170000Z
+DTEND:20270812T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-08-12@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270812T170000Z
+DTEND:20270812T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-08-19@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270819T170000Z
+DTEND:20270819T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-08-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270826T170000Z
+DTEND:20270826T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-08-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270827T170000Z
+DTEND:20270827T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-09-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270901T170000Z
+DTEND:20270901T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-09-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270902T170000Z
+DTEND:20270902T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-09-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270909T170000Z
+DTEND:20270909T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-09-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270909T170000Z
+DTEND:20270909T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-09-16@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270916T170000Z
+DTEND:20270916T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-09-23@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270923T170000Z
+DTEND:20270923T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-09-24@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270924T170000Z
+DTEND:20270924T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-09-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20270930T170000Z
+DTEND:20270930T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-10-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271006T170000Z
+DTEND:20271006T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-10-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271007T170000Z
+DTEND:20271007T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-10-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271014T170000Z
+DTEND:20271014T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-10-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271014T170000Z
+DTEND:20271014T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-10-21@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271021T170000Z
+DTEND:20271021T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-10-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271028T170000Z
+DTEND:20271028T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-10-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271029T170000Z
+DTEND:20271029T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-11-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271103T180000Z
+DTEND:20271103T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-11-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271104T180000Z
+DTEND:20271104T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-11-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271111T180000Z
+DTEND:20271111T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-11-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271111T180000Z
+DTEND:20271111T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-11-18@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271118T180000Z
+DTEND:20271118T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-11-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271125T180000Z
+DTEND:20271125T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-11-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271126T180000Z
+DTEND:20271126T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2027-12-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271201T180000Z
+DTEND:20271201T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-12-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271202T180000Z
+DTEND:20271202T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2027-12-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271209T180000Z
+DTEND:20271209T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-12-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271209T180000Z
+DTEND:20271209T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-12-16@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271216T180000Z
+DTEND:20271216T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-12-23@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271223T180000Z
+DTEND:20271223T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2027-12-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271230T180000Z
+DTEND:20271230T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2027-12-31@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20271231T180000Z
+DTEND:20271231T193000Z
+SUMMARY:Cancelled: Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Cancelled · New Year's Eve\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-01-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280105T180000Z
+DTEND:20280105T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-01-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280106T180000Z
+DTEND:20280106T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-01-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280113T180000Z
+DTEND:20280113T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-01-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280113T180000Z
+DTEND:20280113T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-01-20@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280120T180000Z
+DTEND:20280120T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-01-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280127T180000Z
+DTEND:20280127T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-01-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280128T180000Z
+DTEND:20280128T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-02-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280202T180000Z
+DTEND:20280202T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-02-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280203T180000Z
+DTEND:20280203T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-02-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280210T180000Z
+DTEND:20280210T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-02-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280210T180000Z
+DTEND:20280210T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-02-17@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280217T180000Z
+DTEND:20280217T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-02-24@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280224T180000Z
+DTEND:20280224T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-02-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280225T180000Z
+DTEND:20280225T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-03-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280301T180000Z
+DTEND:20280301T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-03-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280302T180000Z
+DTEND:20280302T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-03-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280309T180000Z
+DTEND:20280309T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-03-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280309T180000Z
+DTEND:20280309T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-03-16@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280316T180000Z
+DTEND:20280316T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-03-23@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280323T180000Z
+DTEND:20280323T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-03-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280330T170000Z
+DTEND:20280330T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-03-31@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280331T170000Z
+DTEND:20280331T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-04-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280405T170000Z
+DTEND:20280405T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-04-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280406T170000Z
+DTEND:20280406T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-04-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280413T170000Z
+DTEND:20280413T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-04-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280413T170000Z
+DTEND:20280413T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-04-20@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280420T170000Z
+DTEND:20280420T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-04-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280427T170000Z
+DTEND:20280427T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-04-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280428T170000Z
+DTEND:20280428T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-05-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280503T170000Z
+DTEND:20280503T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-05-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280504T170000Z
+DTEND:20280504T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-05-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280511T170000Z
+DTEND:20280511T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-05-11@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280511T170000Z
+DTEND:20280511T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-05-18@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280518T170000Z
+DTEND:20280518T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-05-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280525T170000Z
+DTEND:20280525T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-05-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280526T170000Z
+DTEND:20280526T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-06-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280601T170000Z
+DTEND:20280601T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-06-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280607T170000Z
+DTEND:20280607T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-06-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280608T170000Z
+DTEND:20280608T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-06-08@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280608T170000Z
+DTEND:20280608T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-06-15@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280615T170000Z
+DTEND:20280615T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-06-22@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280622T170000Z
+DTEND:20280622T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-06-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280629T170000Z
+DTEND:20280629T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-06-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280630T170000Z
+DTEND:20280630T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-07-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280705T170000Z
+DTEND:20280705T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-07-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280706T170000Z
+DTEND:20280706T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-07-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280713T170000Z
+DTEND:20280713T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-07-13@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280713T170000Z
+DTEND:20280713T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-07-20@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280720T170000Z
+DTEND:20280720T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-07-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280727T170000Z
+DTEND:20280727T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-07-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280728T170000Z
+DTEND:20280728T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-08-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280802T170000Z
+DTEND:20280802T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-08-03@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280803T170000Z
+DTEND:20280803T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-08-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280810T170000Z
+DTEND:20280810T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-08-10@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280810T170000Z
+DTEND:20280810T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-08-17@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280817T170000Z
+DTEND:20280817T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-08-24@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280824T170000Z
+DTEND:20280824T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-08-25@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280825T170000Z
+DTEND:20280825T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-08-31@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280831T170000Z
+DTEND:20280831T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-09-06@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280906T170000Z
+DTEND:20280906T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-09-07@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280907T170000Z
+DTEND:20280907T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-09-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280914T170000Z
+DTEND:20280914T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-09-14@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280914T170000Z
+DTEND:20280914T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-09-21@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280921T170000Z
+DTEND:20280921T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-09-28@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280928T170000Z
+DTEND:20280928T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-09-29@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20280929T170000Z
+DTEND:20280929T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-10-04@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281004T170000Z
+DTEND:20281004T183000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-10-05@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281005T170000Z
+DTEND:20281005T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-10-12@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281012T170000Z
+DTEND:20281012T183000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-10-12@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281012T170000Z
+DTEND:20281012T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-10-19@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281019T170000Z
+DTEND:20281019T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-10-26@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281026T170000Z
+DTEND:20281026T190000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-10-27@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281027T170000Z
+DTEND:20281027T183000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:bletchley-2028-11-01@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281101T180000Z
+DTEND:20281101T193000Z
+SUMMARY:Play Chess – Bletchley
+LOCATION:South Central Institute of Technology\, Selwyn Grove\, Bletchley\,
+  Milton Keynes MK3 6DR
+DESCRIPTION:Casual chess for all ages and abilities. Play\, meet people and
+  pick up tips.\nhttps://mkchess.co.uk/bletchley/
+URL:https://mkchess.co.uk/bletchley/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-11-02@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281102T180000Z
+DTEND:20281102T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:badminton-2028-11-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281109T180000Z
+DTEND:20281109T193000Z
+SUMMARY:Play Chess – National Badminton Centre
+LOCATION:National Badminton Centre (Courtside Lounge\, upstairs)\, Bradwell
+  Road\, Loughton Lodge\, Great Holm\, Milton Keynes MK8 9LA
+DESCRIPTION:Casual chess for all ages in the Courtside Lounge. Find new opp
+ onents and meet people.\nhttps://mkchess.co.uk/national-badminton-centre/
+URL:https://mkchess.co.uk/national-badminton-centre/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-11-09@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281109T180000Z
+DTEND:20281109T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-11-16@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281116T180000Z
+DTEND:20281116T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-11-23@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281123T180000Z
+DTEND:20281123T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+BEGIN:VEVENT
+UID:learn-2028-11-24@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281124T180000Z
+DTEND:20281124T193000Z
+SUMMARY:Learn Chess – Unity Place
+LOCATION:Urban Food Market\, Unity Place\, 200 Grafton Gate\, Milton Keynes
+  MK9 1UP
+DESCRIPTION:Beginner-friendly coaching in small groups and one to one\, plu
+ s games.\nhttps://mkchess.co.uk/unity-place/
+URL:https://mkchess.co.uk/unity-place/
+END:VEVENT
+BEGIN:VEVENT
+UID:lionsun-2028-11-30@mkchess.co.uk
+DTSTAMP:20261224T200342Z
+DTSTART:20281130T180000Z
+DTEND:20281130T200000Z
+SUMMARY:Adults' Chess – Lion & Sun Tavern
+LOCATION:Lion & Sun Tavern\, 17 Twizel Close\, Stonebridge\, Wolverton\, Mi
+ lton Keynes MK13 0DX
+DESCRIPTION:A relaxed weekly game for adults at a local pub. Social\, unhos
+ ted and easy-going.\nhttps://mkchess.co.uk/lion-and-sun/
+URL:https://mkchess.co.uk/lion-and-sun/
+END:VEVENT
+END:VCALENDAR
