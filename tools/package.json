@@ -1,0 +1,21 @@
+{
+  "name": "mkchess-site-tools",
+  "private": true,
+  "type": "module",
+  "description": "Rebuilds the fast copy of mkchess.co.uk from the live site",
+  "scripts": {
+    "sync": "node sync.mjs",
+    "verify": "node 6-verify.mjs && node 7-behaviour.mjs",
+    "serve": "node lib/serve.mjs .. 8800"
+  },
+  "dependencies": {
+    "pixelmatch": "^7.1.0",
+    "playwright-core": "^1.50.0",
+    "pngjs": "^7.0.0",
+    "postcss": "^8.5.0",
+    "postcss-selector-parser": "^7.1.0",
+    "sharp": "^0.35.0",
+    "svgo": "^4.0.0",
+    "terser": "^5.40.0"
+  }
+}
