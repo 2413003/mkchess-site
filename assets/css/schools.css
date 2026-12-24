@@ -1,7 +1,7 @@
 /* MK Chess schools page: the enquiry form. Uses the tokens in mk.css and the page layout in session.css. */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-.mks #enquire, .mks #h-other { scroll-margin-top: 76px; }
+.mks #enquire, .mks #h-other { scroll-margin-top: 16px; }   /* a little air above the heading a link jumps to */
 .mks-lead { max-width: 640px; margin: -8px 0 24px; font: 400 18px/1.55 var(--mk-font); color: var(--mk-mute); }
 
 .mks-form { display: grid; gap: 22px; max-width: 640px; }
