@@ -27,7 +27,7 @@ Needs Node 22+, Google Chrome (`CHROME_PATH=/path/to/chrome` if it isn't found) 
 | `3-plan.mjs` | Decides which photo widths to generate and writes each photo's exact `sizes`. |
 | `4-encode.mjs` | Makes the AVIF photos (plus one WebP fallback each), posters and videos. |
 | `5-build.mjs` | Writes `index.html`. Every change to the page is listed there with its reason. |
-| `6-verify.mjs` | Opens the capture and the build side by side, section by section, and fails unless structure, position, computed style and pixels match. |
+| `6-verify.mjs` | Opens the capture and the build side by side, section by section, and fails unless structure, position, computed style and pixels match. A row marked `*` differed by a few pixels only because the source page shifts while its pictures load; it is checked again with that shift removed and must then match exactly. |
 | `7-behaviour.mjs` | Checks loading, deep links, navigation, slideshows, video, fallbacks and menus. |
 
 ## What is different from the source page (and nothing else)
