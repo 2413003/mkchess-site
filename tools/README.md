@@ -1,43 +1,44 @@
-# Fast copy of mkchess.co.uk
+# How the mkchess.co.uk home page is built
 
-`index.html` in this repo is the page served at **mkchess.co.uk**, rebuilt so it loads fast.
-It is generated: don't edit `index.html`, `assets/i`, `assets/v`, `assets/f` or `assets/c` by hand.
-Change the source site, then re-run the sync below.
+This repo **is** the site. GitHub Pages serves it at **mkchess.co.uk** (since 24 Dec 2026; before that the site was on Carrd).
+Edit the files directly and push to `main` to publish. Nothing is copied from Carrd any more.
 
-## Re-sync after the source site changes
+## Editing the home page (`index.html`)
 
-```
-cd tools
-npm install        # first time only
-node sync.mjs      # capture → analyse → plan → encode → build → verify   (about 30 min the first time, 15–20 min after)
-git add -A .. && git commit -m "Sync with mkchess.co.uk" && git push
-```
+It began as an exact copy of the Carrd page, rebuilt to load fast. Some parts work together, so change them together:
 
-`node sync.mjs --quick --no-verify` takes about a minute when only wording changed (it reuses the last analysis).
+- **Styles** – `<style id="mk-c">` in the page holds the rules the opening section needs. `assets/c/site.*.css` holds every rule and loads after the page has appeared. A rule that is in both must be changed in both.
+- **Photos** – each `<img>` lists its files in `srcset` (or `data-srcset` for photos loaded later) with a matching `sizes`. The files are in `assets/i`: AVIF at several widths plus one WebP fallback. A new photo needs its files and the same attributes as its neighbours.
+- **Videos** are in `assets/v`, the font in `assets/f`.
+- **Loader** – the first `<script>` in `<head>` is a minified copy of `runtime.js` in this folder. It picks the opening section, loads photos, video and the full stylesheet when they are needed, and starts analytics and Klaviyo once the page is usable.
+- **Site script** – the Carrd script at the end of the page is unchanged apart from a few small patches, each listed with its reason in `5-build.mjs`.
+- **Link preview** – `assets/images/share.jpg` (1200×630) is the picture shown when the home page is shared.
 
-Needs Node 22+, Google Chrome (`CHROME_PATH=/path/to/chrome` if it isn't found) and `ffmpeg`/`curl` on the PATH.
-`MK_SITE=https://…` mirrors a different address (for example the site's carrd.co address once the domain points here).
+The other pages (`schools/`, the venue pages, `404.html`) are ordinary separate pages.
 
-## What each step does
+## The copy tool (switched off)
 
-| Step | Does |
+`sync.mjs` and the numbered steps built the page from the Carrd site. They are kept as a record of how it was done.
+`sync.mjs`, `1-capture.mjs` and `5-build.mjs` now stop with a message, because copying the page again would overwrite `index.html` and lose every edit made here since.
+
+| Step | What it did |
 |---|---|
-| `1-capture.mjs` | Downloads the page and every photo/video it uses into `tools/.cache/live` (not committed). |
-| `2-analyse.mjs` | Opens the capture in Chrome: finds the style rules that can never apply, and measures how big each photo is drawn at 27 screen widths. |
-| `3-plan.mjs` | Decides which photo widths to generate and writes each photo's exact `sizes`. |
-| `4-encode.mjs` | Makes the AVIF photos (plus one WebP fallback each), posters and videos. |
-| `5-build.mjs` | Writes `index.html`. Every change to the page is listed there with its reason. |
-| `6-verify.mjs` | Opens the capture and the build side by side, section by section, and fails unless structure, position, computed style and pixels match. A row marked `*` differed by a few pixels only because the source page shifts while its pictures load; it is checked again with that shift removed and must then match exactly. |
-| `7-behaviour.mjs` | Checks loading, deep links, navigation, slideshows, video, fallbacks and menus. |
+| `1-capture.mjs` | Downloaded the Carrd page and every photo/video it used into `tools/.cache/live` (not committed). |
+| `2-analyse.mjs` | Opened that copy in Chrome: found the style rules that can never apply, and measured how big each photo is drawn at 27 screen widths. |
+| `3-plan.mjs` | Decided which photo widths to generate and wrote each photo's exact `sizes`. |
+| `4-encode.mjs` | Made the AVIF photos (plus one WebP fallback each), posters and videos. |
+| `5-build.mjs` | Wrote `index.html`. Every change made to the Carrd page is listed there with its reason. |
+| `6-verify.mjs` | Compared the Carrd copy and the build section by section: structure, position, computed style and pixels. |
+| `7-behaviour.mjs` | Checked loading, deep links, navigation, slideshows, video, fallbacks and menus. |
 
-## What is different from the source page (and nothing else)
+The two checks compare against the saved copy of the Carrd page in `tools/.cache/live`, which is not in the repo, so they only run where that copy still exists.
+
+## How the page differs from the Carrd original
 
 - **Styles** – the 1.5 MB stylesheet is cut to the rules that can apply. The rules the opening section needs are inline; the rest loads after the page has appeared (or straight away on a deep link such as `#membership`).
 - **Photos** – AVIF at the size each screen needs, chosen by the browser; loaded when they are about to be seen instead of all 150 up front. Boxes keep the original proportions to the pixel.
 - **Videos / embeds** – fetched when their section opens or play is pressed. The 41 MB clip is re-encoded to 9 MB in the same format.
 - **Font** – Sora is served from this site (same files Google serves) instead of 18 separate Google Fonts requests.
 - **Analytics + Klaviyo** – unchanged, but loaded once the page is usable (first interaction, or 4 s after load).
-- **Sections** – only the opening section is laid out at first; the site's own script is untouched apart from a handful of small patches in `5-build.mjs`.
-- **E-mail addresses** – Cloudflare's scrambling is decoded at build time (it only works on Cloudflare).
-
-`runtime.js` is the small loader that goes first in the page's `<head>`.
+- **Sections** – only the opening section is laid out at first.
+- **E-mail addresses** – Cloudflare's scrambling is decoded (it only works on Cloudflare).

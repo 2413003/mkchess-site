@@ -1,6 +1,7 @@
 // Step 1 — capture the source site: its page and every image/video it references, untouched.
 import fs from 'node:fs'; import path from 'node:path'; import { execFileSync } from 'node:child_process';
-import { LIVE, SITE } from './lib/paths.mjs';
+import { LIVE, SITE, needsSource } from './lib/paths.mjs';
+needsSource('1-capture.mjs');
 
 const curl = (url, out) => execFileSync('curl', ['-sS', '--fail', '-m', '300', '--retry', '3', '-o', out, url], { stdio: ['ignore', 'pipe', 'pipe'] });
 fs.mkdirSync(LIVE, { recursive: true });
@@ -8,6 +9,7 @@ const tmp = path.join(LIVE, 'index.html.tmp');
 curl(SITE, tmp);
 const html = fs.readFileSync(tmp, 'utf8');
 if (!/<section id="home-section"/.test(html) || html.length < 100000) throw new Error('That does not look like the MK Chess page - nothing was changed.');
+if (/\bmkFast\b/.test(html)) { fs.rmSync(tmp, { force: true }); throw new Error('That address already serves the fast page from this repo - there is nothing to copy.'); }
 const prev = fs.existsSync(path.join(LIVE, 'index.html')) ? fs.readFileSync(path.join(LIVE, 'index.html'), 'utf8') : '';
 // Cloudflare re-scrambles protected e-mail addresses on every request; ignore that when deciding whether the page changed
 const norm = (s) => s.replace(/data-cfemail="[0-9a-f]+"/g, 'data-cfemail=""').replace(/email-protection#[0-9a-f]+/g, 'email-protection#');

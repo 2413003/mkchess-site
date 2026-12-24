@@ -6,6 +6,7 @@
 import fs from 'node:fs'; import path from 'node:path';
 import { launch, ctxFor } from './lib/browser.mjs'; import { serve } from './lib/serve.mjs'; import { LIVE, ROOT, CACHE } from './lib/paths.mjs';
 import { PNG } from 'pngjs'; import pixelmatch from 'pixelmatch';
+if (!fs.existsSync(path.join(LIVE, 'index.html'))) { console.error('This check compares the page with a saved copy of the old Carrd site (tools/.cache/live), which is not kept in the repo. See tools/README.md.'); process.exit(1); }
 const refSrv = await serve(LIVE), newSrv = await serve(ROOT); const REF = refSrv.url, CAND = newSrv.url;
 const widths = (process.argv[2] || '390,768,1440').split(',').map(Number);
 const only = process.argv[3] && process.argv[3] !== 'all' ? process.argv[3].split(',') : null;

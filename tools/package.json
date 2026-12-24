@@ -2,7 +2,7 @@
   "name": "mkchess-site-tools",
   "private": true,
   "type": "module",
-  "description": "Rebuilds the fast copy of mkchess.co.uk from the live site",
+  "description": "How the mkchess.co.uk home page was built from the old Carrd site (the copy steps are switched off)",
   "scripts": {
     "sync": "node sync.mjs",
     "verify": "node 6-verify.mjs && node 7-behaviour.mjs",

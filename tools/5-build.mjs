@@ -5,7 +5,8 @@ import postcss from 'postcss';
 import { optimize as svgo } from 'svgo';
 import sharp from 'sharp';
 import { tokenize, getAttr, setAttr } from './lib/htmltok.mjs';
-import { LIVE, CACHE as WORK, ROOT as OUT, TOOLS as HERE } from './lib/paths.mjs';
+import { LIVE, CACHE as WORK, ROOT as OUT, TOOLS as HERE, needsSource } from './lib/paths.mjs';
+needsSource('5-build.mjs');   // it writes index.html, which is now edited by hand
 const TP_DELAY = 4000; // analytics + sign-up script load this long after the page has loaded, or at the first interaction if sooner
 
 const html = fs.readFileSync(path.join(LIVE, 'index.html'), 'utf8');

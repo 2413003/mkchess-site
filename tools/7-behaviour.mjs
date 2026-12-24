@@ -1,6 +1,8 @@
 // Check — behaviour: loading, deep links, navigation, slideshows, video, fallbacks, menus (side by side with the capture where it applies).
 // usage: node 7-behaviour.mjs      exit code 1 if a check fails
 import { launch, ctxFor } from './lib/browser.mjs'; import { serve } from './lib/serve.mjs'; import { LIVE, ROOT } from './lib/paths.mjs';
+import fs from 'node:fs'; import path from 'node:path';
+if (!fs.existsSync(path.join(LIVE, 'index.html'))) { console.error('This check compares the page with a saved copy of the old Carrd site (tools/.cache/live), which is not kept in the repo. See tools/README.md.'); process.exit(1); }
 const refSrv = await serve(LIVE), newSrv = await serve(ROOT); const REF = refSrv.url, CAND = newSrv.url;
 const BLOCK3P = /maps\.google|google\.com\/maps|maps\.googleapis|github\.io|typeform/;
 const results = []; const ok = (name, pass, info = '') => { results.push({ name, pass }); console.log((pass ? 'PASS ' : 'FAIL ') + name + (info ? '  — ' + info : '')); };

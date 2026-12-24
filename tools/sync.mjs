@@ -1,8 +1,10 @@
-// One command to bring the fast site back in line with the source site:
+// SWITCHED OFF (see README.md): the site now lives in this repo, so there is nothing to bring it in line with.
+// It was the one command that rebuilt the fast page from the old Carrd site:
 //   node sync.mjs            capture -> analyse -> plan -> encode -> build -> verify
 //   node sync.mjs --quick    skip the browser analysis when only wording changed (falls back to the full run if it cannot)
 import { execFileSync } from 'node:child_process'; import fs from 'node:fs'; import path from 'node:path';
-import { TOOLS, CACHE } from './lib/paths.mjs';
+import { TOOLS, CACHE, needsSource } from './lib/paths.mjs';
+needsSource('sync.mjs');
 const quick = process.argv.includes('--quick'); const noVerify = process.argv.includes('--no-verify');
 const run = (script, args = []) => { console.log('\n== ' + script + ' ' + args.join(' ')); execFileSync(process.execPath, [path.join(TOOLS, script), ...args], { stdio: 'inherit' }); };
 fs.mkdirSync(CACHE, { recursive: true });
