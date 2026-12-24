@@ -41,7 +41,17 @@
 .mkj-apply a { color: var(--mk-green-ink); overflow-wrap: anywhere; }
 </style>
 <script src="../../assets/js/header.js" defer></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
+<script>
+/* Google Analytics, started the way the home page starts it: at the first scroll, tap or key press,
+   or four seconds after the page has loaded, so it never holds the page up. The privacy page's
+   switch (mk-analytics-off) turns it off here too. */
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');
+(function(){var done=0,evs=['scroll','pointerdown','touchstart','keydown','mousemove'],opt={capture:true,passive:true};
+function go(){if(done)return;done=1;for(var i=0;i<evs.length;i++)removeEventListener(evs[i],soon,opt);try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)}
+function soon(){setTimeout(go,1)}
+for(var i=0;i<evs.length;i++)addEventListener(evs[i],soon,opt);
+addEventListener('load',function(){setTimeout(go,4000)});})();
+</script>
 </head>
 <body class="mkp">
 <a class="mkp-skip" href="#main">Skip to content</a>
