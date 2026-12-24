@@ -139,6 +139,8 @@
   m.tp = function () {
     if (tpDone) return;
     tpDone = 1;
+    // The switch on the privacy page: this visitor has turned analytics and the sign-up form script off.
+    try { if (localStorage.getItem('mk-analytics-off') === '1') return; } catch (e) {}
     var a = d.querySelectorAll('script[data-mk-src]'), seen = {}, i, u, s;
     for (i = 0; i < a.length; i++) {
       u = a[i].getAttribute('data-mk-src');
