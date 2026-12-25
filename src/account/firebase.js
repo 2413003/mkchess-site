@@ -5,7 +5,7 @@ import {
   GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
+import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
 
 import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
@@ -15,6 +15,8 @@ if (TESTING) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarni
 
 const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
+const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
+const plain = (s) => { const { updated, ...d } = s.data(); return d; };
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
 const CLOSED = ['auth/user-cancelled', 'auth/redirect-cancelled-by-user'];
@@ -57,5 +59,17 @@ export const backend = {
     } else return reauthenticateWithRedirect(u, google);   // carries on in returned(), then removeNow()
     await this.removeNow();
   },
-  async removeNow() { await deleteDoc(mine()); await deleteUser(auth.currentUser); },
+  // The emergency contact a parent adds, and, for session staff, everyone's.
+  async contact() { const s = await getDoc(myContact()); return s.exists() ? plain(s) : null; },
+  async saveContact(c) { await setDoc(myContact(), { ...c, updated: serverTimestamp() }); },
+  async dropContact() { await deleteDoc(myContact()); },
+  async staff() { const u = auth.currentUser; return u.emailVerified && (await getDoc(doc(db, 'staff', u.email))).exists(); },
+  async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
+  // 'Member', 'Pro' or null. Only for an email address that is known to be theirs: anyone can type someone else's.
+  async plan() {
+    const u = auth.currentUser;
+    if (!window.MK_MEMBERS || !u.emailVerified) return null;
+    return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
+  },
+  async removeNow() { await deleteDoc(myContact()); await deleteDoc(mine()); await deleteUser(auth.currentUser); },
 };

@@ -3,9 +3,11 @@
 
   What is kept
     In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
-    chooses to add it, their children's school. No child's name, age or anything else about a child.
+    chooses to add it, their children's school. If they add an emergency contact (contacts/<their id>): their
+    children's names, and a name and number for them and another adult. Only they and session staff can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
-    loading any of this: mk-who (see sessions.js) and mk-me (these details and their email). Both are cleared when they sign out.
+    loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, and yes or no to:
+    emergency contact added, member, session staff). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -16,6 +18,7 @@ import { codes } from './codes.js';
 const $ = (id) => document.getElementById('mka-' + id);
 const HOME = 'Milton Keynes';
 const WHO = { adult: 'Me', teen: 'Me, under 18', parent: 'My children', both: 'My children and me' };
+const STRIPE = 'https://billing.stripe.com/p/login/00waEX8KCbq39Vua3W7Re00';   // Stripe's own page: it emails a code, then shows the membership
 const MKC = window.MKC;
 let user = null, me = null, busy = false, link = window.MK_RESET || '';   // link: someone came from the password email
 
@@ -40,6 +43,7 @@ const away = {
 async function leave(why, go) { away.set(why); try { await go(); away.set(''); } catch (e) { away.set(''); throw e; } }
 const track = (name, method) => { if (window.gtag) window.gtag('event', name, { method }); };
 const tidy = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const hasChildren = (m) => m.who === 'parent' || m.who === 'both';
 const isHome = (city) => /^(milton keynes|mk)$/i.test(city);
 
 // Messages appear just above the button they are about.
@@ -49,7 +53,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'wait', 'new', 'who', 'you']) if ($(n)) $(n).hidden = n !== name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -111,11 +115,14 @@ $('new-form').addEventListener('submit', async (e) => {
 // ---------- who's coming ----------
 for (const b of document.querySelectorAll('[data-who]')) b.addEventListener('click', async () => {
   const next = { who: b.dataset.who, city: (me && me.city) || HOME };
-  if (me && me.school && (next.who === 'parent' || next.who === 'both')) next.school = me.school;
+  if (me && me.school && hasChildren(next)) next.school = me.school;
   if (await save(b, next)) { show('you', true); draw(); }
 });
 async function save(button, next) {
-  return run(button, async () => { await backend.save(next); me = next; remember(); });
+  return run(button, async () => {
+    if (me && hasChildren(me) && !hasChildren(next)) { await backend.dropContact(); store.keep({ contact: undefined }); }   // no children any more: nothing about them is kept
+    await backend.save(next); me = next; remember();
+  });
 }
 const remember = () => store.keep({ who: me.who, city: me.city, school: me.school || '' });
 $('edit-who').addEventListener('click', () => {
@@ -143,7 +150,13 @@ function draw() {
   $('v-who').textContent = WHO[me.who];
   $('v-city').textContent = me.city;
   $('v-school').textContent = me.school || 'Add';
-  $('school').hidden = me.who !== 'parent' && me.who !== 'both';
+  const more = store.me();
+  $('school').hidden = $('contact').hidden = !hasChildren(me);
+  $('v-contact').textContent = more.contact ? 'Added' : 'Add';
+  $('staff').hidden = !more.staff;
+  // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
+  $('v-plan').textContent = more.plan || '';
+  $('membership').href = more.plan ? STRIPE + '?prefilled_email=' + encodeURIComponent(user.email) : '../#membership';
   $('as').textContent = user && user.email ? 'Signed in as ' + user.email : '';
 }
 
@@ -159,6 +172,58 @@ for (const b of document.querySelectorAll('[data-edit]')) {
     if (await save(form.querySelector('button'), next)) { fold(b, form, false); draw(); b.focus(); }
   });
 }
+
+// ---------- emergency contact ----------
+const contactForm = $('contact-form'), field = { children: $('c-children'), name: $('c-name'), phone: $('c-phone'), other: $('c-other'), otherPhone: $('c-other-phone') };
+const isPhone = (s) => /^[0-9 +()-]{7,20}$/.test(s) && s.replace(/\D/g, '').length >= 7;
+for (const i of Object.values(field)) i.addEventListener('input', () => { i.removeAttribute('aria-invalid'); say(''); });
+$('contact-open').addEventListener('click', () => run($('contact-open'), async () => {
+  const open = contactForm.hidden;
+  if (open) {
+    const c = (await backend.contact()) || {};
+    for (const k in field) field[k].value = c[k] || '';
+    $('contact-remove').hidden = !c.children;
+  }
+  fold($('contact-open'), contactForm, open);
+  if (open) field.children.focus();
+}));
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = contactForm.querySelector('[type=submit]'), c = {};
+  for (const k in field) { const v = tidy(field[k].value); if (v) c[k] = v; }
+  const bad = (k, text) => { field[k].setAttribute('aria-invalid', 'true'); field[k].focus(); say(text, true, button); };
+  if (!c.children) return bad('children', 'Add your children’s names.');
+  if (!c.name) return bad('name', 'Add your name.');
+  if (!isPhone(c.phone || '')) return bad('phone', 'Check your mobile number.');
+  if (c.otherPhone && !c.other) return bad('other', 'Add their name.');
+  if (c.other && !isPhone(c.otherPhone || '')) return bad('otherPhone', 'Check their mobile number.');
+  if (await run(button, async () => { await backend.saveContact(c); store.keep({ contact: true }); })) { fold($('contact-open'), contactForm, false); draw(); $('contact-open').focus(); }
+});
+$('contact-remove').addEventListener('click', async () => {
+  if (await run($('contact-remove'), async () => { await backend.dropContact(); store.keep({ contact: undefined }); })) { fold($('contact-open'), contactForm, false); draw(); $('contact-open').focus(); }
+});
+
+// ---------- for session staff: everyone's emergency contacts ----------
+// The database only gives this list to the people in its "staff" folder (firebase/firestore.rules), whatever a page asks for.
+let door = [];
+function person(name, phone) { const p = el('p'), a = el('a', '', phone); a.href = 'tel:' + phone.replace(/[^\d+]/g, ''); p.append(name + ' ', a); return p; }
+function drawDoor() {
+  const find = $('door-find').value.toLowerCase();
+  const rows = door.filter((c) => [c.children, c.name, c.other].join(' ').toLowerCase().includes(find)).map((c) => {
+    const li = el('li'); li.append(el('h2', '', c.children), person(c.name, c.phone)); if (c.other) li.append(person(c.other, c.otherPhone)); return li;
+  });
+  $('door-list').replaceChildren(...(rows.length ? rows : [el('li', '', door.length ? 'No match.' : 'None yet.')]));
+}
+$('door-find').addEventListener('input', drawDoor);
+$('staff-open').addEventListener('click', () => run($('staff-open'), async () => {
+  door = (await backend.contacts()).sort((a, b) => a.children.localeCompare(b.children));
+  $('door-find').value = ''; $('door-find').hidden = door.length < 8; drawDoor();
+  history.pushState('door', ''); show('door', true);
+}));
+$('door-back').addEventListener('click', () => history.back());
+addEventListener('popstate', () => { if (!$('door').hidden) { door = []; $('door-list').replaceChildren(); show('you', true); } });
+
+// ---------- signing out, deleting ----------
 $('out').addEventListener('click', () => run($('out'), () => backend.signOut()));
 $('delete').addEventListener('click', () => {
   const form = $('delete-form'), open = form.hidden;
@@ -189,10 +254,15 @@ else if (last) {
 async function onUser(u) {
   user = u;
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); door = []; $('door-list').replaceChildren(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
+  // These can arrive after the page is up. One that is no longer true goes.
+  const add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
+  if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
+  add('staff', backend.staff());
+  add('plan', backend.plan());
   if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
   remember();
   if ($('who').hidden || !last) show('you');

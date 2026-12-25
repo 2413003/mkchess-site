@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/account.css?v=18a16cde">
+<link rel="stylesheet" href="../assets/css/account.css?v=871bd933">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -537,10 +537,12 @@ html{font-size:10pt}
 window.MK_RESET = (/[?&]mode=resetPassword(&|$)/.test(location.search) && new URLSearchParams(location.search).get('oobCode')) || '';
 if (/[?&]oobCode=/.test(location.search)) history.replaceState(null, '', location.pathname);
 window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDomain: 'mkchess.co.uk', projectId: 'mkchess-co-uk', appId: '1:147215639681:web:f3782579ebcd05aaee1980' };
+/* Says whether the person signed in has a paid membership: tools/members.gs, a small script in Galen's Google account. */
+window.MK_MEMBERS = '';
 </script>
 <script src="../assets/js/sessions.js?v=20261225c" defer></script>
-<link rel="modulepreload" href="../assets/js/account-firebase.js?v=11ef9751">
-<script type="module" src="../assets/js/account.js?v=00b1b68d"></script>
+<link rel="modulepreload" href="../assets/js/account-firebase.js?v=2f837b80">
+<script type="module" src="../assets/js/account.js?v=5622e6f7"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -641,9 +643,20 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <li><button type="button" class="mka-row" id="mka-edit-who"><span>Who’s coming</span><b id="mka-v-who"></b></button></li>
 <li><button type="button" class="mka-row" data-edit="city" aria-expanded="false"><span>Town or city</span><b id="mka-v-city"></b></button>
 <form class="mka-edit" data-field="city" hidden><label class="mka-sr" for="mka-f-city">Town or city</label><input id="mka-f-city" type="text" maxlength="60" autocomplete="address-level2"><button type="submit" class="mka-btn mka-primary">Save</button></form></li>
+<li id="mka-contact" hidden><button type="button" class="mka-row" id="mka-contact-open" aria-expanded="false"><span>Emergency contact</span><b id="mka-v-contact"></b></button>
+<form class="mka-edit" id="mka-contact-form" novalidate hidden>
+<p>Saves doing it at the door. Only our session staff can see it.</p>
+<label for="mka-c-children">Children’s names</label><input id="mka-c-children" type="text" maxlength="120" autocomplete="off" required>
+<label for="mka-c-name">Your name</label><input id="mka-c-name" type="text" maxlength="80" autocomplete="name" required>
+<label for="mka-c-phone">Your mobile</label><input id="mka-c-phone" type="tel" maxlength="20" autocomplete="tel" required>
+<label for="mka-c-other">Another adult (optional)</label><input id="mka-c-other" type="text" maxlength="80" autocomplete="off">
+<label for="mka-c-other-phone">Their mobile</label><input id="mka-c-other-phone" type="tel" maxlength="20" autocomplete="off">
+<button type="submit" class="mka-btn mka-primary">Save</button>
+<button type="button" class="mka-link" id="mka-contact-remove" hidden>Remove</button></form></li>
 <li id="mka-school" hidden><button type="button" class="mka-row" data-edit="school" aria-expanded="false"><span>Children’s school</span><b id="mka-v-school"></b></button>
 <form class="mka-edit" data-field="school" hidden><label for="mka-f-school">Helps us choose where to run clubs.</label><input id="mka-f-school" type="text" maxlength="80" autocomplete="off"><button type="submit" class="mka-btn mka-primary">Save</button></form></li>
-<li><a class="mka-row" href="../#membership"><span>Membership</span></a></li>
+<li><a class="mka-row" id="mka-membership" href="../#membership"><span>Membership</span><b id="mka-v-plan"></b></a></li>
+<li id="mka-staff" hidden><button type="button" class="mka-row" id="mka-staff-open"><span>Children’s emergency contacts</span></button></li>
 </ul>
 <ul class="mka-rows">
 <li><button type="button" class="mka-row mka-plain" id="mka-out"><span>Sign out</span></button></li>
@@ -653,6 +666,13 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <button type="submit" class="mka-btn mka-danger">Delete account</button></form></li>
 </ul>
 <p class="mka-foot" id="mka-as"></p>
+</section>
+
+<section id="mka-door" class="mka-narrow" hidden>
+<button type="button" class="mka-back" id="mka-door-back"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>Account</button>
+<h1 tabindex="-1">Emergency contacts</h1>
+<input id="mka-door-find" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off" hidden>
+<ul class="mka-door" id="mka-door-list"></ul>
 </section>
 
 <p id="mka-msg" class="mka-msg" role="status" aria-live="polite"></p>

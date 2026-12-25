@@ -17,6 +17,30 @@ service cloud.firestore {
       allow get, delete: if mine();
       allow create, update: if mine() && valid();
     }
+    // The emergency contact a parent adds for their children. They can see, change and delete their own.
+    // Session staff can read them all, and change none.
+    match /contacts/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function text(v, most) { return v is string && v.size() > 0 && v.size() <= most; }
+      function phone(v) { return v is string && v.matches('[0-9 +()-]{7,20}'); }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['children', 'name', 'phone', 'other', 'otherPhone', 'updated'])
+          && d.keys().hasAll(['children', 'name', 'phone', 'updated'])
+          && text(d.children, 120) && text(d.name, 80) && phone(d.phone)
+          && (('other' in d) == ('otherPhone' in d))
+          && (!('other' in d) || (text(d.other, 80) && phone(d.otherPhone)))
+          && d.updated == request.time;
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && valid();
+      allow read: if staff();
+    }
+    // Who the session staff are: one empty document each, named with their email address (small letters), added by hand in the
+    // console. It must be an address they have proved is theirs, which signing in with Google does.
+    match /staff/{email} { allow get: if proved() && request.auth.token.email == email; }
+    function proved() { return request.auth != null && request.auth.token.email_verified == true; }
+    function staff() { return proved() && exists(/databases/$(database)/documents/staff/$(request.auth.token.email)); }
     // Everything else is closed.
   }
 }
