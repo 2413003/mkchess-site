@@ -16,7 +16,7 @@ const $ = (id) => document.getElementById('mka-' + id);
 const HOME = 'Milton Keynes';
 const WHO = { adult: 'Me', teen: 'Me, under 18', parent: 'My children', both: 'My children and me' };
 const MKC = window.MKC;
-let user = null, me = null, busy = false;
+let user = null, me = null, busy = false, link = window.MK_RESET || '';   // link: someone came from the password email
 
 // ---------- small helpers ----------
 const store = {
@@ -34,7 +34,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'who', 'you']) $(n).hidden = n !== name;
+  for (const n of ['in', 'new', 'who', 'you']) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -44,6 +44,7 @@ const MESSAGES = {
   [codes.offline]: 'No connection. Try again.',
   [codes.blocked]: 'Your browser blocked the Google window. Allow it, or use your email.',
   [codes.email]: 'Check your email address.',
+  [codes.expired]: 'That link has expired. Enter your email, then press “Forgot password?”.',
 };
 // Runs one thing at a time, with its button off meanwhile. Returns true when it worked.
 async function run(button, job) {
@@ -73,7 +74,23 @@ $('form').addEventListener('submit', async (e) => {
 });
 $('forgot').addEventListener('click', async () => {
   const address = email.value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(address)) return wrong(email, 'Check your email address.');
   if (await run($('forgot'), () => backend.reset(address))) say('If there’s an account for ' + address + ', a reset link is on its way.', false, $('go'));
+});
+
+// ---------- a new password, from the link in the email ----------
+function oldLink() {   // back to the sign-in form, ready to send another
+  if (user) return location.replace(location.pathname);
+  link = ''; $('pass').hidden = false; $('forgot').hidden = false; show('in', true); say(MESSAGES[codes.expired], true, $('go'));
+}
+$('new-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const pw = $('new-password');
+  if (pw.value.length < 8) { pw.focus(); return say('Use 8 characters or more.', true, $('new-go')); }
+  await run($('new-go'), async () => {
+    try { await backend.newPassword(link, $('new-email').value || await backend.resetFor(link), pw.value); } catch (err) { if (err.code === codes.expired) return oldLink(); throw err; }
+    location.replace(location.pathname);   // signed in: start the page afresh
+  });
 });
 
 // ---------- who's coming ----------
@@ -142,9 +159,12 @@ $('delete-form').addEventListener('submit', async (e) => {
 // ---------- start ----------
 // Someone who was signed in last time sees their sessions straight away, while Firebase confirms it.
 const last = store.get();
-if (last) { me = { who: last, city: HOME }; show('you'); draw(); }
+let checked = false;
+if (link) show('new');
+else if (last) { me = { who: last, city: HOME }; show('you'); draw(); }
 backend.onUser(async (u) => {
   user = u;
+  if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
   if (!u) { me = null; store.set(''); password.value = ''; show('in'); return; }
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }

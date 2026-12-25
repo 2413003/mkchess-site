@@ -18,6 +18,9 @@
 <script>
 /* The Firebase project that holds MK Chess accounts: Firebase console, Project settings, Your apps.
    These values are public by design. What protects people's details is firebase/firestore.rules. */
+/* The link in the password email opens this page. Its code comes off the address before analytics can see it. */
+window.MK_RESET = (/[?&]mode=resetPassword(&|$)/.test(location.search) && new URLSearchParams(location.search).get('oobCode')) || '';
+if (/[?&]oobCode=/.test(location.search)) history.replaceState(null, '', location.pathname);
 window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDomain: 'mkchess-co-uk.firebaseapp.com', projectId: 'mkchess-co-uk', appId: '1:147215639681:web:f3782579ebcd05aaee1980' };
 </script>
 <script src="../assets/js/sessions.js?v=20261225c" defer></script>
@@ -43,11 +46,22 @@ window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDo
 <input id="mka-email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" inputmode="email" required>
 <div id="mka-pass" hidden>
 <label for="mka-password">Password</label>
-<input id="mka-password" name="password" type="password" autocomplete="current-password" aria-describedby="mka-new">
-<p class="mka-hint" id="mka-new">New here? Choose one, 8 characters or more.</p>
+<input id="mka-password" name="password" type="password" autocomplete="current-password" aria-describedby="mka-hint">
+<p class="mka-hint" id="mka-hint">New here? Choose one, 8 characters or more.</p>
 </div>
 <button type="submit" class="mka-btn mka-primary" id="mka-go">Continue</button>
 <button type="button" class="mka-link" id="mka-forgot" hidden>Forgot password?</button>
+</form>
+</section>
+
+<section id="mka-new" class="mka-narrow" hidden>
+<h1 tabindex="-1">Choose a new password</h1>
+<form id="mka-new-form" class="mka-top" novalidate>
+<input id="mka-new-email" type="email" autocomplete="username" hidden>
+<label for="mka-new-password">New password</label>
+<input id="mka-new-password" type="password" autocomplete="new-password" aria-describedby="mka-new-hint">
+<p class="mka-hint" id="mka-new-hint">8 characters or more.</p>
+<button type="submit" class="mka-btn mka-primary" id="mka-new-go">Save</button>
 </form>
 </section>
 

@@ -3,13 +3,13 @@ import { initializeApp } from 'firebase/app';
 import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
   GoogleAuthProvider, EmailAuthProvider, signInWithPopup, reauthenticateWithPopup, reauthenticateWithCredential, getAdditionalUserInfo,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, onAuthStateChanged, signOut, deleteUser,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
 
 export const codes = {
   wrong: 'mk/wrong', many: 'auth/too-many-requests', offline: 'auth/network-request-failed', blocked: 'auth/popup-blocked',
-  email: 'auth/invalid-email', closed: 'mk/closed',
+  email: 'auth/invalid-email', closed: 'mk/closed', expired: 'mk/expired',
 };
 const app = initializeApp(window.MK_FIREBASE);
 const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver });
@@ -21,6 +21,8 @@ const mine = () => doc(db, 'people', auth.currentUser.uid);
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
 const CLOSED = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'];
+const OLD_LINK = ['auth/expired-action-code', 'auth/invalid-action-code', 'auth/user-not-found', 'auth/user-disabled'];
+const old = (e) => { throw OLD_LINK.includes(e.code) ? fail(codes.expired) : e; };
 const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; };
 
 export const backend = {
@@ -37,6 +39,9 @@ export const backend = {
     catch (e) { throw e.code === 'auth/email-already-in-use' ? fail(codes.wrong) : e; }
   },
   async reset(address) { try { await sendPasswordResetEmail(auth, address); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; } },
+  // The link in that email opens account/ with a code (window.MK_RESET): whose it is, then the new password.
+  async resetFor(code) { return verifyPasswordResetCode(auth, code).catch(old); },
+  async newPassword(code, address, password) { await confirmPasswordReset(auth, code, password).catch(old); await signInWithEmailAndPassword(auth, address, password); },
   async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
   async save(me) { await setDoc(mine(), { ...me, updated: serverTimestamp() }); },
   signOut() { return signOut(auth); },
