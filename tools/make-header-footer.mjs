@@ -14,7 +14,8 @@
 
   What it writes
     assets/css/header-footer.css   the home page's style rules that shape its header and footer, and no others
-    in each page of PAGES          the blocks between the  mk:header  and  mk:footer  comments
+    in each page of PAGES          the blocks between the  mk:header  and  mk:footer  comments, and the "?v=…" on the
+                                   page's links to header-footer.css and header-footer.js (it changes when either file does)
 
   How the copy is kept exact
     - The markup is the home page's own, with only the addresses changed so they work from another folder.
@@ -29,9 +30,11 @@
       and the tool checks that every rule of the home page picks out the same parts in both places.
 
   The menu's behaviour on those pages is in assets/js/header-footer.js (the home page has its own script).
+  Run this tool after changing that file too, so that the pages ask for the new copy.
 */
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import postcss from 'postcss';
 import selParser from 'postcss-selector-parser';
 import { launch } from './lib/browser.mjs';
@@ -40,6 +43,7 @@ import { ROOT } from './lib/paths.mjs';
 const CHECK = process.argv.includes('--check');
 const SCOPE = 'mkhf';
 const CSS_OUT = 'assets/css/header-footer.css';
+const JS_FILE = 'assets/js/header-footer.js';
 // Each page that carries a copy, and how to get from it to the top of the site.
 // 404.html is shown at any address, so it sets <base href="/"> and its links are written from the top.
 export const PAGES = [
@@ -69,8 +73,8 @@ const footer = between(home, '<footer id="footer">', '</footer>')
 const spriteOpen = /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" version="1\.1"[^>]*display="none"[^>]*>/.exec(home);
 if (!spriteOpen) fail('cannot find the icon sheet at the top of the home page');
 const spriteBody = home.slice(spriteOpen.index + spriteOpen[0].length, home.indexOf('</svg>', spriteOpen.index));
-const usedIcons = [...new Set([...(header + footer).matchAll(/xlink:href="#(icon-[0-9a-f]+)"/g)].map((m) => m[1]))];
-const symbols = [...spriteBody.matchAll(/<symbol id="(icon-[0-9a-f]+)"[\s\S]*?<\/symbol>/g)];
+const usedIcons = [...new Set([...(header + footer).matchAll(/xlink:href="#(icon-[0-9a-z-]+)"/g)].map((m) => m[1]))];
+const symbols = [...spriteBody.matchAll(/<symbol id="(icon-[0-9a-z-]+)"[\s\S]*?<\/symbol>/g)];
 for (const id of usedIcons) if (!symbols.some((m) => m[1] === id)) fail('icon ' + id + ' is used but not drawn in the icon sheet');
 const sprite = spriteOpen[0] + symbols.filter((m) => usedIcons.includes(m[1])).map((m) => m[0]).join('') + '</svg>';
 
@@ -104,9 +108,13 @@ const sources = [{ name: cssFile, css: read(cssFile) }];
   while ((m = re.exec(home))) { n++; if (/id="mk-c"/.test(m[1])) continue; sources.push({ name: 'style ' + n, css: m[2] }); }
 }
 const DYNAMIC = new Set([':hover', ':focus', ':active', ':focus-visible', ':focus-within', ':visited', ':target']);
+const STATES = new Set(['is-open']);   // classes that script adds later (the open menu): like :hover, they say when, not which element
 const isPseudoEl = (v) => v.startsWith('::') || [':before', ':after', ':first-letter', ':first-line'].includes(v);
 function matchable(sel) {              // the selector with :hover, ::before and the like taken off, to ask "which element is this about?"
-  const out = selParser((root) => { root.walkPseudos((p) => { const v = p.value.toLowerCase(); if (isPseudoEl(v) || DYNAMIC.has(v)) p.remove(); }); }).processSync(sel).trim();
+  const out = selParser((root) => {
+    root.walkPseudos((p) => { const v = p.value.toLowerCase(); if (isPseudoEl(v) || DYNAMIC.has(v)) p.remove(); });
+    root.walkClasses((c) => { if (STATES.has(c.value)) c.remove(); });
+  }).processSync(sel).trim();
   return out === '' || /^[>+~]/.test(out) || /[>+~]\s*$/.test(out) ? out.replace(/^\s*$/, '*').replace(/([>+~])\s*$/, '$1 *') : out;
 }
 const rules = [];        // { src, media: [..], selectors: [..], decls: [{prop, value, important}] }
@@ -270,6 +278,10 @@ const css = out.filter(Boolean).join('\n') + '\n';
 // ---------------------------------------------------------------------------------------------
 // 5. Write, or check
 // ---------------------------------------------------------------------------------------------
+// Each page asks for the stylesheet and the script under a name that changes whenever either of them does
+// (…header-footer.css?v=1a2b3c4d), so a browser can never pair a new page, or a new one of the two, with an old copy of the other.
+const version = crypto.createHash('sha1').update(css).update(read(JS_FILE)).digest('hex').slice(0, 8);
+const stamp = (html) => html.replace(/(assets\/css\/header-footer\.css|assets\/js\/header-footer\.js)(\?v=[0-9a-f]+)?(?=")/g, (m, f) => f + '?v=' + version);
 const changes = [];
 const put = (file, text) => { const f = path.join(ROOT, file); const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; if (old === text) return; changes.push(file); if (!CHECK) fs.writeFileSync(f, text); };
 put(CSS_OUT, css);
@@ -280,8 +292,8 @@ for (const [file, prefix] of PAGES) {
   const own = next.replace(RE_HEADER, '').replace(RE_FOOTER, '');
   const clash = [...new Set([...(header + footer).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))].filter((id) => new RegExp('\\bid="' + id + '"').test(own));
   if (clash.length) fail(file + ' uses an id that the header or footer also uses: ' + clash.join(', '));
-  for (const need of ['assets/css/header-footer.css', 'assets/js/header-footer.js']) if (!own.includes(need)) fail(file + ' does not load ' + need);
-  put(file, next);
+  for (const need of [CSS_OUT, JS_FILE]) if (!own.includes(need + '"') && !own.includes(need + '?v=')) fail(file + ' does not load ' + need);
+  put(file, stamp(next));
 }
 const summary = `${kept.length} rules, ${(css.length / 1024).toFixed(1)} KB, ${usedIcons.length} icons, ${PAGES.length} pages`;
 if (CHECK) {

@@ -470,16 +470,32 @@ html{font-size:10pt}
 .mkhf .links-component.instance-5{gap:0rem;font-size:1.5em}
 .mkhf .links-component.instance-3{gap:0.75rem;font-size:1.125em}
 }
-.mkhf #sidebar{height:100vh;width:0;position:fixed;z-index:100;top:0;left:0;background-color:rgba(255, 255, 255);overflow-x:hidden;transition:0.5s;justify-content:flex-start!important;text-align:left!important}
-.mkhf #sidebar2{height:100vh;width:0;position:fixed;z-index:100;top:0;left:0;background-color:rgba(255, 255, 255);overflow-x:hidden;transition:0.5s;justify-content:flex-start!important;text-align:left!important}
+.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2) *{all:unset}
+.mkhf :is(#sidebar,#sidebar2) *::before,.mkhf :is(#sidebar,#sidebar2) *::after{content:none}
+.mkhf :is(#sidebar,#sidebar2){position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:block;visibility:hidden;pointer-events:none;background-color:rgba(0,0,0,0);color:#1d1d1f;font:500 17px/1.2 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;touch-action:none;transition:background-color .3s ease,visibility 0s linear .3s}
+.mkhf :is(#sidebar,#sidebar2).is-open{visibility:visible;pointer-events:auto;background-color:rgba(0,0,0,.32);transition:background-color .3s ease,visibility 0s}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper{position:absolute;top:0;bottom:0;left:0;display:block;box-sizing:border-box;width:320px;max-width:calc(100% - 56px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background-color:#fff;border-radius:0 24px 24px 0;box-shadow:0 24px 64px rgba(0,0,0,.24);transform:translate3d(-110%,0,0);transition:transform .3s cubic-bezier(.4,0,1,1)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.wrapper{transform:translate3d(0,0,0);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper>.inner{display:block;box-sizing:border-box;padding:12px 12px 24px;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.mkhf :is(#sidebar,#sidebar2) :is(ul,li,hr){display:block}
+.mkhf :is(#sidebar,#sidebar2) a{display:flex;align-items:center;box-sizing:border-box;border-radius:14px;cursor:pointer;transition:background-color .15s ease}
+.mkhf :is(#sidebar,#sidebar2) svg{display:block;flex:none;width:24px;height:24px}
+.mkhf :is(#sidebar,#sidebar2) .icons-component{padding:0 0 8px 6px}
+.mkhf :is(#sidebar,#sidebar2) .icons-component a{justify-content:center;width:44px;height:44px;border-radius:50%}
+.mkhf :is(#sidebar,#sidebar2) .icons-component .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mkhf :is(#sidebar,#sidebar2) .buttons-component a{gap:16px;height:52px;padding:0 16px}
+.mkhf :is(#sidebar,#sidebar2) .divider-component{height:1px;margin:12px 16px;background-color:#e3e3e8}
+.mkhf :is(#sidebar,#sidebar2) .links-component a{height:44px;padding:0 16px;border-radius:12px;color:#6e6e73;font-size:15px}
+.mkhf :is(#sidebar,#sidebar2) a:hover{background-color:transparent!important}
+@media (hover:hover){
+.mkhf :is(#sidebar,#sidebar2) a:hover{background-color:#f5f5f7!important}
+}
+.mkhf :is(#sidebar,#sidebar2) a:active{background-color:#e8e8ed!important}
+.mkhf :is(#sidebar,#sidebar2) a:focus-visible{outline:3px solid #1ed760;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper{transition:none!important}
+}
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
-.mkhf #sidebar *,.mkhf #sidebar2 *{text-align:left!important}
-.mkhf #sidebar a,.mkhf #sidebar2 a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important}
-.mkhf #sidebar{display:flex!important;flex-direction:column!important;align-items:flex-start!important}
-.mkhf #sidebar>*{padding-left:0!important;margin-left:0!important}
-.mkhf #sidebar>:first-child{align-self:flex-start!important;margin-left:0!important}
-.mkhf #burgermenu{margin-left:20px!important;align-self:flex-start!important}
-.mkhf #sidebar a{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;padding-left:20px!important}
 /* only in the copies */
 .site-wrapper.mkhf{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
 .site-wrapper.mkhf-foot{z-index:100;background:#fff}  /* the menu slides in from here and must cover the page */

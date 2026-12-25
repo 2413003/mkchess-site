@@ -7,14 +7,15 @@
   1. Phone or desktop. The header and the menu each come in two versions. As on the home page, only the
      one that fits the screen is left in the page (phone up to 736px wide, desktop from 737px), and they
      swap if the window is resized across that width.
-  2. The menu. The menu button slides it in. Its own button, any of its links, or a tap anywhere else
-     slides it away again.
+  2. The menu. The menu button slides it in over the dimmed page. Its own button, any of its links, or a
+     tap anywhere else slides it away again. How it looks is the home page's <style id="mk-menu">.
 
   Nothing here needs editing when the menu's links change: they are part of the copy.
 */
 (function () {
   'use strict';
   var d = document, w = window;
+  var menus = Array.prototype.slice.call(d.querySelectorAll('#sidebar, #sidebar2'));   // both, before one is taken out below
 
   // ---------- 1. phone or desktop ----------
   Array.prototype.forEach.call(d.querySelectorAll('.mkhf [data-visibility]'), function (el) {
@@ -35,20 +36,24 @@
   });
 
   // ---------- 2. the menu ----------
-  // #sidebar is the desktop menu and #sidebar2 the phone one; both sit at the left edge with no width until opened.
-  var OPEN = '30rem';                        // as on the home page (these pages share its base text size)
-  function set(id, width) { var m = d.getElementById(id); if (m) m.style.width = width; }   // (the version not in use is not in the page)
-  function close() { set('sidebar', '0'); set('sidebar2', '0'); }
+  // #sidebar is the desktop menu and #sidebar2 the phone one. Each covers the screen, dimming the page, and holds the
+  // white panel (.wrapper) that slides in. Both stay hidden until they are given the class "is-open", as on the home page.
+  function show(id, open) { var m = d.getElementById(id); if (m) m.classList.toggle('is-open', open); }   // (the version not in use is not in the page)
+  function close() { show('sidebar', false); show('sidebar2', false); }
+  menus.forEach(function (m) {
+    m.addEventListener('click', function (e) { if (e.target === m) m.classList.remove('is-open'); });      // a tap on the dimmed page (iPhones only report it to the box itself)
+    m.addEventListener('touchstart', function () {}, { passive: true });                                   // so that iPhones show a pressed link
+  });
 
   d.addEventListener('click', function (e) {
     var t = e.target, a = t && t.closest ? t.closest('a') : null;
     function is(sel) { return !!a && a.matches(sel); }
-    if (is('#opensidebardesktop > li:nth-child(1) > a')) { e.preventDefault(); set('sidebar', OPEN); return; }
-    if (is('#opensidebarmobile > li:nth-child(1) > a')) { e.preventDefault(); set('sidebar2', OPEN); return; }
-    if (is('#icons06 > li:nth-child(1) > a')) { e.preventDefault(); set('sidebar', '0'); return; }        // the menu's own button
-    if (is('#burgermenu > li:nth-child(1) > a')) { e.preventDefault(); set('sidebar2', '0'); return; }
-    var inMenu = t && t.closest ? t.closest('#sidebar, #sidebar2') : null;
-    if (!inMenu) { close(); return; }                                                                   // a tap anywhere else
-    if (a && !/^mailto:/i.test(a.getAttribute('href') || '')) set(inMenu.id, '0');                       // one of its links
+    if (is('#opensidebardesktop > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar', true); return; }
+    if (is('#opensidebarmobile > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar2', true); return; }
+    if (is('#icons06 > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar', false); return; }      // the menu's own button
+    if (is('#burgermenu > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar2', false); return; }
+    var panel = t && t.closest ? t.closest('#sidebar > .wrapper, #sidebar2 > .wrapper') : null;
+    if (!panel) { close(); return; }                                                                    // a tap anywhere else
+    if (a && !/^mailto:/i.test(a.getAttribute('href') || '')) close();                                   // one of its links
   });
 })();
