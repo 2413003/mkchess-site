@@ -129,7 +129,7 @@
 
   // ---------- who is coming ----------
   // Chosen on the account page and kept on the visitor's own device while they are signed in:
-  // 'adult', 'teen' (16 or 17), 'parent' or 'both'. '' when nobody is signed in: everything is shown.
+  // 'adult', 'teen' (under 18), 'parent' or 'both'. '' when nobody is signed in: everything is shown.
   function who() {
     try { var w = localStorage.getItem('mk-who'); return /^(adult|teen|parent|both)$/.test(w) ? w : ''; } catch (e) { return ''; }
   }

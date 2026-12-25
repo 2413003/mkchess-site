@@ -14,7 +14,7 @@ import { backend, codes } from 'backend';
 
 const $ = (id) => document.getElementById('mka-' + id);
 const HOME = 'Milton Keynes';
-const WHO = { adult: 'Me', teen: 'Me, 16 or 17', parent: 'My children', both: 'My children and me' };
+const WHO = { adult: 'Me', teen: 'Me, under 18', parent: 'My children', both: 'My children and me' };
 const MKC = window.MKC;
 let user = null, me = null, busy = false;
 
