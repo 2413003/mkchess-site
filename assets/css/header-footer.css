@@ -162,7 +162,6 @@ html{font-size:10pt}
 .mkhf #header{margin-bottom:0rem!important}
 .mkhf #footer{margin-top:0rem!important}
 .mkhf .text-component{direction:var(--site-language-direction);position:relative}
-.mkhf .text-component.instance-118{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
 .mkhf .text-component.instance-164{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
 .mkhf .text-component.instance-167{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
 .mkhf .text-component.instance-20{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
@@ -256,9 +255,6 @@ html{font-size:10pt}
 .mkhf .links-component{display:flex;justify-content:var(--flex-alignment);letter-spacing:0;line-height:1.5;padding:0}
 .mkhf .links-component > li{position:relative;text-align:var(--alignment)}
 .mkhf .links-component > li > a{direction:var(--site-language-direction);display:block}
-.mkhf .links-component.instance-7{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
-.mkhf .links-component.instance-7 > li > a{color:#424242;text-decoration:none}
-.mkhf .links-component.instance-7 > li > a:hover{text-decoration:underline}
 .mkhf .links-component.instance-11{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
 .mkhf .links-component.instance-11 > li > a{color:#424242;text-decoration:none}
 .mkhf .links-component.instance-11 > li > a:hover{text-decoration:underline}
@@ -341,7 +337,6 @@ html{font-size:10pt}
 .mkhf .container-component.instance-28.columns > .wrapper > .inner > *{padding:calc(var(--gutters) * 0.5) 0!important}
 .mkhf #header{margin-bottom:0rem!important}
 .mkhf #footer{margin-top:0rem!important}
-.mkhf .text-component.instance-118{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
 .mkhf .text-component.instance-164{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
 .mkhf .text-component.instance-167{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
 .mkhf .text-component.instance-20{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
@@ -385,7 +380,6 @@ html{font-size:10pt}
 .mkhf .buttons-component.instance-11{gap:0.75rem}
 .mkhf .buttons-component.instance-11 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
 .mkhf .buttons-component.instance-11 > li > a > svg{width:1em}
-.mkhf .links-component.instance-7{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
 .mkhf .links-component.instance-11{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
 .mkhf .links-component.instance-1{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
 .mkhf .links-component.instance-10{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
@@ -444,7 +438,6 @@ html{font-size:10pt}
 .mkhf .container-component.instance-96 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0.75rem;--padding-vertical:2.25rem;--spacing:0.75rem}
 .mkhf .container-component.instance-84 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0.75rem;--padding-vertical:2.25rem;--spacing:0.75rem}
 .mkhf .container-component.instance-28 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:2.25rem;--padding-vertical:2.25rem;--spacing:0.75rem}
-.mkhf .text-component.instance-118{font-size:1.5em}
 .mkhf .text-component.instance-164{font-size:1.5em}
 .mkhf .text-component.instance-167{font-size:1.5em}
 .mkhf .text-component.instance-20{font-size:1.5em}
@@ -462,7 +455,6 @@ html{font-size:10pt}
 .mkhf .buttons-component.instance-10{gap:0.5625rem}
 .mkhf .buttons-component.instance-18{gap:0.5625rem}
 .mkhf .buttons-component.instance-11{gap:0.5625rem}
-.mkhf .links-component.instance-7{gap:0rem;font-size:1.5em}
 .mkhf .links-component.instance-11{gap:0rem;font-size:1.5em}
 .mkhf .links-component.instance-1{gap:0rem;font-size:1.5em}
 .mkhf .links-component.instance-10{gap:0rem;font-size:1.5em}

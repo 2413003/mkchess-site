@@ -64,10 +64,13 @@
     '2026-08-13|badminton': 'Due to heat (health & safety)'
   };
 
-  // Every session is cancelled on these dates each year ('MM-DD').
+  // Every session is cancelled on these dates each year ('MM-DD'), and on Easter and every bank
+  // holiday (worked out below). The calendar (mkchess-calendar) has the same list: change both.
   var FIXED_CLOSURES = {
     '01-01': "New Year's Day",
+    '02-14': "Valentine's Day",
     '10-31': 'Halloween',
+    '11-05': 'Bonfire Night',
     '12-24': 'Christmas Eve',
     '12-25': 'Christmas Day',
     '12-26': 'Boxing Day',
@@ -90,10 +93,11 @@
     return new Date(y, month, day);
   }
   var bhCache = {};
-  function bankHolidays(y) {   // England & Wales
+  function bankHolidays(y) {   // England & Wales, and Easter Sunday
     if (bhCache[y]) return bhCache[y];
     var c = {}, es = easterSunday(y);
     c[key(addDays(es, -2))] = 'Good Friday';
+    c[key(es)] = 'Easter Sunday';
     c[key(addDays(es, 1))] = 'Easter Monday';
     c[key(nthWeekday(y, 4, 1, 1))] = 'Early May bank holiday';
     c[key(lastWeekday(y, 4, 1))] = 'Spring bank holiday';
