@@ -2,13 +2,13 @@
 import { initializeApp } from 'firebase/app';
 import {
   initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
-  GoogleAuthProvider, EmailAuthProvider, signInWithPopup, reauthenticateWithPopup, reauthenticateWithCredential, getAdditionalUserInfo,
+  GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
 
 export const codes = {
-  wrong: 'mk/wrong', many: 'auth/too-many-requests', offline: 'auth/network-request-failed', blocked: 'auth/popup-blocked',
+  wrong: 'mk/wrong', many: 'auth/too-many-requests', offline: 'auth/network-request-failed',
   email: 'auth/invalid-email', closed: 'mk/closed', expired: 'mk/expired',
 };
 const app = initializeApp(window.MK_FIREBASE);
@@ -20,7 +20,7 @@ const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
-const CLOSED = ['auth/popup-closed-by-user', 'auth/cancelled-popup-request', 'auth/user-cancelled'];
+const CLOSED = ['auth/user-cancelled', 'auth/redirect-cancelled-by-user'];
 const OLD_LINK = ['auth/expired-action-code', 'auth/invalid-action-code', 'auth/user-not-found', 'auth/user-disabled'];
 const old = (e) => { throw OLD_LINK.includes(e.code) ? fail(codes.expired) : e; };
 const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; };
@@ -29,7 +29,13 @@ export const backend = {
   onUser(fn) {
     onAuthStateChanged(auth, (u) => fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }));
   },
-  async google() { const r = await signInWithPopup(auth, google).catch(quiet); return !!getAdditionalUserInfo(r)?.isNewUser; },
+  // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
+  google() { return signInWithRedirect(auth, google); },
+  // What they came back with: { isNew } from signing in, { confirmed } from proving it is them, or null if they turned back.
+  async returned() {
+    const r = await getRedirectResult(auth).catch(quiet);
+    return r && { isNew: !!getAdditionalUserInfo(r)?.isNewUser, confirmed: r.operationType === 'reauthenticate' };
+  },
   // One form for both: signs in, or joins if there is no account for that address. Firebase doesn't say which of
   // the two was wrong (so that nobody can test who has an account), so joining is what tells them apart.
   async email(address, password) {
@@ -51,8 +57,8 @@ export const backend = {
     if (u.providerData.some((p) => p.providerId === 'password')) {
       try { await reauthenticateWithCredential(u, EmailAuthProvider.credential(u.email, password)); }
       catch (e) { throw NO_MATCH.includes(e.code) || e.code === 'auth/missing-password' ? fail(codes.wrong) : e; }
-    } else await reauthenticateWithPopup(u, google).catch(quiet);
-    await deleteDoc(mine());
-    await deleteUser(u);
+    } else return reauthenticateWithRedirect(u, google);   // carries on in returned(), then removeNow()
+    await this.removeNow();
   },
+  async removeNow() { await deleteDoc(mine()); await deleteUser(auth.currentUser); },
 };

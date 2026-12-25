@@ -23,6 +23,12 @@ const store = {
   get() { return MKC.who(); },
   set(w) { try { if (w) localStorage.setItem('mk-who', w); else localStorage.removeItem('mk-who'); } catch (e) { /* private browsing: this page still works */ } },
 };
+// Why they left for Google ('in' or 'delete'), kept while this tab is away.
+const away = {
+  get() { try { return sessionStorage.getItem('mka-away') || ''; } catch (e) { return ''; } },
+  set(w) { try { if (w) sessionStorage.setItem('mka-away', w); else sessionStorage.removeItem('mka-away'); } catch (e) { /* private browsing */ } },
+};
+async function leave(why, go) { away.set(why); try { await go(); away.set(''); } catch (e) { away.set(''); throw e; } }
 const track = (name, method) => { if (window.gtag) window.gtag('event', name, { method }); };
 const tidy = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const isHome = (city) => /^(milton keynes|mk)$/i.test(city);
@@ -34,7 +40,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'new', 'who', 'you']) $(n).hidden = n !== name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -42,7 +48,6 @@ const MESSAGES = {
   [codes.wrong]: 'Wrong password. If you joined with Google, use the Google button.',
   [codes.many]: 'Too many tries. Wait a few minutes, then try again.',
   [codes.offline]: 'No connection. Try again.',
-  [codes.blocked]: 'Your browser blocked the Google window. Allow it, or use your email.',
   [codes.email]: 'Check your email address.',
   [codes.expired]: 'That link has expired. Enter your email, then press “Forgot password?”.',
 };
@@ -59,7 +64,8 @@ async function run(button, job) {
 // Google refuses to sign people in inside the Instagram and Facebook apps' own browsers.
 if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) { $('google').hidden = true; $('or').hidden = true; }
 { const logo = $('google').querySelector('img'); if (logo.complete && !logo.naturalWidth) logo.remove(); else logo.addEventListener('error', () => logo.remove()); }
-$('google').addEventListener('click', () => run($('google'), async () => { const isNew = await backend.google(); track(isNew ? 'sign_up' : 'login', 'Google'); }));
+$('google').addEventListener('click', () => run($('google'), () => leave('in', () => backend.google())));
+addEventListener('pageshow', (e) => { if (e.persisted && away.get()) location.reload(); });   // the Back button, from Google
 
 const email = $('email'), password = $('password');
 function wrong(input, text) { input.setAttribute('aria-invalid', 'true'); input.focus(); say(text, true, $('go')); }
@@ -152,24 +158,41 @@ $('delete').addEventListener('click', () => {
 $('delete-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   const pw = $('delete-password');
-  if (await run(e.target.querySelector('button'), () => backend.remove(pw.value))) { fold($('delete'), e.target, false); say('Your account is deleted.', false, $('google')); }
+  const go = () => backend.remove(pw.value);
+  if (await run(e.target.querySelector('button'), () => (user && user.password ? go() : leave('delete', go)))) { fold($('delete'), e.target, false); say('Your account is deleted.', false, $('google')); }
   pw.value = '';
 });
 
 // ---------- start ----------
 // Someone who was signed in last time sees their sessions straight away, while Firebase confirms it.
 const last = store.get();
-let checked = false;
+let checked = false, note = null;   // note: something to say once the right screen is up
+const came = away.get();
+away.set('');
 if (link) show('new');
+else if (came) { if (came === 'delete') $('wait').querySelector('h1').textContent = 'Deleting your account…'; show('wait'); }
 else if (last) { me = { who: last, city: HOME }; show('you'); draw(); }
-backend.onUser(async (u) => {
+async function onUser(u) {
   user = u;
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.set(''); password.value = ''; show('in'); return; }
+  if (!u) { me = null; store.set(''); password.value = ''; show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
   if (!me) { store.set(''); show('who', true); return; }
   store.set(me.who);
   if ($('who').hidden || !last) show('you');
   draw();
-});
+  if (note) { say(...note, $('list')); note = null; }
+}
+(async () => {
+  if (came) {
+    const slow = setTimeout(() => { show('in'); say('Something went wrong. Try again.', true, $('google')); }, 20000);
+    try {
+      const back = await backend.returned();
+      if (back && came === 'in') track(back.isNew ? 'sign_up' : 'login', 'Google');
+      if (back && back.confirmed && came === 'delete') { await backend.removeNow(); note = ['Your account is deleted.', false]; }
+    } catch (e) { if (e.code !== codes.closed) note = [MESSAGES[e.code] || 'Something went wrong. Try again.', true]; }
+    clearTimeout(slow);
+  }
+  backend.onUser(onUser);
+})();
