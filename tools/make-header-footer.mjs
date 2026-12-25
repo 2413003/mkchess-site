@@ -13,9 +13,13 @@
   It needs Chrome (CHROME_PATH=/usr/bin/google-chrome, as for the other tools here).
 
   What it writes
-    assets/css/header-footer.css   the home page's style rules that shape its header and footer, and no others
-    in each page of PAGES          the blocks between the  mk:header  and  mk:footer  comments, and the "?v=…" on the
-                                   page's links to header-footer.css and header-footer.js (it changes when either file does)
+    in each page of PAGES
+      the blocks between the  mk:header  and  mk:footer  comments
+      <style id="mk-hf">    the home page's style rules that shape its header and footer, and no others
+      the "?v=…" on the page's links to our other styles and scripts (it changes when the file does)
+    Everything the header needs, the menu's script included, is inside each page and never in a file of its own. Browsers
+    keep files for 10 minutes, so after a publish a phone could pair a new page with old styles, and the logo filled the screen
+    (25 Dec 2026). (7 KB a page once compressed, and one request fewer.)
 
   How the copy is kept exact
     - The markup is the home page's own, with only the addresses changed so they work from another folder.
@@ -29,8 +33,7 @@
     - The copies sit inside the same three boxes as on the home page (.site-wrapper > .site-main > .inner),
       and the tool checks that every rule of the home page picks out the same parts in both places.
 
-  The menu's behaviour on those pages is in assets/js/header-footer.js (the home page has its own script).
-  Run this tool after changing that file too, so that the pages ask for the new copy.
+  The menu's behaviour is the script at the end of the header, the same on every page.
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -42,8 +45,6 @@ import { ROOT } from './lib/paths.mjs';
 
 const CHECK = process.argv.includes('--check');
 const SCOPE = 'mkhf';
-const CSS_OUT = 'assets/css/header-footer.css';
-const JS_FILE = 'assets/js/header-footer.js';
 // Each page that carries a copy, and how to get from it to the top of the site.
 // 404.html is shown at any address, so it sets <base href="/"> and its links are written from the top.
 export const PAGES = [
@@ -250,7 +251,7 @@ const context = [...[...rootVars].filter(([n]) => used(n)).map(([n, v]) => `${n}
 const seen = new Set(); const ctx = context.filter((c) => { const p = c.slice(0, c.indexOf(':')); if (seen.has(p)) return false; seen.add(p); return true; });
 // (declarations from the home page's <body> come first in "context", so they win over the neutral values listed after them)
 
-const fontCss = fontFaces.map((f) => '@font-face{' + f.replace(/url\((['"]?)assets\//g, 'url($1../') + '}').join('\n');
+const fontCss = fontFaces.map((f) => '@font-face{' + f.replace(/url\((['"]?)assets\//g, 'url($1@@assets/') + '}').join('\n');
 const frames = [...new Set(kept.flatMap((k) => [...k.decl.matchAll(/animation(?:-name)?:\s*([\w-]+)/g)].map((m) => m[1])))].filter((n) => keyframes.has(n)).map((n) => keyframes.get(n));
 
 const out = [];
@@ -271,7 +272,8 @@ out.push('/* the home page\'s rules */');
 if (frames.length) out.push(frames.join('\n'));
 out.push(`/* only in the copies */
 .site-wrapper.${SCOPE}{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
-.site-wrapper.${SCOPE}-foot{z-index:100;background:#fff}  /* the menu slides in from here and must cover the page */
+.site-wrapper.${SCOPE}-top{z-index:100}                   /* the menu slides in from here and must cover the page */
+.site-wrapper.${SCOPE}-foot{background:#fff}
 @media (max-width:736px){.${SCOPE} [data-visibility="desktop"]{display:none!important}}
 @media (min-width:737px){.${SCOPE} [data-visibility="mobile"]{display:none!important}}`);
 const css = out.filter(Boolean).join('\n') + '\n';
@@ -279,21 +281,24 @@ const css = out.filter(Boolean).join('\n') + '\n';
 // ---------------------------------------------------------------------------------------------
 // 5. Write, or check
 // ---------------------------------------------------------------------------------------------
-// Each page asks for the stylesheet and the script under a name that changes whenever either of them does
-// (…header-footer.css?v=1a2b3c4d), so a browser can never pair a new page, or a new one of the two, with an old copy of the other.
-const version = crypto.createHash('sha1').update(css).update(read(JS_FILE)).digest('hex').slice(0, 8);
-const stamp = (html) => html.replace(/(assets\/css\/header-footer\.css|assets\/js\/header-footer\.js)(\?v=[0-9a-f]+)?(?=")/g, (m, f) => f + '?v=' + version);
+// The page's own styles and scripts are separate files, asked for under a name that changes whenever the file does
+// (…session.css?v=1a2b3c4d), so a new page does not use an old copy of them. (account.js: src/account/build.mjs does it. A version
+// written by hand, like ?v=20261225c, is left alone.)
+const hash = (f) => crypto.createHash('sha1').update(read(f)).digest('hex').slice(0, 8);
+const stamp = (html) => html.replace(/(<(?:link|script)\b[^>]*?(?:href|src)="(?:\.\.\/)*)(assets\/(?:css|js)\/(?!account(?:-firebase)?\.js)[\w-]+\.(?:css|js))(\?v=[0-9a-f]{8})?(?=")/g, (m, a, f) => a + f + '?v=' + hash(f));
+const RE_STYLE = /<link rel="stylesheet" href="[^"]*header-footer\.css[^"]*">|<style id="mk-hf">[\s\S]*?<\/style>/;
 const changes = [];
 const put = (file, text) => { const f = path.join(ROOT, file); const old = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null; if (old === text) return; changes.push(file); if (!CHECK) fs.writeFileSync(f, text); };
-put(CSS_OUT, css);
+if (/<\/style/i.test(css)) fail('the styles contain </style');
 for (const [file, prefix] of PAGES) {
   const html = read(file);
   if (!RE_HEADER.test(html) || !RE_FOOTER.test(html)) fail(file + ' has no mk:header / mk:footer comments to fill. Add "<!-- mk:header --><!-- /mk:header -->" after <body> and "<!-- mk:footer --><!-- /mk:footer -->" before </body>.');
-  const next = html.replace(RE_HEADER, () => headerBlock(prefix)).replace(RE_FOOTER, () => footerBlock(prefix));
+  if (!RE_STYLE.test(html)) fail(file + ' has no <style id="mk-hf"></style> in its <head> to fill.');
+  const next = html.replace(RE_HEADER, () => headerBlock(prefix)).replace(RE_FOOTER, () => footerBlock(prefix))
+    .replace(RE_STYLE, () => `<style id="mk-hf">\n${css.replaceAll('@@', prefix)}</style>`).replace(/<script src="[^"]*header-footer\.js[^"]*" defer><\/script>\n?/, '');
   const own = next.replace(RE_HEADER, '').replace(RE_FOOTER, '');
   const clash = [...new Set([...(header + footer).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))].filter((id) => new RegExp('\\bid="' + id + '"').test(own));
   if (clash.length) fail(file + ' uses an id that the header or footer also uses: ' + clash.join(', '));
-  for (const need of [CSS_OUT, JS_FILE]) if (!own.includes(need + '"') && !own.includes(need + '?v=')) fail(file + ' does not load ' + need);
   put(file, stamp(next));
 }
 const summary = `${kept.length} rules, ${(css.length / 1024).toFixed(1)} KB, ${usedIcons.length} icons, ${PAGES.length} pages`;

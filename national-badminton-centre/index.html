@@ -19,13 +19,529 @@
 <link rel="icon" type="image/png" href="../assets/images/favicon.png">
 <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png">
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../assets/css/mk.css">
-<link rel="stylesheet" href="../assets/css/session.css">
-<link rel="stylesheet" href="../assets/css/header-footer.css?v=29ee54c7">
-<script src="../assets/js/sessions.js" defer></script>
-<script src="../assets/js/celebrate.js" defer></script>
-<script src="../assets/js/session.js" defer></script>
-<script src="../assets/js/header-footer.js?v=29ee54c7" defer></script>
+<link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
+<link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
+<style id="mk-hf">
+/* The site's header and footer on every page except the home page.
+   Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
+   .mkhf is the box around each copy. */
+@font-face{font-family:'Sora';font-style:normal;font-weight:300;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:300;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:400;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:500;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:600;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:700;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Sora';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/f/sora-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Sora';font-style:normal;font-weight:800;font-display:swap;src:url(../assets/f/sora-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* the pages' own rules for pictures must not reach in here */
+.mkhf img{display:inline;max-width:none}
+/* the home page's base text size: its header and footer are measured in multiples of it ("rem").
+   Because of this, the page's own styles must use px, never rem. */
+html{font-size:10pt}
+@media (max-width: 1680px){html{font-size:7pt}}
+@media (max-width: 1280px){html{font-size:7pt}}
+@media (max-width: 980px){html{font-size:6pt}}
+@media (max-width: 736px){html{font-size:6pt}}
+/* what else the home page's <html> and <body> give its header and footer */
+.site-wrapper.mkhf{--site-language-alignment:left;--site-language-direction:ltr;--site-language-flex-alignment:flex-start;--site-language-indent-left:1;--site-language-indent-right:0;--site-language-margin-left:0;--site-language-margin-right:auto;--viewport-height:100vh;font-size:1rem;line-height:1.6;-webkit-text-size-adjust:none;word-wrap:break-word;font-family:Sora,sans-serif;color:#1d1d1f;font-style:normal;font-weight:400;font-variant:normal;font-stretch:normal;letter-spacing:normal;text-transform:none;white-space:normal;-webkit-font-smoothing:auto;-moz-osx-font-smoothing:auto;text-size-adjust:none}
+/* the home page's rules */
+.mkhf div,div.mkhf,.mkhf span,.mkhf p,.mkhf a,.mkhf img,.mkhf ul,.mkhf li,.mkhf footer,.mkhf header{margin:0;padding:0;border:0;font-size:100%;font:inherit;vertical-align:baseline}
+.mkhf footer,.mkhf header{display:block}
+.mkhf ul{list-style:none}
+.mkhf *,*.mkhf,.mkhf *::before,*.mkhf::before,.mkhf *::after,*.mkhf::after{box-sizing:border-box}
+.mkhf a{color:inherit;text-decoration:underline;transition:color 0.25s ease}
+.site-wrapper.mkhf{-webkit-overflow-scrolling:touch;align-items:center;display:flex;flex-direction:column;justify-content:flex-end;min-height:var(--viewport-height);overflow:hidden;position:relative;z-index:2}
+.mkhf .site-main{--alignment:var(--site-language-alignment);--flex-alignment:var(--site-language-flex-alignment);--indent-left:var(--site-language-indent-left);--indent-right:var(--site-language-indent-right);--margin-left:var(--site-language-margin-left);--margin-right:var(--site-language-margin-right);--border-radius-tl:0;--border-radius-tr:0;--border-radius-br:0;--border-radius-bl:0;align-items:center;display:flex;flex-grow:0;flex-shrink:0;justify-content:center;max-width:100%;position:relative;text-align:var(--alignment);z-index:1}
+.mkhf .site-main > .inner{--padding-horizontal:0rem;--padding-vertical:0rem;--spacing:0rem;--width:100vw;border-radius:var(--border-radius-tl) var(--border-radius-tr) var(--border-radius-br) var(--border-radius-bl);max-width:100%;position:relative;width:var(--width);z-index:1;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .site-main > .inner > header{margin-bottom:var(--spacing);border-top-left-radius:inherit;border-top-right-radius:inherit}
+.mkhf .site-main > .inner > footer{margin-top:var(--spacing);border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.mkhf .site-main > .inner > * > *{margin-top:var(--spacing);margin-bottom:var(--spacing)}
+.mkhf .site-main > .inner > * > :first-child{margin-top:0!important}
+.mkhf .site-main > .inner > * > :last-child{margin-bottom:0!important}
+.mkhf .site-main > .inner > * > .full{margin-left:calc(0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
+.mkhf .site-main > .inner > * > .full.screen{border-radius:0!important;max-width:100vw;position:relative;width:100vw;left:50%;margin-left:-50vw;right:auto}
+.mkhf .image-component{display:block;line-height:0;max-width:100%;position:relative}
+.mkhf .image-component > .frame{-webkit-backface-visibility:hidden;-webkit-transform:translate3d(0, 0, 0);display:inline-block;max-width:100%;overflow:hidden;vertical-align:top;width:100%}
+.mkhf .image-component > .frame > img{border-radius:0!important;max-width:100%;vertical-align:top;width:inherit}
+.mkhf .image-component.instance-2{text-align:left}
+.mkhf .image-component.instance-2 > .frame{width:6rem;transition:none}
+.mkhf .image-component.instance-2 > .frame > img{-webkit-touch-callout:none;user-select:none;transition:none}
+.mkhf .icons-component{display:flex;flex-wrap:wrap;justify-content:var(--flex-alignment);letter-spacing:0;padding:0}
+.mkhf .icons-component > li{position:relative;z-index:1}
+.mkhf .icons-component > li > a{align-items:center;display:flex;justify-content:center}
+.mkhf .icons-component > li > a > svg{display:block;pointer-events:none;position:relative}
+.mkhf .icons-component > li > a > .label{display:none}
+.mkhf .icons-component.instance-9{font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-9 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
+.mkhf .icons-component.instance-9 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
+.mkhf .icons-component.instance-9 > li > a:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-9 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-9 > li > a.n01{cursor:pointer}
+.mkhf .icons-component.instance-4{justify-content:flex-start;font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-4 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
+.mkhf .icons-component.instance-4 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
+.mkhf .icons-component.instance-4 > li > a:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-4 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-4 > li > a.n01{cursor:pointer}
+.mkhf .icons-component.instance-1{justify-content:flex-start;font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-1 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
+.mkhf .icons-component.instance-1 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
+.mkhf .icons-component.instance-1 > li > a:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-1 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-1 > li > a.n01{cursor:pointer}
+.mkhf .icons-component.instance-14{font-size:3.125em;gap:2rem}
+.mkhf .icons-component.instance-14 > li > a{border-radius:100%;height:1em;width:1em;transition:transform 0.25s ease, color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .icons-component.instance-14 > li > a > svg{height:100%;width:100%;fill:#000000;transition:fill 0.25s ease}
+.mkhf .icons-component.instance-14 > li > a:hover > svg{fill:rgba(0,0,0,0.871)!important}
+.mkhf .icons-component.instance-14 > li > a:hover{transform:translateY(-11.25%)}
+.mkhf .icons-component.instance-6{justify-content:flex-start;font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-6 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
+.mkhf .icons-component.instance-6 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
+.mkhf .icons-component.instance-6 > li > a:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-6 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .icons-component.instance-6 > li > a.n01{cursor:pointer}
+.mkhf .container-component{position:relative}
+.mkhf .container-component > .wrapper{vertical-align:top;position:relative;max-width:100%;border-radius:inherit}
+.mkhf .container-component > .wrapper > .inner{vertical-align:top;position:relative;max-width:100%;border-radius:inherit;text-align:var(--alignment)}
+.mkhf .container-component.instance-16{--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;display:flex;width:100%;align-items:center;justify-content:center;background-color:#FFFFFF}
+.mkhf .container-component.instance-16:not(:last-child){margin-bottom:0rem!important}
+.mkhf .container-component.instance-16 > .wrapper > .inner{--gutters:0rem;--padding-horizontal:2.5rem;--padding-vertical:0.5rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-16 > .wrapper{max-width:var(--width);width:100%}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner{flex-wrap:wrap;display:flex;align-items:center}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > *{flex-grow:0;flex-shrink:0;max-width:100%;text-align:var(--alignment);padding:0 0 0 var(--gutters)}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > * > *{margin-bottom:var(--spacing);margin-top:var(--spacing)}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > * > *:first-child{margin-top:0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > * > *:last-child{margin-bottom:0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > *:first-child{margin-left:calc(var(--gutters) * -1)}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(1){width:20%}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(2){width:20%;--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(3){width:20%}
+.mkhf .container-component.instance-13{--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;display:flex;width:100%;align-items:flex-start;justify-content:center;background-color:#FFFFFF}
+.mkhf .container-component.instance-13 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:0rem;--padding-vertical:1rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-13 > .wrapper{max-width:var(--width);width:100%}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner{flex-wrap:wrap;display:flex;align-items:center}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner > *{flex-grow:0;flex-shrink:0;max-width:100%;text-align:var(--alignment);padding:0 0 0 var(--gutters)}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner > * > *{margin-bottom:var(--spacing);margin-top:var(--spacing)}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner > * > *:first-child{margin-top:0!important}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner > * > *:last-child{margin-bottom:0!important}
+.mkhf .container-component.instance-13.columns > .wrapper > .inner > *:first-child{margin-left:calc(var(--gutters) * -1)}
+.mkhf .container-component.instance-13 > .wrapper > .inner > :nth-child(1){width:calc(33.33333% + (var(--gutters) / 3));--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto}
+.mkhf .container-component.instance-13 > .wrapper > .inner > :nth-child(2){width:calc(33.33333% + (var(--gutters) / 3))}
+.mkhf .container-component.instance-13 > .wrapper > .inner > :nth-child(3){width:calc(33.33333% + (var(--gutters) / 3));--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto}
+.mkhf .container-component.instance-95 > .wrapper{display:inline-block;width:30rem;background-color:transparent}
+.mkhf .container-component.instance-95 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:1rem;--padding-vertical:1rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-95.default > .wrapper > .inner > *{margin-bottom:var(--spacing);margin-top:var(--spacing)}
+.mkhf .container-component.instance-95.default > .wrapper > .inner > *:first-child{margin-top:0!important}
+.mkhf .container-component.instance-95.default > .wrapper > .inner > *:last-child{margin-bottom:0!important}
+.mkhf .container-component.instance-96{--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-96 > .wrapper{display:block;margin:0 auto 0 0;width:30rem;background-color:transparent}
+.mkhf .container-component.instance-96 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:1rem;--padding-vertical:1rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-84{--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-84 > .wrapper{display:block;margin:0 auto 0 0;width:30rem;background-color:transparent}
+.mkhf .container-component.instance-84 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:1rem;--padding-vertical:1rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-84.default > .wrapper > .inner > *{margin-bottom:var(--spacing);margin-top:var(--spacing)}
+.mkhf .container-component.instance-84.default > .wrapper > .inner > *:first-child{margin-top:0!important}
+.mkhf .container-component.instance-84.default > .wrapper > .inner > *:last-child{margin-bottom:0!important}
+.mkhf .container-component.instance-28{--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto;display:flex;width:100%;align-items:center;justify-content:center;background-color:transparent}
+.mkhf .container-component.instance-28 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:4rem;--padding-vertical:2.5rem;--spacing:1rem;padding:var(--padding-vertical) var(--padding-horizontal)}
+.mkhf .container-component.instance-28 > .wrapper{max-width:var(--width);width:100%}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner{flex-wrap:wrap;display:flex;align-items:flex-start}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *{flex-grow:0;flex-shrink:0;max-width:100%;text-align:var(--alignment);padding:0 0 0 var(--gutters)}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > * > *{margin-bottom:var(--spacing);margin-top:var(--spacing)}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > * > *:first-child{margin-top:0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > * > *:last-child{margin-bottom:0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *:first-child{margin-left:calc(var(--gutters) * -1)}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:first-child{border-top-left-radius:inherit}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:last-child{border-top-right-radius:inherit}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(1){width:calc(20% + (var(--gutters) / 5));--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(2){width:calc(20% + (var(--gutters) / 5))}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(3){width:calc(20% + (var(--gutters) / 5))}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(4){width:calc(20% + (var(--gutters) / 5))}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(5){width:calc(20% + (var(--gutters) / 5));--alignment:right;--flex-alignment:flex-end;--indent-left:0;--indent-right:1;--margin-left:auto;--margin-right:0}
+.mkhf #header{margin-bottom:0rem!important}
+.mkhf #footer{margin-top:0rem!important}
+.mkhf .text-component{direction:var(--site-language-direction);position:relative}
+.mkhf .text-component.instance-164{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
+.mkhf .text-component.instance-167{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
+.mkhf .text-component.instance-20{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
+.mkhf .text-component.instance-42{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
+.mkhf .text-component.instance-133{text-align:left;color:#000000;font-family:'Sora', sans-serif;letter-spacing:0.15rem;width:calc(100% + 0.15rem);font-size:1.25em;line-height:1.25;font-weight:700}
+.mkhf .divider-component{align-items:center;border:0;display:flex;justify-content:var(--flex-alignment);min-height:1rem;padding:0;position:relative;width:100%}
+.mkhf .divider-component::before{content:''}
+.mkhf .divider-component.instance-3::before{width:100%;background-color:#000000;height:1px;border-radius:0px}
+.mkhf .divider-component.instance-1::before{width:100%;background-color:#000000;height:1px;border-radius:0px}
+.mkhf .buttons-component{cursor:default;display:flex;justify-content:var(--flex-alignment);letter-spacing:0;padding:0}
+.mkhf .buttons-component > li{max-width:100%;text-align:var(--alignment)}
+.mkhf .buttons-component > li > a{align-items:center;justify-content:center;max-width:100%;text-align:center;text-decoration:none;vertical-align:middle;white-space:nowrap}
+.mkhf .buttons-component.instance-6{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-6 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-6 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-6 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-6 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-6 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-12{--flex-alignment:center;--alignment:center;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-12 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-12 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-12 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-12 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-12 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-13{--flex-alignment:center;--alignment:center;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-13 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-13 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-13 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-13 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-13 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-5{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-5 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-5 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-5 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-5 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-5 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-5 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-23{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-23 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-23 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-23 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-23 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-23 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-23 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-22{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-22 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-22 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-22 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-22 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-22 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-22 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-3{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-3 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-3 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-3 > li > a > .label{direction:var(--site-language-direction);overflow:hidden}
+.mkhf .buttons-component.instance-3 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-3 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-9{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-9 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-9 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-9 > li > a > .label{direction:var(--site-language-direction);overflow:hidden}
+.mkhf .buttons-component.instance-9 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-9 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-7{--flex-alignment:center;--alignment:center;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-7 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;background-color:#FFFFFF;color:#000000;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-7 > li > a > svg{display:block;fill:#000000;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-7 > li > a > .label{direction:var(--site-language-direction);overflow:hidden}
+.mkhf .buttons-component.instance-7 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-7 > li > a.n01{cursor:pointer}
+.mkhf .buttons-component.instance-10{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-10 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-10 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-10 > li > a > .label{direction:var(--site-language-direction);overflow:hidden}
+.mkhf .buttons-component.instance-10 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-10 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-10 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-18{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-18 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;justify-content:flex-start;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-18 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-18 > li > a > .label{direction:var(--site-language-direction);overflow:hidden;flex-grow:1;flex-shrink:1;text-align:right;width:100%}
+.mkhf .buttons-component.instance-18 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-18 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-18 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .buttons-component.instance-11{--flex-alignment:flex-start;--alignment:left;gap:0.75rem;flex-direction:row;flex-wrap:wrap}
+.mkhf .buttons-component.instance-11 > li > a{display:inline-flex;width:100vw;height:5rem;line-height:5rem;padding:0 2.5rem;vertical-align:middle;font-family:'Sora', sans-serif;letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em;font-weight:700;border-radius:1.25rem;background-color:#000000;color:#FFFFFF;transition:color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease}
+.mkhf .buttons-component.instance-11 > li > a > svg{display:block;fill:#FFFFFF;flex-grow:0;flex-shrink:0;height:100%;min-width:16px;pointer-events:none;width:1em;margin-left:-0.125em;margin-right:calc(3rem + 0.2rem);transition:fill 0.25s ease}
+.mkhf .buttons-component.instance-11 > li > a > .label{direction:var(--site-language-direction);overflow:hidden}
+.mkhf .buttons-component.instance-11 > li > a.n01 > svg{fill:#000000}
+.mkhf .buttons-component.instance-11 > li > a.n01{background-color:#FFFFFF;color:#000000;cursor:pointer}
+.mkhf .buttons-component.instance-11 > li > a.n01:hover{background-color:#EDEDED!important}
+.mkhf .links-component{display:flex;justify-content:var(--flex-alignment);letter-spacing:0;line-height:1.5;padding:0}
+.mkhf .links-component > li{position:relative;text-align:var(--alignment)}
+.mkhf .links-component > li > a{direction:var(--site-language-direction);display:block}
+.mkhf .links-component.instance-11{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
+.mkhf .links-component.instance-11 > li > a{color:#424242;text-decoration:none}
+.mkhf .links-component.instance-11 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-1{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
+.mkhf .links-component.instance-1 > li > a{color:#424242;text-decoration:none}
+.mkhf .links-component.instance-1 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-10{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
+.mkhf .links-component.instance-10 > li > a{color:#424242;text-decoration:none}
+.mkhf .links-component.instance-10 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-4{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
+.mkhf .links-component.instance-4 > li > a{color:#424242;text-decoration:none}
+.mkhf .links-component.instance-4 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-5{--flex-alignment:flex-start;--alignment:left;gap:0.5rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.15rem;margin-right:-0.15rem;font-size:1.25em;font-weight:600}
+.mkhf .links-component.instance-5 > li > a{color:#424242;text-decoration:none}
+.mkhf .links-component.instance-5 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-3{--flex-alignment:flex-start;--alignment:left;gap:1rem;flex-direction:column;flex-wrap:nowrap;font-family:'Sora', sans-serif;letter-spacing:0.175rem;margin-right:-0.175rem;font-size:1.125em;font-weight:800}
+.mkhf .links-component.instance-3 > li::before{display:none}
+.mkhf .links-component.instance-3 > li > a{color:#000000;text-decoration:none}
+.mkhf .links-component.instance-3 > li > a:hover{text-decoration:underline}
+.mkhf .links-component.instance-3 > li.n01 > a{cursor:pointer}
+.mkhf .links-component.instance-3 > li.n02 > a{cursor:pointer}
+@media (max-width: 980px){
+.mkhf .container-component.instance-96{--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-84{--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto}
+.mkhf .container-component.instance-28{--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner{flex-direction:column!important;flex-wrap:nowrap!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *:first-child{margin-left:0!important;padding-top:0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *{padding:calc(var(--gutters) * 0.5) 0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *:last-child{padding-bottom:0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:first-of-type{border-top-left-radius:inherit;border-top-right-radius:inherit}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:last-of-type{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:first-of-type{border-bottom-left-radius:0!important}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > div:last-of-type{border-top-right-radius:0!important}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(1){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(2){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(3){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(4){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-28 > .wrapper > .inner > :nth-child(5){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;min-height:100%!important;width:100%!important}
+}
+@media (max-width: 736px){
+.mkhf .site-main > .inner{--padding-horizontal:0rem;--padding-vertical:0rem;--spacing:0rem}
+.mkhf .site-main > .inner > * > .full{margin-left:calc(0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
+.mkhf .site-main > .inner > * > .full.screen{margin-left:-50vw}
+.mkhf .image-component.instance-2 > .frame{width:6rem}
+.mkhf .icons-component.instance-9{font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-4{font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-1{font-size:2.375em;gap:2rem}
+.mkhf .icons-component.instance-14{font-size:3.625em;gap:1.375rem}
+.mkhf .icons-component.instance-6{font-size:2.375em;gap:2rem}
+.mkhf .container-component.instance-16:not(:last-child){margin-bottom:0rem!important}
+.mkhf .container-component.instance-16 > .wrapper > .inner{--gutters:0rem;--padding-horizontal:2rem;--padding-vertical:0.5rem;--spacing:1rem}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner{flex-direction:column!important;flex-wrap:nowrap!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > *:first-child{margin-left:0!important;padding-top:0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > *{padding:calc(var(--gutters) * 0.5) 0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > *:last-child{padding-bottom:0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > div:first-of-type{border-top-left-radius:inherit;border-top-right-radius:inherit}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > div:last-of-type{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > div:first-of-type{border-bottom-left-radius:0!important}
+.mkhf .container-component.instance-16.columns > .wrapper > .inner > div:last-of-type{border-top-right-radius:0!important}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(1){min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(2){--alignment:left;--flex-alignment:flex-start;--indent-left:1;--indent-right:0;--margin-left:0;--margin-right:auto;min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-16 > .wrapper > .inner > :nth-child(3){min-height:100%!important;width:100%!important}
+.mkhf .container-component.instance-13 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:0rem;--padding-vertical:1rem;--spacing:1rem}
+.mkhf .container-component.instance-13 > .wrapper > .inner > :nth-child(1){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto}
+.mkhf .container-component.instance-13 > .wrapper > .inner > :nth-child(3){--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto}
+.mkhf .container-component.instance-95 > .wrapper > .inner{--gutters:2rem;--padding-horizontal:1rem;--padding-vertical:1rem;--spacing:1rem}
+.mkhf .container-component.instance-96 > .wrapper{display:block;margin:0 auto 0 0}
+.mkhf .container-component.instance-96 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:1rem;--padding-vertical:3rem;--spacing:1rem}
+.mkhf .container-component.instance-84 > .wrapper{display:block;margin:0 auto 0 0}
+.mkhf .container-component.instance-84 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:1rem;--padding-vertical:3rem;--spacing:1rem}
+.mkhf .container-component.instance-28 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:3rem;--padding-vertical:3rem;--spacing:1rem}
+.mkhf .container-component.instance-28.columns > .wrapper > .inner > *{padding:calc(var(--gutters) * 0.5) 0!important}
+.mkhf #header{margin-bottom:0rem!important}
+.mkhf #footer{margin-top:0rem!important}
+.mkhf .text-component.instance-164{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
+.mkhf .text-component.instance-167{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
+.mkhf .text-component.instance-20{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
+.mkhf .text-component.instance-42{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
+.mkhf .text-component.instance-133{letter-spacing:0.13125rem;width:calc(100% + 0.13125rem);font-size:1.5em;line-height:1.5}
+.mkhf .divider-component.instance-3::before{width:100rem}
+.mkhf .divider-component.instance-1::before{width:100rem}
+.mkhf .buttons-component.instance-6{gap:0.75rem}
+.mkhf .buttons-component.instance-6 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-6 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-12{gap:0.75rem}
+.mkhf .buttons-component.instance-12 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-12 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-13{gap:0.75rem}
+.mkhf .buttons-component.instance-13 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-13 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-5{gap:0.75rem}
+.mkhf .buttons-component.instance-5 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-5 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-23{gap:0.75rem}
+.mkhf .buttons-component.instance-23 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-23 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-22{gap:0.75rem}
+.mkhf .buttons-component.instance-22 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-22 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-3{gap:0.75rem}
+.mkhf .buttons-component.instance-3 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-3 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-9{gap:0.75rem}
+.mkhf .buttons-component.instance-9 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-9 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-7{gap:0.75rem}
+.mkhf .buttons-component.instance-7 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-7 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-10{gap:0.75rem}
+.mkhf .buttons-component.instance-10 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-10 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-18{gap:0.75rem}
+.mkhf .buttons-component.instance-18 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-18 > li > a > svg{width:1em}
+.mkhf .buttons-component.instance-11{gap:0.75rem}
+.mkhf .buttons-component.instance-11 > li > a{letter-spacing:0.2rem;padding-left:calc(0.2rem + 2.5rem);font-size:1.625em}
+.mkhf .buttons-component.instance-11 > li > a > svg{width:1em}
+.mkhf .links-component.instance-11{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
+.mkhf .links-component.instance-1{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
+.mkhf .links-component.instance-10{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
+.mkhf .links-component.instance-4{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
+.mkhf .links-component.instance-5{gap:0rem;letter-spacing:0.13125rem;margin-right:-0.13125rem;font-size:1.5em}
+.mkhf .links-component.instance-3{gap:1rem;letter-spacing:0.153125rem;margin-right:-0.153125rem;font-size:1.125em}
+}
+@media (max-width: 480px){
+.mkhf .site-main > .inner{--spacing:0rem}
+.mkhf .container-component.instance-16 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .container-component.instance-13 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .container-component.instance-95 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .container-component.instance-96 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .container-component.instance-84 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .container-component.instance-28 > .wrapper > .inner{--spacing:0.875rem}
+.mkhf .buttons-component.instance-6{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-6 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-12{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-12 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-13{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-13 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-5{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-5 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-23{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-23 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-22{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-22 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-3{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-3 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-9{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-9 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-7{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-7 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-10{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-10 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-18{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-18 > li > a{max-width:100%;width:100%}
+.mkhf .buttons-component.instance-11{flex-direction:column;flex-wrap:nowrap}
+.mkhf .buttons-component.instance-11 > li > a{max-width:100%;width:100%}
+}
+@media (max-width: 360px){
+.mkhf .site-main > .inner{--padding-horizontal:0rem;--padding-vertical:0rem;--spacing:0rem}
+.mkhf .site-main > .inner > * > .full{margin-left:calc(-0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
+.mkhf .site-main > .inner > * > .full.screen{margin-left:-50vw}
+.mkhf .icons-component.instance-9{gap:1.5rem}
+.mkhf .icons-component.instance-4{gap:1.5rem}
+.mkhf .icons-component.instance-1{gap:1.5rem}
+.mkhf .icons-component.instance-14{gap:1.03125rem}
+.mkhf .icons-component.instance-6{gap:1.5rem}
+.mkhf .container-component.instance-16 > .wrapper > .inner{--gutters:0rem;--padding-horizontal:1.5rem;--padding-vertical:0.375rem;--spacing:0.75rem}
+.mkhf .container-component.instance-13 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0rem;--padding-vertical:0.75rem;--spacing:0.75rem}
+.mkhf .container-component.instance-95 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0.75rem;--padding-vertical:0.75rem;--spacing:0.75rem}
+.mkhf .container-component.instance-96 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0.75rem;--padding-vertical:2.25rem;--spacing:0.75rem}
+.mkhf .container-component.instance-84 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:0.75rem;--padding-vertical:2.25rem;--spacing:0.75rem}
+.mkhf .container-component.instance-28 > .wrapper > .inner{--gutters:1.5rem;--padding-horizontal:2.25rem;--padding-vertical:2.25rem;--spacing:0.75rem}
+.mkhf .text-component.instance-164{font-size:1.5em}
+.mkhf .text-component.instance-167{font-size:1.5em}
+.mkhf .text-component.instance-20{font-size:1.5em}
+.mkhf .text-component.instance-42{font-size:1.5em}
+.mkhf .text-component.instance-133{font-size:1.5em}
+.mkhf .buttons-component.instance-6{gap:0.5625rem}
+.mkhf .buttons-component.instance-12{gap:0.5625rem}
+.mkhf .buttons-component.instance-13{gap:0.5625rem}
+.mkhf .buttons-component.instance-5{gap:0.5625rem}
+.mkhf .buttons-component.instance-23{gap:0.5625rem}
+.mkhf .buttons-component.instance-22{gap:0.5625rem}
+.mkhf .buttons-component.instance-3{gap:0.5625rem}
+.mkhf .buttons-component.instance-9{gap:0.5625rem}
+.mkhf .buttons-component.instance-7{gap:0.5625rem}
+.mkhf .buttons-component.instance-10{gap:0.5625rem}
+.mkhf .buttons-component.instance-18{gap:0.5625rem}
+.mkhf .buttons-component.instance-11{gap:0.5625rem}
+.mkhf .links-component.instance-11{gap:0rem;font-size:1.5em}
+.mkhf .links-component.instance-1{gap:0rem;font-size:1.5em}
+.mkhf .links-component.instance-10{gap:0rem;font-size:1.5em}
+.mkhf .links-component.instance-4{gap:0rem;font-size:1.5em}
+.mkhf .links-component.instance-5{gap:0rem;font-size:1.5em}
+.mkhf .links-component.instance-3{gap:0.75rem;font-size:1.125em}
+}
+.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2) *{all:unset}
+.mkhf :is(#sidebar,#sidebar2) *::before,.mkhf :is(#sidebar,#sidebar2) *::after{content:none}
+.mkhf :is(#sidebar,#sidebar2){position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:block;visibility:hidden;pointer-events:none;background-color:rgba(0,0,0,0);color:#1d1d1f;font:500 17px/1.2 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;touch-action:none;transition:background-color .3s ease,visibility 0s linear .3s}
+.mkhf :is(#sidebar,#sidebar2).is-open{visibility:visible;pointer-events:auto;background-color:rgba(0,0,0,.32);transition:background-color .3s ease,visibility 0s}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper{position:absolute;top:0;bottom:0;left:0;display:block;box-sizing:border-box;width:320px;max-width:calc(100% - 56px);overflow:hidden;background-color:#fff;border-radius:0 24px 24px 0;box-shadow:0 24px 64px rgba(0,0,0,.24);transform:translate3d(-110%,0,0);transition:transform .3s cubic-bezier(.4,0,1,1)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.wrapper{transform:translate3d(0,0,0);transition:transform .45s cubic-bezier(.32,.72,0,1)}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper>.inner{position:absolute;top:calc(var(--mk-top,12px) + var(--mk-s,44px) + 8px);right:0;bottom:0;left:0;display:block;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 12px 24px max(8px,calc(var(--mk-x,18px) + var(--mk-s,44px)/2 - 28px));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+.mkhf :is(#sidebar,#sidebar2) :is(ul,li,hr){display:block}
+.mkhf :is(#sidebar,#sidebar2) a{display:flex;align-items:center;box-sizing:border-box;border-radius:14px;cursor:pointer;transition:background-color .15s ease}
+.mkhf :is(#sidebar,#sidebar2) svg{display:block;flex:none;width:24px;height:24px}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component{position:absolute;z-index:1;top:var(--mk-y,12px);left:var(--mk-x,18px);transition:transform .24s cubic-bezier(.4,0,.2,1)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component{transform:var(--mk-lift,none)}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a{justify-content:center;width:var(--mk-s,44px);height:var(--mk-s,44px);border-radius:50%;transition:none}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:24px;height:22px;overflow:visible;stroke:#000;stroke-width:2;stroke-linecap:round}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:transform .12s cubic-bezier(.4,0,.2,1)}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg>g{transform-origin:12px 11px;transition-duration:.24s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g{transition-delay:.12s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg>g>line{transition:opacity 0s linear .12s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g:first-child>line{transform-origin:12px 5px}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g:last-child>line{transform-origin:12px 17px}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g{transition-duration:.15s;transition-delay:0s;transform:translateY(6px)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g:last-child{transform:translateY(-6px)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g>line{transition-duration:.15s;transition-delay:.15s;transform:rotate(45deg)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g:last-child>line{transform:rotate(-45deg)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g>line{transition-delay:.15s;opacity:0}
+.mkhf :is(#sidebar,#sidebar2).is-away>.icons-component{opacity:0;transition:opacity .12s linear}
+.mkhf :is(#sidebar,#sidebar2).is-away>.icons-component :is(g,line){transition-delay:.3s}
+.mkhf :is(#sidebar,#sidebar2) .icons-component .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mkhf :is(#sidebar,#sidebar2) .buttons-component a{gap:16px;height:52px;padding:0 16px}
+.mkhf :is(#sidebar,#sidebar2) .divider-component{height:1px;margin:12px 16px;background-color:#e3e3e8}
+.mkhf :is(#sidebar,#sidebar2) .links-component a{height:44px;padding:0 16px;border-radius:12px;color:#6e6e73;font-size:15px}
+.mkhf :is(#sidebar,#sidebar2) a:hover{background-color:transparent!important}
+@media (hover:hover){
+.mkhf :is(#sidebar,#sidebar2) a:hover{background-color:#f5f5f7!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:hover{background-color:#ededed!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:is(:root:has(:is(#opensidebardesktop,#opensidebarmobile) a:hover) *){background-color:#ededed}
+}
+.mkhf :is(#sidebar,#sidebar2) a:active{background-color:#e8e8ed!important}
+.mkhf :is(#sidebar,#sidebar2) a:focus-visible{outline:3px solid #1ed760;outline-offset:2px}
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px;transition:opacity 0s linear .22s}
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg:is(:root:has(:is(#sidebar,#sidebar2).is-open) *){opacity:0;transition:none}
+.mkhf #opensidebarmobile{justify-content:flex-start;padding-left:calc(26px - 1em)}
+.mkhf #sidebar2>.wrapper>.inner{padding-left:max(4px,calc(var(--mk-x,18px) + var(--mk-s,44px)/2 - 22px))}
+.mkhf #sidebar2 :is(.buttons-component,.links-component) a{padding-left:10px}
+@media (min-width:1681px){
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:36px;height:33px}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g{transform:scale(.6667)}
+}
+@media (hover:none){
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) a:hover{background-color:#fff!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:active{background-color:transparent!important}
+}
+@media (prefers-reduced-motion:reduce){
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper,.mkhf :is(#sidebar,#sidebar2)>.icons-component,.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:none!important}
+}
+.mkhf :is(#desktop,#mobile)>.wrapper>.inner{flex-flow:row nowrap!important;box-sizing:border-box;height:56px;--gutters:0rem;--padding-vertical:0rem}
+.mkhf :is(#desktop,#mobile)>.wrapper>.inner>div:nth-child(n){flex:none;width:auto!important;min-height:0!important;padding:0!important}
+.mkhf :is(#desktop,#mobile)>.wrapper>.inner>div:last-child{margin-left:auto}
+.mkhf .mk-logo{display:flex;align-items:center;gap:6px;height:48px;margin-left:7px;color:#000;text-decoration:none}
+.mkhf .mk-logo>img{display:block;width:28px;height:17.5px;object-fit:cover;object-position:0 27.6%}
+.mkhf .mk-logo>svg{display:block;width:72px;height:12px;fill:#000}
+.mkhf .mk-acct{display:flex;align-items:center;height:48px;padding-right:calc(2.375em - 18px)}
+.mkhf .mk-acct>a{position:relative;width:36px;height:36px;align-items:center;justify-content:center;border-radius:18px;color:#000;text-decoration:none}
+.mkhf .mk-acct>a::after{content:"";position:absolute;inset:-6px}
+.mkhf .mk-acct>.mk-signin{display:var(--mk-out,inline-flex)}
+.mkhf .mk-acct>.mk-me{display:var(--mk-in,none)}
+.mkhf .mk-acct>a>svg{display:block;width:24px;height:24px}
+@media (max-width:736px){
+.mkhf .mk-acct{padding-right:8px}
+}
+@media (min-width:1681px){
+.mkhf :is(#desktop,#mobile)>.wrapper>.inner{height:80px}
+.mkhf .mk-logo{gap:9px;height:72px;margin-left:10px}
+.mkhf .mk-logo>img{width:42px;height:26.25px}
+.mkhf .mk-logo>svg{width:108px;height:18px}
+.mkhf .mk-acct>a>svg{width:36px;height:36px}
+}
+.mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
+/* only in the copies */
+.site-wrapper.mkhf{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
+.site-wrapper.mkhf-top{z-index:100}                   /* the menu slides in from here and must cover the page */
+.site-wrapper.mkhf-foot{background:#fff}
+@media (max-width:736px){.mkhf [data-visibility="desktop"]{display:none!important}}
+@media (min-width:737px){.mkhf [data-visibility="mobile"]{display:none!important}}
+</style>
+<script src="../assets/js/sessions.js?v=89de5fd5" defer></script>
+<script src="../assets/js/celebrate.js?v=82c68753" defer></script>
+<script src="../assets/js/session.js?v=67fb275a" defer></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp" data-session="badminton">
@@ -35,7 +551,37 @@
 <div class="site-wrapper mkhf mkhf-top"><div class="site-main"><div class="inner"><header id="header"><script>(function(){var r=document.documentElement.style,was;function look(){try{return[localStorage.getItem('mk-me')||'',localStorage.getItem('mk-who')||'']}catch(e){return['','']}}
 function paint(){var v=look(),on=!!(v[0]||v[1]);was=v.join();
 r.setProperty('--mk-out',on?'none':'');r.setProperty('--mk-in',on?'inline-flex':'')}
-window.mkPaint=paint;paint();addEventListener('storage',paint);addEventListener('pageshow',function(e){if(e.persisted&&look().join()!==was)location.reload()})})()</script><div id="desktop" class="container-component instance-16 columns full screen" data-visibility="desktop"><div class="wrapper"><div class="inner"><div><ul id="opensidebardesktop" class="icons-component instance-1"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebardesktop-icon-1-title"><title id="opensidebardesktop-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home"><img src="../assets/i/image18.svg" width="40" height="25" alt="MK Chess"><svg aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div><div id="mobile" class="container-component instance-13 columns full screen" data-visibility="mobile"><div class="wrapper"><div class="inner"><div><ul id="opensidebarmobile" class="icons-component instance-9" data-visibility="mobile"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebarmobile-icon-1-title"><title id="opensidebarmobile-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home"><img src="../assets/i/image18.svg" width="40" height="25" alt="MK Chess"><svg aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div></header></div></div></div>
+window.mkPaint=paint;paint();addEventListener('storage',paint);addEventListener('pageshow',function(e){if(e.persisted&&look().join()!==was)location.reload()})})()</script><div id="desktop" class="container-component instance-16 columns full screen" data-visibility="desktop"><div class="wrapper"><div class="inner"><div><ul id="opensidebardesktop" class="icons-component instance-1"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebardesktop-icon-1-title"><title id="opensidebardesktop-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home"><img src="../assets/i/image18.svg" width="28" height="18" alt="MK Chess"><svg width="72" height="12" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div><div id="mobile" class="container-component instance-13 columns full screen" data-visibility="mobile"><div class="wrapper"><div class="inner"><div><ul id="opensidebarmobile" class="icons-component instance-9" data-visibility="mobile"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebarmobile-icon-1-title"><title id="opensidebarmobile-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home"><img src="../assets/i/image18.svg" width="28" height="18" alt="MK Chess"><svg width="72" height="12" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div><div id="sidebar" class="container-component instance-95 default" data-visibility="desktop"><ul id="icons06" class="icons-component instance-6"><li><a class="n01" href="#" role="button"><svg aria-hidden="true" viewBox="0 0 24 22"><g><g><line x1="3" y1="5" x2="21" y2="5"/></g><line x1="3" y1="11" x2="21" y2="11"/><g><line x1="3" y1="17" x2="21" y2="17"/></g></g></svg><span class="label">Close menu</span></a></li></ul><div class="wrapper"><div class="inner"><ul id="buttons03" class="buttons-component instance-3"><li><a href="../#home" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-home"></use></svg><span class="label">Home</span></a></li></ul><ul id="buttons09" class="buttons-component instance-9"><li><a href="../#bletchley" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-play"></use></svg><span class="label">Play</span></a></li></ul><ul id="buttons07" class="buttons-component instance-7"><li><a href="../#unity-place" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-learn"></use></svg><span class="label">Learn</span></a></li></ul><ul id="buttons10" class="buttons-component instance-10"><li><a href="../#calendar" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-calendar"></use></svg><span class="label">Calendar</span></a></li></ul><ul id="buttons18" class="buttons-component instance-18"><li><a href="../#membership" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-membership"></use></svg><span class="label">Membership</span></a></li></ul><ul id="buttons11" class="buttons-component instance-11"><li><a href="../#volunteer" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-volunteer"></use></svg><span class="label">Volunteer</span></a></li></ul><hr id="divider01" class="divider-component instance-1"><ul id="links03" class="links-component instance-3"><li class="n01"><a href="../#about">About</a></li><li class="n02"><a href="../#safety">Safety</a></li><li class="n03"><a href="mailto:2413003@buckingham.ac.uk">Contact</a></li></ul></div></div></div><div id="sidebar2" class="container-component instance-84 default" data-visibility="mobile"><ul id="burgermenu" class="icons-component instance-4"><li><a class="n01" href="#" role="button"><svg aria-hidden="true" viewBox="0 0 24 22"><g><g><line x1="3" y1="5" x2="21" y2="5"/></g><line x1="3" y1="11" x2="21" y2="11"/><g><line x1="3" y1="17" x2="21" y2="17"/></g></g></svg><span class="label">Close menu</span></a></li></ul><div class="wrapper"><div class="inner"><ul id="buttons06" class="buttons-component instance-6"><li><a href="../#home" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-home"></use></svg><span class="label">Home</span></a></li></ul><ul id="buttons12" class="buttons-component instance-12"><li><a href="../#bletchley" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-play"></use></svg><span class="label">Play</span></a></li></ul><ul id="buttons13" class="buttons-component instance-13"><li><a href="../#unity-place" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-learn"></use></svg><span class="label">Learn</span></a></li></ul><ul id="buttons05" class="buttons-component instance-5"><li><a href="../#calendar" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-calendar"></use></svg><span class="label">Calendar</span></a></li></ul><ul id="buttons23" class="buttons-component instance-23"><li><a href="../#membership" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-membership"></use></svg><span class="label">Membership</span></a></li></ul><ul id="buttons22" class="buttons-component instance-22"><li><a href="../#volunteer" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-volunteer"></use></svg><span class="label">Volunteer</span></a></li></ul></div></div></div><script>
+/* The menu, on every page. It sits here, right after the button, so it works from the moment the button can be seen.
+   #sidebar is the desktop menu and #sidebar2 the phone one. Each covers the screen, dimming the page, and holds the white
+   panel (.wrapper) that slides in; it is open while it has the class "is-open".
+   The menu's own button is drawn exactly on top of the page's menu button and turns from three lines into a cross. So on
+   opening, the menu is told where the page's button is (--mk-x, --mk-y, --mk-s) and where its own rests while open
+   (--mk-top: the same place, or 4px inside the screen if the page's button is partly above the top, and then --mk-lift is the
+   move that takes it there). On closing, "is-away" makes its own button fade out instead of turning back: when a link in the
+   menu was chosen, or when the page's button is no longer there (the page has moved). */
+(function(){
+var d=document,menus=[d.getElementById('sidebar'),d.getElementById('sidebar2')];
+function button(i){var b=d.querySelector(i?'#opensidebarmobile a':'#opensidebardesktop a'),r=b&&b.getBoundingClientRect();return r&&r.width?r:null}
+function isOpen(i){return menus[i].classList.contains('is-open')}
+function show(i,open,away){var r=button(i),s=menus[i].style,c=menus[i].classList;function was(n){return parseFloat(s.getPropertyValue(n))}
+if(open){c.remove('is-away');if(r){s.setProperty('--mk-x',r.left+'px');s.setProperty('--mk-y',r.top+'px');s.setProperty('--mk-s',r.width+'px');s.setProperty('--mk-top',Math.max(4,r.top)+'px');s.setProperty('--mk-lift',r.top<4?'translateY('+(4-r.top)+'px)':'none')}}
+else if(c.contains('is-open'))c.toggle('is-away',!!away||!r||Math.abs(r.left-was('--mk-x'))>.5||Math.abs(r.top-was('--mk-y'))>.5);
+c.toggle('is-open',open)}
+d.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var a=t.closest('a'),page=a&&a.closest('#opensidebardesktop,#opensidebarmobile'),own=a&&a.closest('#icons06,#burgermenu'),m=t.closest('#sidebar,#sidebar2');
+/* the page's button (pressed again while the menu is open, which only the keyboard can do, it closes it) and the menu's own */
+if(page||own){e.preventDefault();e.stopPropagation();var i=page?+(page.id==='opensidebarmobile'):menus.indexOf(m);show(i,!!page&&!isOpen(i));return}
+/* a tap outside the panel closes it, and so does a link in it (not Contact, which only opens an email) */
+menus.forEach(function(x,i){if(!isOpen(i))return;if(!m||t===m)show(i,false);else if(a&&!/^mailto:/i.test(a.getAttribute('href')||''))show(i,false,true)})},true);
+menus.forEach(function(m){
+m.addEventListener('click',function(){});/* so that iPhones report a tap on the dimmed page */
+m.addEventListener('touchstart',function(){},{passive:true});/* so that iPhones show a pressed link */
+m.addEventListener('wheel',function(e){var s=m.querySelector('.inner');if(!s.contains(e.target)||s.scrollHeight<=s.clientHeight)e.preventDefault()},{passive:false})});/* the page behind stays put */
+addEventListener('resize',function(){menus.forEach(function(m,i){if(isOpen(i))show(i,true)})});
+/* Browsers keep a page for 10 minutes. As a link to another of our pages is pressed, check that its saved copy is the latest,
+   so that nobody goes from a new page to an old one. (It also gives the page a head start.) */
+d.addEventListener('pointerdown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&a.origin===location.origin&&a.pathname!==location.pathname&&window.fetch)fetch(a.pathname,{cache:'no-cache'}).catch(function(){})},{passive:true})
+})()</script></header></div></div></div>
 <!-- /mk:header -->
 <main id="main" class="mkp-wrap">
 <a class="mkp-back" href="../#sessions"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>All sessions</a>
@@ -56,7 +602,7 @@ window.mkPaint=paint;paint();addEventListener('storage',paint);addEventListener(
 <section class="mkp-section" aria-labelledby="h-other"><h2 id="h-other">Other sessions</h2><ul class="mkp-others"><li><a href="../unity-place/"><div class="ph"><img src="../assets/images/sessions/unity-place-hero-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt=""></div><strong>Learn Chess · Unity Place</strong><span>Last Friday of every month, 6:00–7:30pm</span></a></li><li><a href="../bletchley/"><div class="ph"><img src="../assets/images/sessions/bletchley-hero-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt=""></div><strong>Play Chess · Bletchley</strong><span>First Wednesday of every month, 6:00–7:30pm</span></a></li><li><a href="../lion-and-sun/"><div class="ph"><img src="../assets/images/sessions/lion-and-sun-hero-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt=""></div><strong>Adults&#x27; Chess · Lion &amp; Sun</strong><span>Every Thursday, 6:00–8:00pm</span></a></li><li><a href="../willen-lake/"><div class="ph"><img src="../assets/images/sessions/willen-lake-hero-800.jpg" width="800" height="533" loading="lazy" decoding="async" alt=""></div><strong>Adults&#x27; Chess · Willen Lake</strong><span>Sundays (paused)</span></a></li></ul></section>
 </main>
 <!-- mk:footer · a copy of the home page's, written by tools/make-header-footer.mjs: change the home page and run the tool, not this -->
-<div class="site-wrapper mkhf mkhf-foot"><div class="site-main"><div class="inner"><footer id="footer"><hr id="divider03" class="divider-component instance-3"><div id="sidebar" class="container-component instance-95 default" data-visibility="desktop"><ul id="icons06" class="icons-component instance-6"><li><a class="n01" href="#" role="button"><svg aria-hidden="true" viewBox="0 0 24 22"><g><g><line x1="3" y1="5" x2="21" y2="5"/></g><line x1="3" y1="11" x2="21" y2="11"/><g><line x1="3" y1="17" x2="21" y2="17"/></g></g></svg><span class="label">Close menu</span></a></li></ul><div class="wrapper"><div class="inner"><ul id="buttons03" class="buttons-component instance-3"><li><a href="../#home" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-home"></use></svg><span class="label">Home</span></a></li></ul><ul id="buttons09" class="buttons-component instance-9"><li><a href="../#bletchley" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-play"></use></svg><span class="label">Play</span></a></li></ul><ul id="buttons07" class="buttons-component instance-7"><li><a href="../#unity-place" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-learn"></use></svg><span class="label">Learn</span></a></li></ul><ul id="buttons10" class="buttons-component instance-10"><li><a href="../#calendar" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-calendar"></use></svg><span class="label">Calendar</span></a></li></ul><ul id="buttons18" class="buttons-component instance-18"><li><a href="../#membership" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-membership"></use></svg><span class="label">Membership</span></a></li></ul><ul id="buttons11" class="buttons-component instance-11"><li><a href="../#volunteer" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-volunteer"></use></svg><span class="label">Volunteer</span></a></li></ul><hr id="divider01" class="divider-component instance-1"><ul id="links03" class="links-component instance-3"><li class="n01"><a href="../#about">About</a></li><li class="n02"><a href="../#safety">Safety</a></li><li class="n03"><a href="mailto:2413003@buckingham.ac.uk">Contact</a></li></ul></div></div></div><div id="container96" class="container-component instance-96 default" data-visibility="desktop"><div class="wrapper"><div class="inner"></div></div></div><div id="sidebar2" class="container-component instance-84 default" data-visibility="mobile"><ul id="burgermenu" class="icons-component instance-4"><li><a class="n01" href="#" role="button"><svg aria-hidden="true" viewBox="0 0 24 22"><g><g><line x1="3" y1="5" x2="21" y2="5"/></g><line x1="3" y1="11" x2="21" y2="11"/><g><line x1="3" y1="17" x2="21" y2="17"/></g></g></svg><span class="label">Close menu</span></a></li></ul><div class="wrapper"><div class="inner"><ul id="buttons06" class="buttons-component instance-6"><li><a href="../#home" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-home"></use></svg><span class="label">Home</span></a></li></ul><ul id="buttons12" class="buttons-component instance-12"><li><a href="../#bletchley" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-play"></use></svg><span class="label">Play</span></a></li></ul><ul id="buttons13" class="buttons-component instance-13"><li><a href="../#unity-place" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-learn"></use></svg><span class="label">Learn</span></a></li></ul><ul id="buttons05" class="buttons-component instance-5"><li><a href="../#calendar" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-calendar"></use></svg><span class="label">Calendar</span></a></li></ul><ul id="buttons23" class="buttons-component instance-23"><li><a href="../#membership" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-membership"></use></svg><span class="label">Membership</span></a></li></ul><ul id="buttons22" class="buttons-component instance-22"><li><a href="../#volunteer" class="n01" role="button"><svg aria-hidden="true"><use xlink:href="#icon-mk-volunteer"></use></svg><span class="label">Volunteer</span></a></li></ul></div></div></div><div id="container28" class="container-component instance-28 columns"><div class="wrapper"><div class="inner"><div><div id="image02" class="image-component instance-2"><a href="../#bletchley" class="frame" oncontextmenu="return false;" ondragstart="return false;"><img src="../assets/i/image02-300.webp" alt="Play Chess" title="Play Chess" oncontextmenu="return false;" ondragstart="return false;" srcset="../assets/i/image02-240.avif 240w" sizes="(max-width:480px) and (min-resolution:2.9dppx) 39px, (max-width:480px) and (min-resolution:2.5dppx) 43px, (max-width:980px) 48px, (max-width:1680px) 56px, 80px" loading="lazy" decoding="async" style="aspect-ratio:300/300" /></a></div></div><div><p id="text20" class="text-component instance-20">Sessions</p><ul id="links10" class="links-component instance-10"><li class="n01"><a href="../#bletchley">Play Weds</a></li><li class="n02"><a href="../#nextevent">Play Thurs</a></li><li class="n03"><a href="../#unity-place">Learn Fri</a></li><li class="n04"><a href="../#lion-sun-tavern">Adults</a></li></ul><p id="text42" class="text-component instance-42">Learn More</p><ul id="links04" class="links-component instance-4"><li class="n01"><a href="../#safety">Safety</a></li><li class="n02"><a href="../#calendar">Calendar</a></li></ul></div><div><p id="text133" class="text-component instance-133">Get Involved</p><ul id="links05" class="links-component instance-5"><li class="n01"><a href="mailto:2413003@buckingham.ac.uk">Contact</a></li><li class="n02"><a href="../#volunteer">Volunteer</a></li><li class="n03"><a href="../#membership">Membership</a></li></ul></div><div><p id="text164" class="text-component instance-164">For Schools</p><ul id="links11" class="links-component instance-11"><li class="n01"><a href="../#school-chess-club">Club Provider</a></li></ul><p id="text167" class="text-component instance-167">MK Chess</p><ul id="links01" class="links-component instance-1"><li class="n01"><a href="../#about">About</a></li><li class="n02"><a href="../#careers">Careers</a></li><li class="n03"><a href="../privacy/">Privacy</a></li></ul></div><div><ul id="icons14" class="icons-component instance-14"><li><a class="n01" href="https://www.meetup.com/mk-chess-club/" target="_blank" role="button"><svg aria-labelledby="icons14-icon-1-title"><title id="icons14-icon-1-title">Meetup</title><use xlink:href="#icon-cb9b59fcd9f6a3010587f5383ada482d"></use></svg><span class="label">Meetup</span></a></li><li><a class="n02" href="https://www.facebook.com/mkchess.co.uk/" role="button"><svg aria-labelledby="icons14-icon-2-title"><title id="icons14-icon-2-title">Facebook</title><use xlink:href="#icon-a1eb5cac0cee3b05a40d856c98ce14a5"></use></svg><span class="label">Facebook</span></a></li><li><a class="n03" href="https://www.instagram.com/mk.chess" role="button"><svg aria-labelledby="icons14-icon-3-title"><title id="icons14-icon-3-title">Instagram</title><use xlink:href="#icon-85976685de3e4af37529a1ce5d57d2a7"></use></svg><span class="label">Instagram</span></a></li><li><a class="n04" href="https://www.linkedin.com/company/mkchess/" target="_blank" role="button"><svg aria-labelledby="icons14-icon-4-title"><title id="icons14-icon-4-title">LinkedIn</title><use xlink:href="#icon-bf393d6ea48a4e69e1ed58a3563b94a5"></use></svg><span class="label">LinkedIn</span></a></li></ul></div></div></div></div><div id="embed33" class="embed-component instance-33"></div><div id="embed20" class="embed-component instance-20"></div></footer></div></div></div>
+<div class="site-wrapper mkhf mkhf-foot"><div class="site-main"><div class="inner"><footer id="footer"><hr id="divider03" class="divider-component instance-3"><div id="container96" class="container-component instance-96 default" data-visibility="desktop"><div class="wrapper"><div class="inner"></div></div></div><div id="container28" class="container-component instance-28 columns"><div class="wrapper"><div class="inner"><div><div id="image02" class="image-component instance-2"><a href="../#bletchley" class="frame" oncontextmenu="return false;" ondragstart="return false;"><img src="../assets/i/image02-300.webp" alt="Play Chess" title="Play Chess" oncontextmenu="return false;" ondragstart="return false;" srcset="../assets/i/image02-240.avif 240w" sizes="(max-width:480px) and (min-resolution:2.9dppx) 39px, (max-width:480px) and (min-resolution:2.5dppx) 43px, (max-width:980px) 48px, (max-width:1680px) 56px, 80px" loading="lazy" decoding="async" style="aspect-ratio:300/300" /></a></div></div><div><p id="text20" class="text-component instance-20">Sessions</p><ul id="links10" class="links-component instance-10"><li class="n01"><a href="../#bletchley">Play Weds</a></li><li class="n02"><a href="../#nextevent">Play Thurs</a></li><li class="n03"><a href="../#unity-place">Learn Fri</a></li><li class="n04"><a href="../#lion-sun-tavern">Adults</a></li></ul><p id="text42" class="text-component instance-42">Learn More</p><ul id="links04" class="links-component instance-4"><li class="n01"><a href="../#safety">Safety</a></li><li class="n02"><a href="../#calendar">Calendar</a></li></ul></div><div><p id="text133" class="text-component instance-133">Get Involved</p><ul id="links05" class="links-component instance-5"><li class="n01"><a href="mailto:2413003@buckingham.ac.uk">Contact</a></li><li class="n02"><a href="../#volunteer">Volunteer</a></li><li class="n03"><a href="../#membership">Membership</a></li></ul></div><div><p id="text164" class="text-component instance-164">For Schools</p><ul id="links11" class="links-component instance-11"><li class="n01"><a href="../#school-chess-club">Club Provider</a></li></ul><p id="text167" class="text-component instance-167">MK Chess</p><ul id="links01" class="links-component instance-1"><li class="n01"><a href="../#about">About</a></li><li class="n02"><a href="../#careers">Careers</a></li><li class="n03"><a href="../privacy/">Privacy</a></li></ul></div><div><ul id="icons14" class="icons-component instance-14"><li><a class="n01" href="https://www.meetup.com/mk-chess-club/" target="_blank" role="button"><svg aria-labelledby="icons14-icon-1-title"><title id="icons14-icon-1-title">Meetup</title><use xlink:href="#icon-cb9b59fcd9f6a3010587f5383ada482d"></use></svg><span class="label">Meetup</span></a></li><li><a class="n02" href="https://www.facebook.com/mkchess.co.uk/" role="button"><svg aria-labelledby="icons14-icon-2-title"><title id="icons14-icon-2-title">Facebook</title><use xlink:href="#icon-a1eb5cac0cee3b05a40d856c98ce14a5"></use></svg><span class="label">Facebook</span></a></li><li><a class="n03" href="https://www.instagram.com/mk.chess" role="button"><svg aria-labelledby="icons14-icon-3-title"><title id="icons14-icon-3-title">Instagram</title><use xlink:href="#icon-85976685de3e4af37529a1ce5d57d2a7"></use></svg><span class="label">Instagram</span></a></li><li><a class="n04" href="https://www.linkedin.com/company/mkchess/" target="_blank" role="button"><svg aria-labelledby="icons14-icon-4-title"><title id="icons14-icon-4-title">LinkedIn</title><use xlink:href="#icon-bf393d6ea48a4e69e1ed58a3563b94a5"></use></svg><span class="label">LinkedIn</span></a></li></ul></div></div></div></div><div id="embed33" class="embed-component instance-33"></div><div id="embed20" class="embed-component instance-20"></div></footer></div></div></div>
 <!-- /mk:footer -->
 </body>
 </html>
