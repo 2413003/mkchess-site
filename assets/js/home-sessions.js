@@ -20,6 +20,35 @@
     { key: 'bletchley', date: 'first-wednesday-date-abbreviated1', time: 'text116', img: 'image78', title: 'text80' },
     { key: 'badminton', date: 'second-thursday-date-abbreviated1', time: 'text132', img: 'image79', title: 'text114', thurs: true }
   ];
+  // Someone signed in who can go to the adults' night gets a card for it too, made from the third card.
+  var who = MKC.who ? MKC.who() : '';
+  function adultsCard() {
+    var from = d.getElementById('image79'), box = d.getElementById('upcomingsessions1');
+    if (!from || !box || (who !== 'adult' && who !== 'both')) return;
+    var el = from.parentNode.cloneNode(true), img = el.querySelector('img'), file = 'assets/i/image03-';
+    Array.prototype.forEach.call(el.querySelectorAll('[id]'), function (n) { n.id = 'adults-' + n.id; });
+    Array.prototype.forEach.call(el.querySelectorAll('a'), function (a) { a.setAttribute('href', '#lion-sun-tavern'); });
+    img.removeAttribute('fetchpriority');
+    img.srcset = [240, 320, 400, 480, 580, 700, 880, 1040].map(function (w) { return file + w + '.avif ' + w + 'w'; }).join(', ');
+    img.src = file + '800.webp';
+    img.alt = img.title = "Adults' Chess";
+    el.querySelector('#adults-text114 a').textContent = "Adults' Chess";
+    el.querySelector('#adults-text132 a').textContent = '6:00 - 8:00PM';
+    from.parentNode.parentNode.appendChild(el);
+    box.classList.add('mk-four');
+    CARDS.push({ key: 'lionsun', date: 'adults-second-thursday-date-abbreviated1', time: 'adults-text132', img: 'adults-image79', title: 'adults-text114', thurs: true, on: true });   // on: weekly, so it goes straight to the next one that isn't cancelled
+  }
+  // The calendar opens on the sessions that suit them. It is a page of its own, so it is told in its address.
+  function calendar() {
+    if (who !== 'teen' && who !== 'parent') return;
+    Array.prototype.forEach.call(d.querySelectorAll('iframe'), function (f) {
+      ['src', 'data-mk-src'].forEach(function (a) {
+        var v = f.getAttribute(a);
+        if (v && /mkchess-calendar\/$/.test(v)) f.setAttribute(a, v + '?for=under18');
+      });
+    });
+  }
+
   // Session pages: the date line at the top shows the next session that is on. A weekly
   // session has no date line, so its note (only there when a date is cancelled) goes after `after`.
   var PAGES = [
@@ -80,7 +109,7 @@
 
   // ---------- home cards ----------
   function card(c) {
-    var o = MKC.next(c.key), dateEl = d.getElementById(c.date), timeP = d.getElementById(c.time);
+    var o = MKC.next(c.key, !c.on), dateEl = d.getElementById(c.date), timeP = d.getElementById(c.time);
     if (!o || !dateEl || !timeP) return;
     c.at = MKC.times(o).start.getTime();
     if (c.html === undefined) c.html = timeP.innerHTML;          // the time line as written in the page
@@ -149,8 +178,10 @@
     try { CARDS.forEach(card); sortCards(); PAGES.forEach(page); } catch (e) { /* leave the page as written */ }
     ready();
   }
+  try { adultsCard(); } catch (e) { /* the three cards are enough */ }
   apply();
   d.addEventListener('DOMContentLoaded', apply);
+  d.addEventListener('DOMContentLoaded', calendar);
   setInterval(apply, 60000);     // a page left open moves on when a session ends or the date changes
   d.addEventListener('visibilitychange', function () { if (!d.hidden) apply(); });
 })();

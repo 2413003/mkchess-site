@@ -1,0 +1,22 @@
+rules_version = '2';
+// Who may read and change MK Chess accounts. Paste into Firebase console, Firestore, Rules, then Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // One record per person. Only they can see, change or delete it, and it can only hold these details.
+    match /people/{uid} {
+      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['who', 'city', 'school', 'updated'])
+          && d.keys().hasAll(['who', 'city', 'updated'])
+          && d.who in ['adult', 'teen', 'parent', 'both']
+          && d.city is string && d.city.size() > 0 && d.city.size() <= 60
+          && (!('school' in d) || (d.who in ['parent', 'both'] && d.school is string && d.school.size() > 0 && d.school.size() <= 80))
+          && d.updated == request.time;
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && valid();
+    }
+    // Everything else is closed.
+  }
+}

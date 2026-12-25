@@ -1,0 +1,11 @@
+{
+  "name": "mkchess-account",
+  "private": true,
+  "type": "module",
+  "description": "Source for assets/js/account.js (sign-in and your sessions). Not needed to run the site.",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "firebase": "13.5.1"
+  }
+}

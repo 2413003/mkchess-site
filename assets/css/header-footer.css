@@ -516,6 +516,11 @@ html{font-size:10pt}
 @media (prefers-reduced-motion:reduce){
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper,.mkhf :is(#sidebar,#sidebar2)>.icons-component,.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:none!important}
 }
+.mkhf #icons03,.mkhf #icons07{flex-wrap:nowrap;gap:4px}
+.mkhf #icons07{gap:0;padding-right:4px}
+.mkhf #icons07>li>a{width:48px;height:48px}
+.mkhf #icons07>li>a>svg{width:32px;height:32px}
+.mkhf #icons03>li>a.n02>svg{width:26px;height:26px}
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
 /* only in the copies */
 .site-wrapper.mkhf{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */

@@ -1,0 +1,53 @@
+/* The account page (account/). Sizes are in px: header-footer.css changes what a rem is. */
+.mka { padding-top: 24px; min-height: 70vh; }
+.mka [hidden] { display: none !important; }
+.mka-narrow { max-width: 440px; margin: 0 auto; }
+.mka h1 { font: 700 32px/1.15 var(--mk-font); letter-spacing: -0.02em; margin: 0 0 8px; color: var(--mk-ink); }
+.mka h1:focus { outline: none; }
+.mka h2 { font: 700 20px/1.3 var(--mk-font); margin: 40px 0 8px; color: var(--mk-ink); }
+.mka-lede { font: 400 17px/1.5 var(--mk-font); color: var(--mk-mute); margin: 0 0 24px; }
+.mka label { display: block; font: 600 15px/1.4 var(--mk-font); color: var(--mk-ink); margin: 0 0 6px; }
+.mka input { box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; margin: 0 0 16px; border: 1px solid #8a8a8f; border-radius: 14px;
+  background: #fff; color: var(--mk-ink); font: 400 17px/1.2 var(--mk-font); -webkit-appearance: none; appearance: none; }
+.mka input[aria-invalid="true"] { border-color: var(--mk-red); }
+.mka-hint { font: 400 15px/1.45 var(--mk-font); color: var(--mk-mute); margin: -8px 0 16px; }
+.mka-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 20px; border: 1px solid transparent;
+  border-radius: 999px; font: 600 17px/1.2 var(--mk-font); color: var(--mk-ink); cursor: pointer; -webkit-appearance: none; appearance: none; }
+.mka-google { background: #fff; border-color: #8a8a8f; }
+.mka-google:hover { background: var(--mk-panel); }
+.mka-primary { background: var(--mk-ink); color: #fff; }
+.mka-primary:hover { background: #000; }
+.mka-danger { background: var(--mk-red); color: #fff; }
+.mka-btn[disabled] { opacity: .55; cursor: default; }
+.mka-or { display: flex; align-items: center; gap: 14px; margin: 18px 0; font: 400 15px/1 var(--mk-font); color: var(--mk-mute); }
+.mka-or::before, .mka-or::after { content: ""; flex: 1; height: 1px; background: var(--mk-line); }
+.mka-link { display: block; min-height: 48px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; font: 600 16px/1.3 var(--mk-font); color: var(--mk-green-ink); cursor: pointer; }
+.mka-foot { font: 400 15px/1.5 var(--mk-font); color: var(--mk-mute); margin: 24px 0 0; overflow-wrap: anywhere; }
+.mka-foot a, .mka-edit a { color: inherit; text-decoration: underline; }
+
+.mka-choices { display: grid; gap: 12px; margin-top: 24px; }
+.mka-choice { min-height: 72px; padding: 12px 20px; border: 1px solid var(--mk-line); border-radius: 18px; background: var(--mk-panel); color: var(--mk-ink);
+  font: 600 18px/1.3 var(--mk-font); text-align: left; cursor: pointer; transition: border-color .15s; }
+.mka-choice small { display: block; font: 400 15px/1.4 var(--mk-font); color: var(--mk-mute); }
+.mka-choice:hover { border-color: #8a8a8f; }
+.mka-choice[aria-pressed="true"] { border-color: var(--mk-ink); box-shadow: inset 0 0 0 1px var(--mk-ink); }
+
+.mka-rows { list-style: none; margin: 0 0 16px; padding: 0 16px; border-radius: 18px; background: var(--mk-panel); }
+.mka-rows li { margin: 0; padding: 0; list-style: none; }
+.mka-rows li + li { border-top: 1px solid var(--mk-line); }
+.mka-row { box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; min-height: 56px; padding: 8px 20px 8px 0; border: 0; text-align: left; text-decoration: none;
+  font: 400 17px/1.35 var(--mk-font); color: var(--mk-ink); cursor: pointer; -webkit-appearance: none; appearance: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' fill='none' stroke='%238a8a8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5'/%3E%3C/svg%3E") right center no-repeat; }
+.mka-row b { font-weight: 400; color: var(--mk-mute); text-align: right; overflow-wrap: anywhere; }
+.mka-row[aria-expanded="true"], .mka-plain { background-image: none; }
+.mka-red { color: var(--mk-red); }
+.mka-edit { padding: 4px 0 16px; }
+.mka-edit input { margin-bottom: 12px; }
+.mka-edit label { font-weight: 400; color: var(--mk-mute); }
+.mka-edit p { font: 400 15px/1.5 var(--mk-font); color: var(--mk-mute); margin: 0 0 12px; }
+.mka-sr { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.mka-msg { max-width: 440px; margin: 0 auto 16px; font: 600 16px/1.45 var(--mk-font); color: var(--mk-green-ink); }
+.mka-msg.is-error { color: var(--mk-red); }
+.mka-msg:empty { display: none; }
+.mka :is(button, a, input):focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; }

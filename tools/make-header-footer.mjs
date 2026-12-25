@@ -49,7 +49,7 @@ const JS_FILE = 'assets/js/header-footer.js';
 export const PAGES = [
   ['bletchley/index.html', '../'], ['unity-place/index.html', '../'], ['national-badminton-centre/index.html', '../'],
   ['lion-and-sun/index.html', '../'], ['willen-lake/index.html', '../'], ['schools/index.html', '../'],
-  ['privacy/index.html', '../'], ['careers/session-leader/index.html', '../../'], ['404.html', ''],
+  ['privacy/index.html', '../'], ['account/index.html', '../'], ['careers/session-leader/index.html', '../../'], ['404.html', ''],
 ];
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');

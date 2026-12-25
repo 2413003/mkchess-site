@@ -127,6 +127,15 @@
     return list[0] || null;
   }
 
+  // ---------- who is coming ----------
+  // Chosen on the account page and kept on the visitor's own device while they are signed in:
+  // 'adult', 'teen' (16 or 17), 'parent' or 'both'. '' when nobody is signed in: everything is shown.
+  function who() {
+    try { var w = localStorage.getItem('mk-who'); return /^(adult|teen|parent|both)$/.test(w) ? w : ''; } catch (e) { return ''; }
+  }
+  function suits(k, w) { return !w || w === 'adult' || w === 'both' || SESSIONS[k].under16; }   // under16: true means all ages
+  function keysFor(w) { return Object.keys(SESSIONS).filter(function (k) { return suits(k, w); }); }
+
   // ---------- times (Europe/London) ----------
   function londonOffset(date) {   // BST: last Sunday of March to last Sunday of October
     var y = date.getFullYear(), start = lastWeekday(y, 2, 0), end = lastWeekday(y, 9, 0);
@@ -173,6 +182,7 @@
   window.MKC = {
     SESSIONS: SESSIONS, upcoming: upcoming, next: next, iso: iso, utcStamp: utcStamp,
     DAYS: DAYS, DAYS_LONG: DAYS_LONG, MONTHS: MONTHS, timeRange: timeRange, dateKey: key,
-    times: times, countdown: countdown, clock: clock
+    times: times, countdown: countdown, clock: clock,
+    who: who, suits: suits, keysFor: keysFor
   };
 })();
