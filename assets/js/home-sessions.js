@@ -1,9 +1,12 @@
 /*
-  MK Chess home page (index.html): the next date for each session, and cancellations.
+  MK Chess home page (index.html): the next date for each session, soonest first, and cancellations.
 
   Dates and cancellations come from sessions.js, the one schedule for the whole site.
   To cancel a date, add it to EXTRA_CANCELLED there. Nothing here needs editing, and a
   notice clears itself once its date has passed.
+
+  index.html runs this straight after the home cards, so they are in order with their dates
+  from the moment they appear. The session pages are further down, so it runs again for them.
 */
 (function () {
   'use strict';
@@ -79,6 +82,7 @@
   function card(c) {
     var o = MKC.next(c.key), dateEl = d.getElementById(c.date), timeP = d.getElementById(c.time);
     if (!o || !dateEl || !timeP) return;
+    c.at = MKC.times(o).start.getTime();
     if (c.html === undefined) c.html = timeP.innerHTML;          // the time line as written in the page
     var st = stateOf(o);
     if (c.state === st) return;
@@ -94,6 +98,19 @@
       if (r) timeP.appendChild(infoButton('mk-cx-info', r));
     } else {
       timeP.innerHTML = c.html;
+    }
+  }
+
+  // Soonest first, by the dates the cards show. The cards themselves are moved, so tabbing and
+  // screen readers follow the same order, and they only move when the order has changed.
+  function sortCards() {
+    var list = CARDS.filter(function (c) { return c.at; }), box, i, el, at;
+    list.sort(function (a, b) { return a.at - b.at; });
+    for (i = 0; i < list.length; i++) {
+      el = d.getElementById(list[i].img).parentNode;
+      box = el.parentNode;
+      at = box.children[i];
+      if (at !== el) box.insertBefore(el, at);
     }
   }
 
@@ -129,10 +146,11 @@
   }
 
   function apply() {
-    try { CARDS.forEach(card); PAGES.forEach(page); } catch (e) { /* leave the page as written */ }
+    try { CARDS.forEach(card); sortCards(); PAGES.forEach(page); } catch (e) { /* leave the page as written */ }
     ready();
   }
   apply();
+  d.addEventListener('DOMContentLoaded', apply);
   setInterval(apply, 60000);     // a page left open moves on when a session ends or the date changes
   d.addEventListener('visibilitychange', function () { if (!d.hidden) apply(); });
 })();
