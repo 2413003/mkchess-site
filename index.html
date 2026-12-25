@@ -30,23 +30,7 @@
 		document.getElementById($modal).style.display = "none";
 		}
 		
-		</script><style> .modal { position: fixed !important; top: 5vh; /* Add top spacing */ bottom: 5vh; /* Add bottom spacing */ left: 0; right: 0; z-index: 99; margin: 0 auto; max-height: 90vh; /* Limit maximum height */ overflow-y: auto; /* Allow scrolling if content is tall */ } .modal.hide { display: none !important; } </style><style> /* try id, attribute and Carrd's data-* name — covers all cases */ @media (max-width: 768px) { #desktop, [id="desktop"], [data-section-id="desktop"] { display: none !important; } } @media (min-width: 769px) { #mobile, [id="mobile"], [data-section-id="mobile"] { display: none !important; } } </style><script>
-		/* extra fallback: hide matched sections immediately (runs before DOMContentLoaded) */
-		(function(){
-		var isMobile = window.innerWidth <= 768;
-		var targets = isMobile
-		? ['#desktop','[id="desktop"]','[data-section-id="desktop"]']
-		: ['#mobile','[id="mobile"]','[data-section-id="mobile"]'];
-		for (var i=0;i<targets.length;i++){
-		try{
-		var nodes = document.querySelectorAll(targets[i]);
-		for (var j=0;j<nodes.length;j++){
-		nodes[j].style.display = 'none';
-		}
-		}catch(e){}
-		}
-		})();
-		</script><style> mark { padding: 0.25rem; border-radius: 0.25rem; } </style><style id="mk-menu">
+		</script><style> .modal { position: fixed !important; top: 5vh; /* Add top spacing */ bottom: 5vh; /* Add bottom spacing */ left: 0; right: 0; z-index: 99; margin: 0 auto; max-height: 90vh; /* Limit maximum height */ overflow-y: auto; /* Allow scrolling if content is tall */ } .modal.hide { display: none !important; } </style><style> /* The header comes in two versions: #mobile up to 736px wide, #desktop from 737px. The site script takes the one not in use out of the page (by its data-visibility); until it has, this hides it. The widths here must be the script's. */ @media (max-width: 736px) { #desktop { display: none !important; } } @media (min-width: 737px) { #mobile { display: none !important; } } </style><style> mark { padding: 0.25rem; border-radius: 0.25rem; } </style><style id="mk-menu">
 /* The slide-in menu. #sidebar is the desktop version and #sidebar2 the phone one: one design for both.
    Each box covers the screen and dims the page; its .wrapper is the white panel. Script opens it by adding "is-open"
    (openSidebar() on this page, assets/js/header-footer.js on the others). Sizes are in px on purpose. */
@@ -169,23 +153,7 @@ function closeSidebar2(){mkMenu('sidebar2',false)}
 		document.getElementById($modal).style.display = "none";
 		}
 		
-		</script><style> .modal { position: fixed !important; top: 5vh; /* Add top spacing */ bottom: 5vh; /* Add bottom spacing */ left: 0; right: 0; z-index: 99; margin: 0 auto; max-height: 90vh; /* Limit maximum height */ overflow-y: auto; /* Allow scrolling if content is tall */ } .modal.hide { display: none !important; } </style><style> /* try id, attribute and Carrd's data-* name — covers all cases */ @media (max-width: 768px) { #desktop, [id="desktop"], [data-section-id="desktop"] { display: none !important; } } @media (min-width: 769px) { #mobile, [id="mobile"], [data-section-id="mobile"] { display: none !important; } } </style><script>
-		/* extra fallback: hide matched sections immediately (runs before DOMContentLoaded) */
-		(function(){
-		var isMobile = window.innerWidth <= 768;
-		var targets = isMobile
-		? ['#desktop','[id="desktop"]','[data-section-id="desktop"]']
-		: ['#mobile','[id="mobile"]','[data-section-id="mobile"]'];
-		for (var i=0;i<targets.length;i++){
-		try{
-		var nodes = document.querySelectorAll(targets[i]);
-		for (var j=0;j<nodes.length;j++){
-		nodes[j].style.display = 'none';
-		}
-		}catch(e){}
-		}
-		})();
-		</script><style> mark { padding: 0.25rem; border-radius: 0.25rem; } </style><script type="text/plain" data-mk-src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SjPKNJ"></script><style> body, html, #wrapper, #main { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; } </style></head><body><h1>Policies</h1><div class="grid"><div class="card"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="2"/><circle cx="16" cy="5" r="2.5"/><path d="M8 9C6.5 9 5.5 10 5.5 11.5V15H10.5V11.5C10.5 10 9.5 9 8 9Z"/><path d="M16 8C14 8 12.5 9.2 12.5 11V15H19.5V11C19.5 9.2 18 8 16 8Z"/></svg><h2>Ages</h2><p>We are open to all ages from age 6 to 99.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5L12 2Z"/></svg><h2>Abilities</h2><p>We are open to all abilities. From brand new beginner to advanced.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M12 6C12 6 10 4 7.5 4.5C5.5 5 4 6.8 4 9C4 10.5 4.7 11.8 5.8 12.7C5.3 13.3 5 14.1 5 15C5 16.9 6.5 18.5 8.5 18.8V20"/><path d="M12 6C12 6 14 4 16.5 4.5C18.5 5 20 6.8 20 9C20 10.5 19.3 11.8 18.2 12.7C18.7 13.3 19 14.1 19 15C19 16.9 17.5 18.5 15.5 18.8V20"/><path d="M12 6V20" stroke-dasharray="2 2"/><path d="M6.5 9.5C7.5 9 9 9.5 9.5 10.5"/><path d="M6 13C7 12.5 8.5 13 9 14"/><path d="M17.5 9.5C16.5 9 15 9.5 14.5 10.5"/><path d="M18 13C17 12.5 15.5 13 15 14"/></svg><h2>Neurodiverse</h2><p>We can accommodate for the needs of neurodiverse players. E.g. managing volume &amp; pairings with players.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M7 4V15"/><path d="M7 15H16"/><circle cx="8" cy="20" r="3"/><circle cx="16" cy="20" r="1.5"/></svg><h2>Wheelchairs</h2><p>All our venues are wheelchair accessible.</p></div></div><script>
+		</script><style> .modal { position: fixed !important; top: 5vh; /* Add top spacing */ bottom: 5vh; /* Add bottom spacing */ left: 0; right: 0; z-index: 99; margin: 0 auto; max-height: 90vh; /* Limit maximum height */ overflow-y: auto; /* Allow scrolling if content is tall */ } .modal.hide { display: none !important; } </style><style> mark { padding: 0.25rem; border-radius: 0.25rem; } </style><script type="text/plain" data-mk-src="https://static.klaviyo.com/onsite/js/klaviyo.js?company_id=SjPKNJ"></script><style> body, html, #wrapper, #main { margin: 0 !important; padding: 0 !important; width: 100% !important; max-width: 100% !important; } </style></head><body><h1>Policies</h1><div class="grid"><div class="card"><svg viewBox="0 0 24 24"><circle cx="8" cy="7" r="2"/><circle cx="16" cy="5" r="2.5"/><path d="M8 9C6.5 9 5.5 10 5.5 11.5V15H10.5V11.5C10.5 10 9.5 9 8 9Z"/><path d="M16 8C14 8 12.5 9.2 12.5 11V15H19.5V11C19.5 9.2 18 8 16 8Z"/></svg><h2>Ages</h2><p>We are open to all ages from age 6 to 99.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M12 2L14.5 9H22L16 13.5L18.5 20.5L12 16L5.5 20.5L8 13.5L2 9H9.5L12 2Z"/></svg><h2>Abilities</h2><p>We are open to all abilities. From brand new beginner to advanced.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M12 6C12 6 10 4 7.5 4.5C5.5 5 4 6.8 4 9C4 10.5 4.7 11.8 5.8 12.7C5.3 13.3 5 14.1 5 15C5 16.9 6.5 18.5 8.5 18.8V20"/><path d="M12 6C12 6 14 4 16.5 4.5C18.5 5 20 6.8 20 9C20 10.5 19.3 11.8 18.2 12.7C18.7 13.3 19 14.1 19 15C19 16.9 17.5 18.5 15.5 18.8V20"/><path d="M12 6V20" stroke-dasharray="2 2"/><path d="M6.5 9.5C7.5 9 9 9.5 9.5 10.5"/><path d="M6 13C7 12.5 8.5 13 9 14"/><path d="M17.5 9.5C16.5 9 15 9.5 14.5 10.5"/><path d="M18 13C17 12.5 15.5 13 15 14"/></svg><h2>Neurodiverse</h2><p>We can accommodate for the needs of neurodiverse players. E.g. managing volume &amp; pairings with players.</p></div><div class="card"><svg viewBox="0 0 24 24"><path d="M7 4V15"/><path d="M7 15H16"/><circle cx="8" cy="20" r="3"/><circle cx="16" cy="20" r="1.5"/></svg><h2>Wheelchairs</h2><p>All our venues are wheelchair accessible.</p></div></div><script>
 		(function(){
 		function lastFriday(y,m){
 		var d=new Date(y,m+1,0);

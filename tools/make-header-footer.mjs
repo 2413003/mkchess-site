@@ -210,12 +210,13 @@ for (const r of rules) {
 }
 if (problems.length) fail('the home page has style rules this tool cannot carry over safely:\n  ' + [...new Set(problems)].slice(0, 12).join('\n  '));
 
-// The home page hides its desktop header up to 768px and its phone header from 769px, in a style block of its own,
-// while its script takes the phone version out of the page from 737px. Between 737 and 768px that leaves no header.
-// The copies use 736/737 for both, so a header is always there. If the home page's rule changes, look at this again.
-const isHeaderSwitch = (k) => /^@media \((max-width: ?768px|min-width: ?769px)\)$/.test(k.media) && /^\.mkhf (#desktop|#mobile|\[id="desktop"\]|\[id="mobile"\])(,\.mkhf (#desktop|#mobile|\[id="desktop"\]|\[id="mobile"\]))*$/.test(k.sel) && /^display:\s*none\s*!important$/.test(k.decl);
+// The home page hides the header version it is not using (the desktop one up to 736px wide, the phone one from 737px)
+// in a style block of its own in <head>, until its script has taken that version out of the page. The copies get the
+// same from the rule written further down, which goes by data-visibility and so covers their menus too; the home
+// page's own rule is therefore left out of their stylesheet. If the home page's rule changes, look at this again.
+const isHeaderSwitch = (k) => /^@media \((max-width: ?736px|min-width: ?737px)\)$/.test(k.media) && /^\.mkhf (#desktop|#mobile|\[id="desktop"\]|\[id="mobile"\])(,\.mkhf (#desktop|#mobile|\[id="desktop"\]|\[id="mobile"\]))*$/.test(k.sel) && /^display:\s*none\s*!important$/.test(k.decl);
 const switches = kept.filter(isHeaderSwitch).length;
-if (!switches) fail('the home page no longer hides its headers at 768/769px. Check how it now chooses between them and update this tool.');
+if (!switches) fail('the home page no longer hides its unused header at 736/737px. Check how it now chooses between them and update this tool.');
 kept = kept.filter((k) => !isHeaderSwitch(k));
 // A rule repeated word for word later on wins from there anyway: keep only its last appearance.
 const last = new Map(); kept.forEach((k, i) => last.set(k.media + '|' + k.sel + '|' + k.decl, i));
