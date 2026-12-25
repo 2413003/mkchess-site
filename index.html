@@ -111,6 +111,10 @@
    the button keeps its name for screen readers.) */
 :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px;transition:opacity 0s linear .22s}
 :is(#opensidebardesktop,#opensidebarmobile) svg:is(:root:has(:is(#sidebar,#sidebar2).is-open) *){opacity:0;transition:none}
+/* On phones the menu and calendar buttons sit by the edges: the middle of each drawing is 36px in, at every width. The menu's
+   links line up under the menu button (see --mk-x above), so this also decides how far in the menu's icons are. */
+#opensidebarmobile{justify-content:flex-start;padding-left:17px}
+#icons07{justify-content:flex-end;padding-right:7px}
 @media (min-width:1681px){:is(#opensidebardesktop,#opensidebarmobile) svg,:is(#sidebar,#sidebar2)>.icons-component svg{width:36px;height:33px}:is(#sidebar,#sidebar2).is-open>.icons-component svg>g{transform:scale(.6667)}}
 @media (hover:none){:is(#opensidebardesktop,#opensidebarmobile) a:hover{background-color:#fff!important}:is(#sidebar,#sidebar2)>.icons-component a:active{background-color:transparent!important}}
 @media (prefers-reduced-motion:reduce){:is(#opensidebardesktop,#opensidebarmobile) svg,:is(#sidebar,#sidebar2),:is(#sidebar,#sidebar2)>.wrapper,:is(#sidebar,#sidebar2)>.icons-component,:is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:none!important}}

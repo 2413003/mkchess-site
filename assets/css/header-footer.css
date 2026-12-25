@@ -511,6 +511,8 @@ html{font-size:10pt}
 .mkhf :is(#sidebar,#sidebar2) a:focus-visible{outline:3px solid #1ed760;outline-offset:2px}
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px;transition:opacity 0s linear .22s}
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg:is(:root:has(:is(#sidebar,#sidebar2).is-open) *){opacity:0;transition:none}
+.mkhf #opensidebarmobile{justify-content:flex-start;padding-left:17px}
+.mkhf #icons07{justify-content:flex-end;padding-right:7px}
 @media (min-width:1681px){
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:36px;height:33px}
 .mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g{transform:scale(.6667)}
