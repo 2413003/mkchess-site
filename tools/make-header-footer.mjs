@@ -108,7 +108,7 @@ const sources = [{ name: cssFile, css: read(cssFile) }];
   while ((m = re.exec(home))) { n++; if (/id="mk-c"/.test(m[1])) continue; sources.push({ name: 'style ' + n, css: m[2] }); }
 }
 const DYNAMIC = new Set([':hover', ':focus', ':active', ':focus-visible', ':focus-within', ':visited', ':target']);
-const STATES = new Set(['is-open']);   // classes that script adds later (the open menu): like :hover, they say when, not which element
+const STATES = new Set(['is-open', 'is-away']);   // classes that script adds later (the open menu, and how it leaves): like :hover, they say when, not which element
 const isPseudoEl = (v) => v.startsWith('::') || [':before', ':after', ':first-letter', ':first-line'].includes(v);
 function matchable(sel) {              // the selector with :hover, ::before and the like taken off, to ask "which element is this about?"
   const out = selParser((root) => {

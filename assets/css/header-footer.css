@@ -474,14 +474,29 @@ html{font-size:10pt}
 .mkhf :is(#sidebar,#sidebar2) *::before,.mkhf :is(#sidebar,#sidebar2) *::after{content:none}
 .mkhf :is(#sidebar,#sidebar2){position:fixed;top:0;right:0;bottom:0;left:0;z-index:100;display:block;visibility:hidden;pointer-events:none;background-color:rgba(0,0,0,0);color:#1d1d1f;font:500 17px/1.2 Sora,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:-.01em;text-align:left;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-tap-highlight-color:transparent;touch-action:none;transition:background-color .3s ease,visibility 0s linear .3s}
 .mkhf :is(#sidebar,#sidebar2).is-open{visibility:visible;pointer-events:auto;background-color:rgba(0,0,0,.32);transition:background-color .3s ease,visibility 0s}
-.mkhf :is(#sidebar,#sidebar2)>.wrapper{position:absolute;top:0;bottom:0;left:0;display:block;box-sizing:border-box;width:320px;max-width:calc(100% - 56px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;background-color:#fff;border-radius:0 24px 24px 0;box-shadow:0 24px 64px rgba(0,0,0,.24);transform:translate3d(-110%,0,0);transition:transform .3s cubic-bezier(.4,0,1,1)}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper{position:absolute;top:0;bottom:0;left:0;display:block;box-sizing:border-box;width:320px;max-width:calc(100% - 56px);overflow:hidden;background-color:#fff;border-radius:0 24px 24px 0;box-shadow:0 24px 64px rgba(0,0,0,.24);transform:translate3d(-110%,0,0);transition:transform .3s cubic-bezier(.4,0,1,1)}
 .mkhf :is(#sidebar,#sidebar2).is-open>.wrapper{transform:translate3d(0,0,0);transition:transform .45s cubic-bezier(.32,.72,0,1)}
-.mkhf :is(#sidebar,#sidebar2)>.wrapper>.inner{display:block;box-sizing:border-box;padding:12px 12px 24px;padding:max(12px,env(safe-area-inset-top)) 12px max(24px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.mkhf :is(#sidebar,#sidebar2)>.wrapper>.inner{position:absolute;top:calc(var(--mk-top,12px) + var(--mk-s,44px) + 8px);right:0;bottom:0;left:0;display:block;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;padding:0 12px 24px max(8px,calc(var(--mk-x,18px) + var(--mk-s,44px)/2 - 28px));padding-bottom:max(24px,env(safe-area-inset-bottom))}
 .mkhf :is(#sidebar,#sidebar2) :is(ul,li,hr){display:block}
 .mkhf :is(#sidebar,#sidebar2) a{display:flex;align-items:center;box-sizing:border-box;border-radius:14px;cursor:pointer;transition:background-color .15s ease}
 .mkhf :is(#sidebar,#sidebar2) svg{display:block;flex:none;width:24px;height:24px}
-.mkhf :is(#sidebar,#sidebar2) .icons-component{padding:0 0 8px 6px}
-.mkhf :is(#sidebar,#sidebar2) .icons-component a{justify-content:center;width:44px;height:44px;border-radius:50%}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component{position:absolute;z-index:1;top:var(--mk-y,12px);left:var(--mk-x,18px);transition:transform .24s cubic-bezier(.4,0,.2,1)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component{transform:var(--mk-lift,none)}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a{justify-content:center;width:var(--mk-s,44px);height:var(--mk-s,44px);border-radius:50%;transition:none}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:24px;height:22px;overflow:visible;stroke:#000;stroke-width:2;stroke-linecap:round}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:transform .12s cubic-bezier(.4,0,.2,1)}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg>g{transform-origin:12px 11px;transition-duration:.24s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g{transition-delay:.12s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component svg>g>line{transition:opacity 0s linear .12s}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g:first-child>line{transform-origin:12px 5px}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component g>g:last-child>line{transform-origin:12px 17px}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g{transition-duration:.15s;transition-delay:0s;transform:translateY(6px)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g:last-child{transform:translateY(-6px)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g>line{transition-duration:.15s;transition-delay:.15s;transform:rotate(45deg)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component g>g:last-child>line{transform:rotate(-45deg)}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g>line{transition-delay:.15s;opacity:0}
+.mkhf :is(#sidebar,#sidebar2).is-away>.icons-component{opacity:0;transition:opacity .12s linear}
+.mkhf :is(#sidebar,#sidebar2).is-away>.icons-component :is(g,line){transition-delay:.3s}
 .mkhf :is(#sidebar,#sidebar2) .icons-component .label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .mkhf :is(#sidebar,#sidebar2) .buttons-component a{gap:16px;height:52px;padding:0 16px}
 .mkhf :is(#sidebar,#sidebar2) .divider-component{height:1px;margin:12px 16px;background-color:#e3e3e8}
@@ -489,15 +504,23 @@ html{font-size:10pt}
 .mkhf :is(#sidebar,#sidebar2) a:hover{background-color:transparent!important}
 @media (hover:hover){
 .mkhf :is(#sidebar,#sidebar2) a:hover{background-color:#f5f5f7!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:hover{background-color:#ededed!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:is(:root:has(:is(#opensidebardesktop,#opensidebarmobile) a:hover) *){background-color:#ededed}
 }
 .mkhf :is(#sidebar,#sidebar2) a:active{background-color:#e8e8ed!important}
 .mkhf :is(#sidebar,#sidebar2) a:focus-visible{outline:3px solid #1ed760;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){
-.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper{transition:none!important}
-}
-.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px}
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px;transition:opacity 0s linear .22s}
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg:is(:root:has(:is(#sidebar,#sidebar2).is-open) *){opacity:0;transition:none}
 @media (min-width:1681px){
-.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:36px;height:33px}
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:36px;height:33px}
+.mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g{transform:scale(.6667)}
+}
+@media (hover:none){
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) a:hover{background-color:#fff!important}
+.mkhf :is(#sidebar,#sidebar2)>.icons-component a:active{background-color:transparent!important}
+}
+@media (prefers-reduced-motion:reduce){
+.mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper,.mkhf :is(#sidebar,#sidebar2)>.icons-component,.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:none!important}
 }
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
 /* only in the copies */

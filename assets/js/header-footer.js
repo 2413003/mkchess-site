@@ -38,22 +38,48 @@
   // ---------- 2. the menu ----------
   // #sidebar is the desktop menu and #sidebar2 the phone one. Each covers the screen, dimming the page, and holds the
   // white panel (.wrapper) that slides in. Both stay hidden until they are given the class "is-open", as on the home page.
-  function show(id, open) { var m = d.getElementById(id); if (m) m.classList.toggle('is-open', open); }   // (the version not in use is not in the page)
-  function close() { show('sidebar', false); show('sidebar2', false); }
+  // The menu's own button is drawn exactly on top of the page's menu button and turns from three lines into a cross.
+  // So on opening the menu is told where the page's button is (--mk-x, --mk-y, --mk-s) and where its own rests while
+  // open (--mk-top: the same place, or 4px inside the screen if the page's button is partly above the top, and then
+  // --mk-lift is the move that takes it there).
+  // On closing, "is-away" makes its own button fade out instead of turning back: when a link in the menu was chosen
+  // (away = true), or when the page's button is no longer there (the page has moved). The styles do the rest.
+  function button(id) {
+    var b = d.querySelector(id === 'sidebar' ? '#opensidebardesktop a' : '#opensidebarmobile a'), r = b && b.getBoundingClientRect();
+    return r && r.width ? r : null;
+  }
+  function show(id, open, away) {
+    var m = d.getElementById(id); if (!m) return;                                                         // (the version not in use is not in the page)
+    var r = button(id), s = m.style, c = m.classList;
+    if (open) {
+      c.remove('is-away');
+      if (r) { s.setProperty('--mk-x', r.left + 'px'); s.setProperty('--mk-y', r.top + 'px'); s.setProperty('--mk-s', r.width + 'px'); s.setProperty('--mk-top', Math.max(4, r.top) + 'px'); s.setProperty('--mk-lift', r.top < 4 ? 'translateY(' + (4 - r.top) + 'px)' : 'none'); }
+    } else if (c.contains('is-open')) {
+      c.toggle('is-away', !!away || !r || Math.abs(r.left - parseFloat(s.getPropertyValue('--mk-x'))) > 0.5 || Math.abs(r.top - parseFloat(s.getPropertyValue('--mk-y'))) > 0.5);
+    }
+    c.toggle('is-open', open);
+  }
+  function isOpen(id) { var m = d.getElementById(id); return !!m && m.classList.contains('is-open'); }
+  function close(away) { show('sidebar', false, away); show('sidebar2', false, away); }
   menus.forEach(function (m) {
-    m.addEventListener('click', function (e) { if (e.target === m) m.classList.remove('is-open'); });      // a tap on the dimmed page (iPhones only report it to the box itself)
+    m.addEventListener('click', function (e) { if (e.target === m) show(m.id, false); });                  // a tap on the dimmed page (iPhones only report it to the box itself)
     m.addEventListener('touchstart', function () {}, { passive: true });                                   // so that iPhones show a pressed link
+    m.addEventListener('wheel', function (e) {                                                             // the page behind stays put
+      var s = m.querySelector('.inner'); if (!s.contains(e.target) || s.scrollHeight <= s.clientHeight) e.preventDefault();
+    }, { passive: false });
   });
+  w.addEventListener('resize', function () { ['sidebar', 'sidebar2'].forEach(function (id) { if (isOpen(id)) show(id, true); }); });
 
   d.addEventListener('click', function (e) {
     var t = e.target, a = t && t.closest ? t.closest('a') : null;
     function is(sel) { return !!a && a.matches(sel); }
-    if (is('#opensidebardesktop > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar', true); return; }
-    if (is('#opensidebarmobile > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar2', true); return; }
+    // the page's menu button: pressed again while the menu is open (only the keyboard can reach it then), it closes the menu
+    if (is('#opensidebardesktop > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar', !isOpen('sidebar')); return; }
+    if (is('#opensidebarmobile > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar2', !isOpen('sidebar2')); return; }
     if (is('#icons06 > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar', false); return; }      // the menu's own button
     if (is('#burgermenu > li:nth-child(1) > a')) { e.preventDefault(); show('sidebar2', false); return; }
     var panel = t && t.closest ? t.closest('#sidebar > .wrapper, #sidebar2 > .wrapper') : null;
     if (!panel) { close(); return; }                                                                    // a tap anywhere else
-    if (a && !/^mailto:/i.test(a.getAttribute('href') || '')) close();                                   // one of its links
+    if (a && !/^mailto:/i.test(a.getAttribute('href') || '')) close(true);                               // one of its links: the page is about to change
   });
 })();
