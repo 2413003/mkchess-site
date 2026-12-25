@@ -181,7 +181,6 @@ const asked = await page.evaluate(({ homeHtml, sels, pageHtml }) => {
     + `<div class="site-wrapper ${SCOPE} ${SCOPE}-top"><div class="site-main"><div class="inner">{HEADER}</div></div></div><main id="main" class="mkp-wrap"><p>x</p></main>`
     + `<div class="site-wrapper ${SCOPE} ${SCOPE}-foot"><div class="site-main"><div class="inner">{FOOTER}</div></div></div></body></html>`,
 });
-await browser.close();
 
 // ---------------------------------------------------------------------------------------------
 // 4. Build the stylesheet
@@ -271,9 +270,26 @@ if (frames.length) out.push(frames.join('\n'));
 out.push(`/* only in the copies */
 .site-wrapper.${SCOPE}{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
 .site-wrapper.${SCOPE}-foot{z-index:100;background:#fff}  /* the menu slides in from here and must cover the page */
+/* ...and so this box must not clip. The open menu is a fixed box that covers the screen. Safari can cut such a box off at
+   the edge of a box around it that clips and has a z-index (webkit.org/b/160953): the menu then opens out of sight, down
+   where the footer is, and the menu button seems dead. On the home page the same box holds the whole page, so nothing is cut. */
+.site-wrapper.${SCOPE}-foot{overflow:visible}
 @media (max-width:736px){.${SCOPE} [data-visibility="desktop"]{display:none!important}}
 @media (min-width:737px){.${SCOPE} [data-visibility="mobile"]{display:none!important}}`);
 const css = out.filter(Boolean).join('\n') + '\n';
+
+// Check it: no box around the menu may clip. The browsers these tools can run all show the menu either way, so no menu test can catch this.
+await page.setContent(`<!doctype html><html lang="en-GB"><head><title>x</title><style>${css}</style></head><body class="mkp">${wrap('top', header)}<main id="main"><p>x</p></main>${wrap('foot', footer)}</body></html>`);
+const clipping = await page.evaluate(() => ['sidebar', 'sidebar2'].flatMap((id) => {
+  const found = [];
+  for (let e = document.getElementById(id).parentElement; e; e = e.parentElement) {
+    const s = getComputedStyle(e);
+    if (s.overflowX !== 'visible' || s.overflowY !== 'visible' || s.clipPath !== 'none' || s.contain !== 'none') found.push(`<${e.tagName.toLowerCase()} class="${e.className}">`);
+  }
+  return found;
+}));
+await browser.close();
+if (clipping.length) fail('a box around the menu clips its contents, so Safari may hide the open menu on every page but the home page (see "only in the copies" in this file): ' + [...new Set(clipping)].join(', '));
 
 // ---------------------------------------------------------------------------------------------
 // 5. Write, or check

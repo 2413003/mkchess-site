@@ -528,5 +528,9 @@ html{font-size:10pt}
 /* only in the copies */
 .site-wrapper.mkhf{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
 .site-wrapper.mkhf-foot{z-index:100;background:#fff}  /* the menu slides in from here and must cover the page */
+/* ...and so this box must not clip. The open menu is a fixed box that covers the screen. Safari can cut such a box off at
+   the edge of a box around it that clips and has a z-index (webkit.org/b/160953): the menu then opens out of sight, down
+   where the footer is, and the menu button seems dead. On the home page the same box holds the whole page, so nothing is cut. */
+.site-wrapper.mkhf-foot{overflow:visible}
 @media (max-width:736px){.mkhf [data-visibility="desktop"]{display:none!important}}
 @media (min-width:737px){.mkhf [data-visibility="mobile"]{display:none!important}}
