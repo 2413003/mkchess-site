@@ -501,14 +501,13 @@ html{font-size:10pt}
 .mkhf .mk-acct{display:flex;justify-content:flex-end;align-items:center;height:48px}
 .mkhf .mk-acct>a{position:relative;box-sizing:border-box;height:36px;align-items:center;justify-content:center;border-radius:18px;font-family:Sora,sans-serif;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
 .mkhf .mk-acct>a::after{content:"";position:absolute;inset:-6px}
-.mkhf .mk-acct>.mk-signin{display:var(--mk-out,inline-flex);padding:0 15px;border:1px solid #8a8a8f;color:#1d1d1f}
+.mkhf .mk-acct>.mk-signin{display:var(--mk-out,inline-flex);width:36px;color:#000}
+.mkhf .mk-acct>.mk-signin>svg{display:block;width:26px;height:26px}
 .mkhf .mk-acct>.mk-me{display:var(--mk-in,none);width:36px;background:#1d1d1f var(--mk-photo,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='14.5' r='4.5'/%3E%3Cpath d='M10 27c.6-4 3.8-6 8-6s7.4 2 8 6'/%3E%3C/svg%3E")) center/cover no-repeat;color:#fff}
 .mkhf .mk-acct>.mk-me::before{content:var(--mk-letter,"")}
 @media (max-width:736px){
 .mkhf .mk-acct{padding-right:16px}
-}
-@media (hover:hover){
-.mkhf .mk-acct>.mk-signin:hover{background-color:#f5f5f7}
+.mkhf .mk-acct>.mk-signin>svg{width:32px;height:32px}
 }
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
 /* only in the copies */
