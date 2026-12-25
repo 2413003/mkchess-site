@@ -40,7 +40,6 @@ html{font-size:10pt}
 .mkhf .site-main > .inner > * > :last-child{margin-bottom:0!important}
 .mkhf .site-main > .inner > * > .full{margin-left:calc(0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
 .mkhf .site-main > .inner > * > .full.screen{border-radius:0!important;max-width:100vw;position:relative;width:100vw;left:50%;margin-left:-50vw;right:auto}
-.mkhf .site-main > .inner > header > .full:first-child{border-top-left-radius:inherit;border-top-right-radius:inherit;margin-top:0rem!important}
 .mkhf .image-component{display:block;line-height:0;max-width:100%;position:relative}
 .mkhf .image-component > .frame{-webkit-backface-visibility:hidden;-webkit-transform:translate3d(0, 0, 0);display:inline-block;max-width:100%;overflow:hidden;vertical-align:top;width:100%}
 .mkhf .image-component > .frame > img{border-radius:0!important;max-width:100%;vertical-align:top;width:inherit}
@@ -58,20 +57,12 @@ html{font-size:10pt}
 .mkhf .icons-component > li > a{align-items:center;display:flex;justify-content:center}
 .mkhf .icons-component > li > a > svg{display:block;pointer-events:none;position:relative}
 .mkhf .icons-component > li > a > .label{display:none}
-.mkhf .icons-component.instance-7{justify-content:center;font-size:2.25em;gap:2rem}
-.mkhf .icons-component.instance-7 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
-.mkhf .icons-component.instance-7 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
-.mkhf .icons-component.instance-7 > li > a:hover{background-color:#EDEDED!important}
 .mkhf .icons-component.instance-9{font-size:2.375em;gap:2rem}
 .mkhf .icons-component.instance-9 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
 .mkhf .icons-component.instance-9 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
 .mkhf .icons-component.instance-9 > li > a:hover{background-color:#EDEDED!important}
 .mkhf .icons-component.instance-9 > li > a.n01:hover{background-color:#EDEDED!important}
 .mkhf .icons-component.instance-9 > li > a.n01{cursor:pointer}
-.mkhf .icons-component.instance-3{justify-content:flex-end;font-size:2.375em;gap:2rem}
-.mkhf .icons-component.instance-3 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
-.mkhf .icons-component.instance-3 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
-.mkhf .icons-component.instance-3 > li > a:hover{background-color:#EDEDED!important}
 .mkhf .icons-component.instance-4{justify-content:flex-start;font-size:2.375em;gap:2rem}
 .mkhf .icons-component.instance-4 > li > a{border-radius:100%;height:2em;width:2em;background-color:#FFFFFF;transition:none}
 .mkhf .icons-component.instance-4 > li > a > svg{height:60%;width:60%;fill:#000000;transition:none}
@@ -98,9 +89,7 @@ html{font-size:10pt}
 .mkhf .container-component{position:relative}
 .mkhf .container-component > .wrapper{vertical-align:top;position:relative;max-width:100%;border-radius:inherit}
 .mkhf .container-component > .wrapper > .inner{vertical-align:top;position:relative;max-width:100%;border-radius:inherit;text-align:var(--alignment)}
-.mkhf .container-component.full:first-child > .wrapper{border-top-left-radius:inherit;border-top-right-radius:inherit}
 .mkhf .container-component.full:last-child > .wrapper{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
-.mkhf .container-component.full:first-child > .wrapper > .inner{border-top-left-radius:inherit;border-top-right-radius:inherit}
 .mkhf .container-component.full:last-child > .wrapper > .inner{border-bottom-left-radius:inherit;border-bottom-right-radius:inherit}
 .mkhf .container-component.instance-16{--alignment:center;--flex-alignment:center;--indent-left:1;--indent-right:1;--margin-left:auto;--margin-right:auto;display:flex;width:100%;align-items:center;justify-content:center;background-color:#FFFFFF}
 .mkhf .container-component.instance-16:not(:last-child){margin-bottom:0rem!important}
@@ -298,13 +287,10 @@ html{font-size:10pt}
 .mkhf .site-main > .inner{--padding-horizontal:0rem;--padding-vertical:0rem;--spacing:0rem}
 .mkhf .site-main > .inner > * > .full{margin-left:calc(0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
 .mkhf .site-main > .inner > * > .full.screen{margin-left:-50vw}
-.mkhf .site-main > .inner > header > .full:first-child{margin-top:0rem!important}
 .mkhf .image-component.instance-1 > .frame{width:5rem}
 .mkhf .image-component.instance-18 > .frame{width:5rem}
 .mkhf .image-component.instance-2 > .frame{width:6rem}
-.mkhf .icons-component.instance-7{font-size:3.625em;gap:1.375rem}
 .mkhf .icons-component.instance-9{font-size:2.375em;gap:2rem}
-.mkhf .icons-component.instance-3{font-size:2.375em;gap:2rem}
 .mkhf .icons-component.instance-4{font-size:2.375em;gap:2rem}
 .mkhf .icons-component.instance-1{font-size:2.375em;gap:2rem}
 .mkhf .icons-component.instance-14{font-size:3.625em;gap:1.375rem}
@@ -424,10 +410,7 @@ html{font-size:10pt}
 .mkhf .site-main > .inner{--padding-horizontal:0rem;--padding-vertical:0rem;--spacing:0rem}
 .mkhf .site-main > .inner > * > .full{margin-left:calc(-0rem);max-width:calc(100% + 0rem + 0.4725px);width:calc(100% + 0rem + 0.4725px)}
 .mkhf .site-main > .inner > * > .full.screen{margin-left:-50vw}
-.mkhf .site-main > .inner > header > .full:first-child{margin-top:-0rem!important}
-.mkhf .icons-component.instance-7{gap:1.03125rem}
 .mkhf .icons-component.instance-9{gap:1.5rem}
-.mkhf .icons-component.instance-3{gap:1.5rem}
 .mkhf .icons-component.instance-4{gap:1.5rem}
 .mkhf .icons-component.instance-1{gap:1.5rem}
 .mkhf .icons-component.instance-14{gap:1.03125rem}
@@ -504,7 +487,6 @@ html{font-size:10pt}
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg{width:24px;height:22px;transition:opacity 0s linear .22s}
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg:is(:root:has(:is(#sidebar,#sidebar2).is-open) *){opacity:0;transition:none}
 .mkhf #opensidebarmobile{justify-content:flex-start;padding-left:17px}
-.mkhf #icons07{justify-content:flex-end;padding-right:7px}
 @media (min-width:1681px){
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2)>.icons-component svg{width:36px;height:33px}
 .mkhf :is(#sidebar,#sidebar2).is-open>.icons-component svg>g{transform:scale(.6667)}
@@ -516,11 +498,18 @@ html{font-size:10pt}
 @media (prefers-reduced-motion:reduce){
 .mkhf :is(#opensidebardesktop,#opensidebarmobile) svg,.mkhf :is(#sidebar,#sidebar2),.mkhf :is(#sidebar,#sidebar2)>.wrapper,.mkhf :is(#sidebar,#sidebar2)>.icons-component,.mkhf :is(#sidebar,#sidebar2)>.icons-component :is(g,line){transition:none!important}
 }
-.mkhf #icons03,.mkhf #icons07{flex-wrap:nowrap;gap:4px}
-.mkhf #icons07{gap:0;padding-right:4px}
-.mkhf #icons07>li>a{width:48px;height:48px}
-.mkhf #icons07>li>a>svg{width:32px;height:32px}
-.mkhf #icons03>li>a.n02>svg{width:26px;height:26px}
+.mkhf .mk-acct{display:flex;justify-content:flex-end;align-items:center;height:48px}
+.mkhf .mk-acct>a{position:relative;box-sizing:border-box;height:36px;align-items:center;justify-content:center;border-radius:18px;font-family:Sora,sans-serif;font-size:15px;font-weight:600;line-height:1;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap}
+.mkhf .mk-acct>a::after{content:"";position:absolute;inset:-6px}
+.mkhf .mk-acct>.mk-signin{display:var(--mk-out,inline-flex);padding:0 15px;border:1px solid #8a8a8f;color:#1d1d1f}
+.mkhf .mk-acct>.mk-me{display:var(--mk-in,none);width:36px;background:#1d1d1f var(--mk-photo,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='18' cy='14.5' r='4.5'/%3E%3Cpath d='M10 27c.6-4 3.8-6 8-6s7.4 2 8 6'/%3E%3C/svg%3E")) center/cover no-repeat;color:#fff}
+.mkhf .mk-acct>.mk-me::before{content:var(--mk-letter,"")}
+@media (max-width:736px){
+.mkhf .mk-acct{padding-right:16px}
+}
+@media (hover:hover){
+.mkhf .mk-acct>.mk-signin:hover{background-color:#f5f5f7}
+}
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
 /* only in the copies */
 .site-wrapper.mkhf{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */

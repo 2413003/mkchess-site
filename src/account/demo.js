@@ -1,5 +1,5 @@
 // The preview's stand-in for Firebase: everything stays in the page and is gone when it closes.
-export const codes = { wrong: 'mk/wrong', many: 'x1', offline: 'x2', email: 'x4', closed: 'mk/closed', expired: 'mk/expired' };
+import { codes } from './codes.js';
 const people = new Map();
 let now = null, tell = () => {};
 const enter = (email, password) => { const isNew = !people.has(email); if (isNew) people.set(email, { password, me: null }); now = email; tell({ email, password: !!password }); return isNew; };

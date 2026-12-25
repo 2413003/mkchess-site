@@ -7,10 +7,7 @@ import {
 } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, getDoc, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
 
-export const codes = {
-  wrong: 'mk/wrong', many: 'auth/too-many-requests', offline: 'auth/network-request-failed',
-  email: 'auth/invalid-email', closed: 'mk/closed', expired: 'mk/expired',
-};
+import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
 const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver });
 const db = getFirestore(app);
@@ -27,7 +24,7 @@ const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; }
 
 export const backend = {
   onUser(fn) {
-    onAuthStateChanged(auth, (u) => fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }));
+    onAuthStateChanged(auth, (u) => fn(u && { email: u.email, name: u.displayName, photo: u.photoURL, password: u.providerData.some((p) => p.providerId === 'password') }));
   },
   // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
   google() { return signInWithRedirect(auth, google); },

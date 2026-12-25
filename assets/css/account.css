@@ -1,5 +1,6 @@
 /* The account page (account/). Sizes are in px: header-footer.css changes what a rem is. */
 .mka { padding-top: 24px; min-height: 70vh; }
+#header .mk-signin { visibility: hidden; }   /* this page is where it leads */
 .mka [hidden] { display: none !important; }
 .mka-narrow { max-width: 440px; margin: 0 auto; }
 .mka h1 { font: 700 32px/1.15 var(--mk-font); letter-spacing: -0.02em; margin: 0 0 8px; color: var(--mk-ink); }

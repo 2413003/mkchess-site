@@ -4,13 +4,15 @@
   What is kept
     In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
     chooses to add it, their children's school. No child's name, age or anything else about a child.
-    On the visitor's own device, mk-who (see sessions.js), so the other pages can suit them without
-    loading any of this. It is cleared when they sign out.
+    On the visitor's own device, so that every page can suit them, and draw them signed in, without
+    loading any of this: mk-who (see sessions.js) and mk-me (these details, and the photo or initial
+    for the header). Both are cleared when they sign out.
 
-  `backend` is firebase.js on the site, and demo.js in the preview, which keeps everything in the page.
+  `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
 */
-import { backend, codes } from 'backend';
+import { backend } from 'backend';
+import { codes } from './codes.js';
 
 const $ = (id) => document.getElementById('mka-' + id);
 const HOME = 'Milton Keynes';
@@ -20,8 +22,16 @@ let user = null, me = null, busy = false, link = window.MK_RESET || '';   // lin
 
 // ---------- small helpers ----------
 const store = {
-  get() { return MKC.who(); },
-  set(w) { try { if (w) localStorage.setItem('mk-who', w); else localStorage.removeItem('mk-who'); } catch (e) { /* private browsing: this page still works */ } },
+  who() { return MKC.who(); },
+  me() { try { return JSON.parse(localStorage.getItem('mk-me')) || {}; } catch (e) { return {}; } },
+  keep(more) {   // null: signed out
+    try {
+      const all = more && { ...this.me(), ...more };
+      if (all) localStorage.setItem('mk-me', JSON.stringify(all)); else localStorage.removeItem('mk-me');
+      if (all && all.who) localStorage.setItem('mk-who', all.who); else localStorage.removeItem('mk-who');
+    } catch (e) { /* private browsing: this page still works */ }
+    if (window.mkPaint) window.mkPaint();   // the header
+  },
 };
 // Why they left for Google ('in' or 'delete'), kept while this tab is away.
 const away = {
@@ -106,7 +116,21 @@ for (const b of document.querySelectorAll('[data-who]')) b.addEventListener('cli
   if (await save(b, next)) { show('you', true); draw(); }
 });
 async function save(button, next) {
-  return run(button, async () => { await backend.save(next); me = next; store.set(me.who); });
+  return run(button, async () => { await backend.save(next); me = next; remember(); });
+}
+const remember = () => store.keep({ who: me.who, city: me.city, school: me.school || '' });
+// Their photo, or their initial, for the header. The photo is kept on the device so that no page has to fetch it.
+async function face(u) {
+  const old = store.me(), letter = ((u.name || u.email || '').match(/[\p{L}\p{N}]/u) || [''])[0].toUpperCase();
+  store.keep({ email: u.email, password: u.password, letter, ...(u.photo === old.from ? {} : { photo: '', from: '' }) });
+  if (!u.photo || u.photo === old.from) return;
+  try {
+    const blob = await (await fetch(u.photo, { referrerPolicy: 'no-referrer' })).blob();
+    if (!/^image\/(jpeg|png|webp)$/.test(blob.type) || blob.size > 40000) return;
+    const r = new FileReader();
+    r.onload = () => { if (user && user.email === u.email) store.keep({ photo: r.result, from: u.photo }); };
+    r.readAsDataURL(blob);
+  } catch (e) { /* the initial stays */ }
 }
 $('edit-who').addEventListener('click', () => {
   for (const b of document.querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === me.who));
@@ -165,21 +189,26 @@ $('delete-form').addEventListener('submit', async (e) => {
 
 // ---------- start ----------
 // Someone who was signed in last time sees their sessions straight away, while Firebase confirms it.
-const last = store.get();
+const seen = store.me(), last = store.who();
 let checked = false, note = null;   // note: something to say once the right screen is up
 const came = away.get();
 away.set('');
 if (link) show('new');
 else if (came) { if (came === 'delete') $('wait').querySelector('h1').textContent = 'Deleting your account…'; show('wait'); }
-else if (last) { me = { who: last, city: HOME }; show('you'); draw(); }
+else if (last) {
+  me = { who: last, city: seen.city || HOME, ...(seen.school ? { school: seen.school } : {}) };
+  if (seen.email) user = { email: seen.email, password: seen.password };
+  show('you'); draw();
+} else if (!seen.email) show('in');
 async function onUser(u) {
   user = u;
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.set(''); password.value = ''; show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  face(u);
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
-  if (!me) { store.set(''); show('who', true); return; }
-  store.set(me.who);
+  if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
+  remember();
   if ($('who').hidden || !last) show('you');
   draw();
   if (note) { say(...note, $('list')); note = null; }
