@@ -64,13 +64,11 @@
     '2026-08-13|badminton': 'Due to heat (health & safety)'
   };
 
-  // Every session is cancelled on these dates each year ('MM-DD'), and on Easter and every bank
-  // holiday (worked out below). The calendar (mkchess-calendar) has the same list: change both.
+  // Every session is cancelled on these dates each year ('MM-DD'), and on no others: sessions run on
+  // Easter and bank holidays. The calendar (mkchess-calendar) has the same list: change both.
   var FIXED_CLOSURES = {
     '01-01': "New Year's Day",
-    '02-14': "Valentine's Day",
     '10-31': 'Halloween',
-    '11-05': 'Bonfire Night',
     '12-24': 'Christmas Eve',
     '12-25': 'Christmas Day',
     '12-26': 'Boxing Day',
@@ -80,39 +78,13 @@
   // ---------- dates ----------
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function key(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
-  function addDays(d, n) { var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
   function nthWeekday(y, m, n, wd) { var d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + 7 * (n - 1)); return d.getMonth() === m ? d : null; }
   function lastWeekday(y, m, wd) { var d = new Date(y, m + 1, 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); return d; }
   function lastWeekdayOf(y, m, wd) { return lastWeekday(y, m, wd); }
 
-  function easterSunday(y) {
-    var a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4,
-      f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30,
-      i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, mo = Math.floor((a + 11 * h + 22 * l) / 451),
-      month = Math.floor((h + l - 7 * mo + 114) / 31) - 1, day = ((h + l - 7 * mo + 114) % 31) + 1;
-    return new Date(y, month, day);
-  }
-  var bhCache = {};
-  function bankHolidays(y) {   // England & Wales, and Easter Sunday
-    if (bhCache[y]) return bhCache[y];
-    var c = {}, es = easterSunday(y);
-    c[key(addDays(es, -2))] = 'Good Friday';
-    c[key(es)] = 'Easter Sunday';
-    c[key(addDays(es, 1))] = 'Easter Monday';
-    c[key(nthWeekday(y, 4, 1, 1))] = 'Early May bank holiday';
-    c[key(lastWeekday(y, 4, 1))] = 'Spring bank holiday';
-    c[key(lastWeekday(y, 7, 1))] = 'Summer bank holiday';
-    var ny = new Date(y, 0, 1).getDay();
-    if (ny === 6) c[key(new Date(y, 0, 3))] = "New Year's Day (substitute day)";
-    if (ny === 0) c[key(new Date(y, 0, 2))] = "New Year's Day (substitute day)";
-    var xm = new Date(y, 11, 25).getDay(), bx = new Date(y, 11, 26).getDay();
-    if (xm === 6 || xm === 0) c[key(new Date(y, 11, 27))] = 'Christmas Day (substitute day)';
-    if (bx === 6 || bx === 0) c[key(new Date(y, 11, 28))] = 'Boxing Day (substitute day)';
-    return (bhCache[y] = c);
-  }
   function cancellation(date, sk) {
     var k = key(date);
-    return EXTRA_CANCELLED[k + '|' + sk] || FIXED_CLOSURES[k.slice(5)] || bankHolidays(date.getFullYear())[k] || null;
+    return EXTRA_CANCELLED[k + '|' + sk] || FIXED_CLOSURES[k.slice(5)] || null;
   }
 
   function datesInMonth(s, y, m) {
