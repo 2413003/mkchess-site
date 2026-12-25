@@ -24,7 +24,7 @@ const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; }
 
 export const backend = {
   onUser(fn) {
-    onAuthStateChanged(auth, (u) => fn(u && { email: u.email, name: u.displayName, photo: u.photoURL, password: u.providerData.some((p) => p.providerId === 'password') }));
+    onAuthStateChanged(auth, (u) => fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }));
   },
   // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
   google() { return signInWithRedirect(auth, google); },

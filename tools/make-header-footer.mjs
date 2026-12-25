@@ -3,7 +3,7 @@
   One header and one footer for the whole site.
 
   The home page (index.html) holds the site's header and footer: the menu button, logo and account
-  icon (or, once signed in, your photo or initial) at the top, the menu that slides in, and the footer with its links. Every other page shows
+  icon (filled in once signed in) at the top, the menu that slides in, and the footer with its links. Every other page shows
   a copy of them. This tool makes the copies, so the pages can never drift apart:
 
     node tools/make-header-footer.mjs            rewrite the copies

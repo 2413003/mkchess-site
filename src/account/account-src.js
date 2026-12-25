@@ -5,8 +5,7 @@
     In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
     chooses to add it, their children's school. No child's name, age or anything else about a child.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
-    loading any of this: mk-who (see sessions.js) and mk-me (these details, and the photo or initial
-    for the header). Both are cleared when they sign out.
+    loading any of this: mk-who (see sessions.js) and mk-me (these details and their email). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -119,19 +118,6 @@ async function save(button, next) {
   return run(button, async () => { await backend.save(next); me = next; remember(); });
 }
 const remember = () => store.keep({ who: me.who, city: me.city, school: me.school || '' });
-// Their photo, or their initial, for the header. The photo is kept on the device so that no page has to fetch it.
-async function face(u) {
-  const old = store.me(), letter = ((u.name || u.email || '').match(/[\p{L}\p{N}]/u) || [''])[0].toUpperCase();
-  store.keep({ email: u.email, password: u.password, letter, ...(u.photo === old.from ? {} : { photo: '', from: '' }) });
-  if (!u.photo || u.photo === old.from) return;
-  try {
-    const blob = await (await fetch(u.photo, { referrerPolicy: 'no-referrer' })).blob();
-    if (!/^image\/(jpeg|png|webp)$/.test(blob.type) || blob.size > 40000) return;
-    const r = new FileReader();
-    r.onload = () => { if (user && user.email === u.email) store.keep({ photo: r.result, from: u.photo }); };
-    r.readAsDataURL(blob);
-  } catch (e) { /* the initial stays */ }
-}
 $('edit-who').addEventListener('click', () => {
   for (const b of document.querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === me.who));
   show('who', true);
@@ -204,7 +190,7 @@ async function onUser(u) {
   user = u;
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
   if (!u) { me = null; store.keep(null); password.value = ''; show('in'); if (note) { say(...note, $('google')); note = null; } return; }
-  face(u);
+  store.keep({ email: u.email, password: u.password, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
   if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
