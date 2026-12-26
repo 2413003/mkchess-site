@@ -74,10 +74,10 @@ html:has(.mkf-sheet[open]) { overflow: hidden; }
 .mkf-sheet::backdrop { background: rgba(0, 0, 0, .4); }
 @keyframes mkf-up { from { transform: translateY(60px); opacity: 0; } }
 @media (max-width: 600px) { .mkf-sheet { max-width: none; margin: auto 0 0; border-radius: 24px 24px 0 0; } @keyframes mkf-up { from { transform: translateY(100%); } } }
-.mkf-body { flex: 1; min-height: 0; padding: 0 20px 16px; overflow-y: auto; overscroll-behavior: contain; }
+/* (flex-basis must stay "auto": with "flex: 1", Safari up to 26.0 squashes this part to nothing) */
+.mkf-body { flex: 1 1 auto; min-height: 0; outline: none; padding: 0 20px 16px; overflow-y: auto; overscroll-behavior: contain; }
 .mkf-body > img { width: calc(100% + 40px); max-width: none; height: 200px; margin: 0 -20px 16px; padding: 12px 0 16px; object-fit: contain; background: var(--mk-panel); }
 .mkf-sheet h2 { margin: 0 0 4px; font-size: 24px; }
-.mkf-sheet h2:focus { outline: none; }
 .mkf-body p { margin: 0; font: 400 16px/1.5 var(--mk-font); color: var(--mk-mute); }
 .mkf-close { position: absolute; z-index: 1; top: 12px; right: 12px; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #fff; color: var(--mk-ink); cursor: pointer; }
 .mkf-sizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-width: 0; margin: 18px 0 8px; padding: 0; border: 0; }

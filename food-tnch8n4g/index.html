@@ -17,7 +17,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/food.css?v=f5d2989e">
+<link rel="stylesheet" href="../assets/css/food.css?v=ac05f3fc">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -639,9 +639,9 @@ document.querySelectorAll('#sidebar a[href$="#calendar"],#sidebar2 a[href$="#cal
 
 <dialog class="mkf-sheet" id="mkf-sheet" aria-labelledby="mkf-s-name">
 <button type="button" class="mkf-close" id="mkf-s-close" aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-<div class="mkf-body" id="mkf-s-body">
+<div class="mkf-body" id="mkf-s-body" tabindex="-1" autofocus>
 <img id="mkf-s-img" data-dir="../assets/food/" alt="" width="720" height="720">
-<h2 id="mkf-s-name" tabindex="-1" autofocus></h2>
+<h2 id="mkf-s-name"></h2>
 <p id="mkf-s-about"></p>
 <fieldset class="mkf-sizes"><legend class="mkf-sr">Size</legend>
 <label class="mkf-size"><input type="radio" name="mkf-size" id="mkf-size-S" value="S"><b>Small <i id="mkf-price-S"></i></b><span id="mkf-info-S"></span></label>
