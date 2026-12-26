@@ -41,6 +41,7 @@
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' fill='none' stroke='%238a8a8f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6.5 7l-5 5.5'/%3E%3C/svg%3E") right center no-repeat; }
 .mka-row b { font-weight: 400; color: var(--mk-mute); text-align: right; overflow-wrap: anywhere; }
 .mka-row[aria-expanded="true"], .mka-plain { background-image: none; }
+.mka-plain { padding-right: 0; }
 .mka-red { color: var(--mk-red); }
 .mka-edit { padding: 4px 0 16px; }
 .mka-edit input { margin-bottom: 12px; }
@@ -55,7 +56,8 @@
 .mka-door a { display: inline-block; padding: 4px 0; color: var(--mk-green-ink); font-weight: 600; }
 .mka select { box-sizing: border-box; width: 100%; height: 52px; padding: 0 40px 0 16px; margin: 0 0 16px; border: 1px solid #8a8a8f; border-radius: 14px; color: var(--mk-ink); font: 600 17px/1.2 var(--mk-font); -webkit-appearance: none; appearance: none;
   background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%236e6e73' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 7 6.5l5.5-5'/%3E%3C/svg%3E") no-repeat right 16px center; }
-.mka-row small { display: block; font: 400 15px/1.4 var(--mk-font); color: var(--mk-mute); }
+.mka-row small { display: block; font: 400 15px/1.4 var(--mk-font); color: var(--mk-mute); overflow-wrap: anywhere; }
+.mka-row .mka-do { flex: none; font-weight: 600; color: var(--mk-green-ink); }
 .mka-ticks .mka-row { min-height: 64px; padding-right: 0; cursor: default; }
 .mka-ticks label.mka-row { display: flex; margin: 0; font: 400 17px/1.35 var(--mk-font); color: var(--mk-ink); cursor: pointer; }   /* (.mka label would stack it) */
 .mka-ticks .mka-row > b { flex: none; }
@@ -68,5 +70,6 @@
 
 .mka-msg { max-width: 440px; margin: 0 auto 16px; font: 600 16px/1.45 var(--mk-font); color: var(--mk-green-ink); }
 .mka-msg.is-error { color: var(--mk-red); }
+.mka-rows li > .mka-msg { margin: 0; padding-top: 14px; }
 .mka-msg:empty { display: none; }
 .mka :is(button, a, input):focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; }

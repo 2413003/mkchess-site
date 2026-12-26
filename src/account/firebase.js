@@ -3,7 +3,8 @@ import { initializeApp } from 'firebase/app';
 import {
   initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
   GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
-  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
+  signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset,
+  sendEmailVerification, applyActionCode, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
 
@@ -39,6 +40,14 @@ const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
 const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
 const helper = (address) => doc(db, 'volunteers', address);
+// Whoever is signed in, once their address is proved to be theirs; null until then. Their pass says so too: one from before
+// they confirmed is swapped for a new one, or the database would go on refusing them for up to an hour.
+async function proved() {
+  const u = auth.currentUser;
+  if (!u || !u.emailVerified) return null;
+  if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true);
+  return u;
+}
 const plain = (s) => { const { updated, ...d } = s.data(); return d; };
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
@@ -54,7 +63,7 @@ const backend = {
       if (u && passwordOnGoogle(u)) { why = codes.google; left(true); signOut(auth); return; }   // comes back here, signed out
       if (u) left(false);
       const reason = why; why = undefined;
-      fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }, reason);
+      fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password'), confirm: !u.emailVerified }, reason);
     });
   },
   // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
@@ -69,13 +78,27 @@ const backend = {
   async email(address, password) {
     try { await signInWithEmailAndPassword(auth, address, password); return false; }
     catch (e) { if (!NO_MATCH.includes(e.code)) throw e; }
-    try { await createUserWithEmailAndPassword(auth, address, password); return true; }
+    try { await createUserWithEmailAndPassword(auth, address, password); }
     catch (e) { throw e.code === 'auth/email-already-in-use' ? fail(codes.wrong) : e; }
+    this.sendConfirm().catch(() => {});   // not waited for. If it fails, their page has a Resend button
+    return true;
   },
   async reset(address) { try { await sendPasswordResetEmail(auth, address); } catch (e) { if (e.code !== 'auth/user-not-found') throw e; } },
   // The link in that email opens account/ with a code (window.MK_RESET): whose it is, then the new password.
   async resetFor(code) { return verifyPasswordResetCode(auth, code).catch(old); },
   async newPassword(code, address, password) { await confirmPasswordReset(auth, code, password).catch(old); await signInWithEmailAndPassword(auth, address, password); },
+  // The "confirm your email" email. It goes to the address of whoever is signed in, only when they join or ask for it again.
+  // Its link opens Firebase's own page, whose Continue button comes back here. (Once Firebase lets us change where the link
+  // goes, it opens account/ with a code, window.MK_CONFIRM, for confirm() to use.)
+  async sendConfirm() { await sendEmailVerification(auth.currentUser, { url: location.origin + '/account/' }); },
+  async confirm(code) {
+    const bad = await applyActionCode(auth, code).then(() => null, (e) => e);
+    await auth.authStateReady();
+    const yes = await this.confirmed();   // a link pressed twice is no error to someone already confirmed
+    if (bad && !yes) old(bad);
+  },
+  // Have they pressed the link since this page opened?
+  async confirmed() { const u = auth.currentUser; if (u && !u.emailVerified) await u.reload(); return !!u && u.emailVerified; },
   async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
   async save(me) { await setDoc(mine(), { ...me, updated: serverTimestamp() }); },
   signOut() { left(true); return signOut(auth); },
@@ -92,18 +115,18 @@ const backend = {
   async contact() { const s = await getDoc(myContact()); return s.exists() ? plain(s) : null; },
   async saveContact(c) { await setDoc(myContact(), { ...c, updated: serverTimestamp() }); },
   async dropContact() { await deleteDoc(myContact()); },
-  async staff() { const u = auth.currentUser; return u.emailVerified && (await getDoc(doc(db, 'staff', u.email))).exists(); },
+  async staff() { const u = await proved(); return !!u && (await getDoc(doc(db, 'staff', u.email))).exists(); },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
   // Volunteers: one record each, named with their email address, written by session staff. They can read their own.
-  async volunteer() { const u = auth.currentUser; if (!u.emailVerified) return null; const s = await getDoc(helper(u.email.toLowerCase())); return s.exists() ? plain(s) : null; },
+  async volunteer() { const u = await proved(); if (!u) return null; const s = await getDoc(helper(u.email.toLowerCase())); return s.exists() ? plain(s) : null; },
   async volunteers() { return (await getDocs(collection(db, 'volunteers'))).docs.map((s) => ({ email: s.id, ...plain(s) })); },
   async addVolunteer(address, name) { await setDoc(helper(address), { name, sessions: [], updated: serverTimestamp() }); },
   async helped(address, session, yes) { await updateDoc(helper(address), { sessions: yes ? arrayUnion(session) : arrayRemove(session), updated: serverTimestamp() }); },
   async dropVolunteer(address) { await deleteDoc(helper(address)); },
   // 'Member', 'Pro' or null. Only for an email address that is known to be theirs: anyone can type someone else's.
   async plan() {
-    const u = auth.currentUser;
-    if (!window.MK_MEMBERS || !u.emailVerified) return null;
+    const u = window.MK_MEMBERS && await proved();
+    if (!u) return null;
     return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
   },
   async removeNow() { await deleteDoc(myContact()); await deleteDoc(mine()); left(true); await deleteUser(auth.currentUser); },

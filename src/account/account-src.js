@@ -6,7 +6,7 @@
     chooses to add it, their children's school. If they add an emergency contact (contacts/<their id>): their
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
-    loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, and yes or no to:
+    loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, whether it still needs confirming, and yes or no to:
     emergency contact added, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
@@ -21,6 +21,7 @@ const WHO = { adult: 'Me', teen: 'Me, under 18', parent: 'My children', both: 'M
 const STRIPE = 'https://billing.stripe.com/p/login/00waEX8KCbq39Vua3W7Re00';   // Stripe's own page: it emails a code, then shows the membership
 const MKC = window.MKC;
 let user = null, me = null, busy = false, link = window.MK_RESET || '';   // link: someone came from the password email
+let proof = window.MK_CONFIRM || '';   // someone came from the "confirm your email" email
 
 // ---------- small helpers ----------
 const store = {
@@ -114,6 +115,19 @@ $('new-form').addEventListener('submit', async (e) => {
   });
 });
 
+// ---------- confirming an email address ----------
+// People who join with a password are sent a link (firebase.js). Until they press it, their page has a "Confirm your email" row,
+// and they aren't shown as a member or a volunteer: anyone can type someone else's address.
+$('confirm').addEventListener('click', async () => {
+  if (await run($('confirm'), () => backend.sendConfirm())) say('Sent. It could be in your junk folder.', false, $('confirm'));
+});
+// The link opens somewhere else, so this page looks again each time they come back to it.
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !user || !user.confirm) return;
+  const u = user;
+  if (await backend.confirmed().catch(() => false) && user === u) { say(''); u.confirm = false; store.keep({ confirm: undefined }); if (me) draw(); extras(); }
+});
+
 // ---------- who's coming ----------
 for (const b of document.querySelectorAll('[data-who]')) b.addEventListener('click', async () => {
   const next = { who: b.dataset.who, city: (me && me.city) || HOME };
@@ -149,6 +163,8 @@ function draw() {
   const away = !isHome(me.city);
   $('city-note').hidden = !away;
   $('city-note').textContent = away ? 'Nothing in ' + me.city + ' yet. These are in ' + HOME + '.' : '';
+  $('confirm-row').hidden = !(user && user.confirm);
+  $('v-confirm').textContent = 'Open the link we sent to ' + (user ? user.email : '');
   $('v-who').textContent = WHO[me.who];
   $('v-city').textContent = me.city;
   $('v-school').textContent = me.school || 'Add';
@@ -303,23 +319,26 @@ if (link) show('new');
 else if (came) { if (came === 'delete') $('wait').querySelector('h1').textContent = 'Deleting your account…'; show('wait'); }
 else if (last) {
   me = { who: last, city: seen.city || HOME, ...(seen.school ? { school: seen.school } : {}) };
-  if (seen.email) user = { email: seen.email, password: seen.password };
+  if (seen.email) user = { email: seen.email, password: seen.password, confirm: seen.confirm };
   show('you'); draw();
 } else if (!seen.email) show('in');
+// These can arrive after the page is up. One that is no longer true goes.
+function extras() {
+  const u = user, add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
+  if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
+  add('staff', backend.staff());
+  add('plan', backend.plan());
+  backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
+}
 async function onUser(u, why) {
   user = u;
   if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
   if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
-  store.keep({ email: u.email, password: u.password, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
+  store.keep({ email: u.email, password: u.password, confirm: u.confirm || undefined, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
-  // These can arrive after the page is up. One that is no longer true goes.
-  const add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
-  if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
-  add('staff', backend.staff());
-  add('plan', backend.plan());
-  backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
+  extras();
   if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
   remember();
   if ($('who').hidden || !last) show('you');
@@ -335,6 +354,10 @@ async function onUser(u, why) {
       if (back && back.confirmed && came === 'delete') { await backend.removeNow(); note = ['Your account is deleted.', false]; }
     } catch (e) { if (e.code !== codes.closed) note = [MESSAGES[e.code] || 'Something went wrong. Try again.', true]; }
     clearTimeout(slow);
+  }
+  if (proof) {
+    try { await backend.confirm(proof); note = ['Email confirmed.', false]; }
+    catch (e) { note = [e.code === codes.expired ? 'That link has expired.' : 'Something went wrong. Try again.', true]; }
   }
   backend.onUser(onUser);
 })();

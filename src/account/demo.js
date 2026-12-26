@@ -11,7 +11,7 @@ export const backend = {
     if (p && p.password !== password) throw Object.assign(new Error(), { code: codes.wrong });
     return enter(address, password);
   },
-  async reset() {}, async resetFor() { return ''; }, async newPassword() {}, async load() { return people.get(now).me; }, async save(me) { people.get(now).me = me; },
+  async reset() {}, async sendConfirm() {}, async confirm() {}, async confirmed() { return true; }, async resetFor() { return ''; }, async newPassword() {}, async load() { return people.get(now).me; }, async save(me) { people.get(now).me = me; },
   async contact() { return people.get(now).contact || null; }, async saveContact(c) { people.get(now).contact = c; }, async dropContact() { delete people.get(now).contact; },
   async staff() { return false; }, async contacts() { return []; }, async plan() { return null; },
   async volunteer() { return null; }, async volunteers() { return []; }, async addVolunteer() {}, async helped() {}, async dropVolunteer() {},
