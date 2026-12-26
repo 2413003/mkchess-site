@@ -79,7 +79,17 @@ html:has(.mkf-sheet[open]) { overflow: hidden; }
 @media (max-width: 600px) { .mkf-sheet { max-width: none; margin: auto 0 0; border-radius: 24px 24px 0 0; } @keyframes mkf-up { from { transform: translateY(100%); } } }
 /* (flex-basis must stay "auto": with "flex: 1", Safari up to 26.0 squashes this part to nothing) */
 .mkf-body { flex: 1 1 auto; min-height: 0; padding: 0 20px 16px; overflow-y: auto; overscroll-behavior: contain; }
-.mkf-body > img { width: calc(100% + 40px); max-width: none; height: 200px; margin: 0 -20px 16px; padding: 12px 0 16px; object-fit: contain; background: var(--mk-panel); }
+/* its photos: one at a time, swiped sideways, with a dot for each */
+.mkf-gallery { position: relative; margin: 0 -20px 16px; background: var(--mk-panel); }
+.mkf-photos { display: flex; height: 216px; margin: 0; padding: 0; list-style: none; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.mkf-photos::-webkit-scrollbar { display: none; }
+.mkf-photos li { flex: 0 0 100%; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.mkf-photos img { display: block; width: 100%; height: 100%; padding: 12px 20px 26px; object-fit: contain; }
+.mkf-photos .is-close img { padding: 0; object-fit: cover; }
+.mkf-dots { position: absolute; bottom: 4px; left: 50%; display: flex; border-radius: 12px; background: rgba(245, 245, 247, .82); transform: translateX(-50%); }
+.mkf-dots button { width: 24px; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.mkf-dots button::before { content: ""; display: block; width: 8px; height: 8px; margin: 0 auto; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, .28); opacity: .75; }
+.mkf-dots [aria-current]::before { background: var(--mk-ink); box-shadow: 0 0 0 1.5px #fff; opacity: 1; }
 .mkf-sheet h2 { margin: 0 0 4px; font-size: 24px; }
 .mkf-body p { margin: 0; font: 400 16px/1.5 var(--mk-font); color: var(--mk-mute); }
 /* The green highlight is for people using a keyboard. Safari also shows it after a tap, when the sheet opens or closes: food.js sets mkf-tap then. */

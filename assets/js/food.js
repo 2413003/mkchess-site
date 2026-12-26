@@ -6,7 +6,8 @@
     LEAD    how many days ahead ordering closes: 1 = until midnight the night before
     DISHES  the food. Ingredients and allergens are word for word from mkfood.co.uk: change both together.
     PRICE   a small or regular meal, in pounds. LINKS must have a checkout for every total up to MOST.
-    LINKS   the Stripe checkouts (Payment Links, MK Food account), one for each order total: buy.stripe.com/<this>.
+    PHOTOS  in each dish: the file in assets/food (webp) and what it shows, the plate first. A name ending in -close fills the frame.
+  LINKS   the Stripe checkouts (Payment Links, MK Food account), one for each order total: buy.stripe.com/<this>.
   The order itself goes to Stripe as the checkout's client_reference_id, for example
     food_20270106bletchley_20270114badminton_2ChilliRcs_1BologS
   = for each of those two sessions: 2 regular chillies with Cheddar and soured cream, and 1 small bolognese.
@@ -21,11 +22,13 @@
     chilli: {
       code: 'Chilli', name: 'Beef Chilli & Rice', about: 'Beef mince, kidney beans and peppers in a spiced tomato sauce, with rice.',
       grams: { S: 250, R: 500 }, kcal: { S: 255, R: 509 }, protein: { S: 21, R: 42 }, extras: 'csf', contains: [],
+      photos: [['chilli-720', 'The chilli and rice on a plate'], ['chilli-close', 'Close-up of the chilli on white rice']],
       made: 'Cooked rice (28%) [water, rice], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (25%), kidney beans (16%), onion, red pepper, green pepper, tomato purée, garlic, rapeseed oil, salt, chilli powder, cumin, paprika, oregano, black pepper.'
     },
     bolognese: {
       code: 'Bolog', name: 'Beef Bolognese', about: 'Beef mince, carrot and celery in a tomato and herb sauce, with penne and Cheddar.',
       grams: { S: 230, R: 460 }, kcal: { S: 259, R: 517 }, protein: { S: 21, R: 43 }, extras: 'cf', more: 'c', contains: ['celery', 'milk', 'wheat'],
+      photos: [['bolognese-720', 'The bolognese on a plate'], ['bolognese-close', 'Close-up of the penne and beef sauce'], ['bolognese-tub', 'The bolognese in its tub, with Cheddar melted on top']],
       made: 'Cooked penne (30%) [water, durum <b>wheat</b> semolina], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (27%), onion, carrot, <b>celery</b>, Cheddar cheese (<b>milk</b>), tomato purée, garlic, rapeseed oil, salt, oregano, basil, black pepper.'
     }
   };
@@ -139,7 +142,7 @@
     var dish = DISHES[d], from = i >= 0 ? order.lines[i] : { d: d, s: 'R', x: '', n: 1 }, x = $('mkf-extras');
     editing = i >= 0 ? i : -1; now = { d: d, s: from.s, x: from.x, n: from.n };
     $('mkf-s-name').textContent = dish.name; $('mkf-s-about').textContent = dish.about;
-    var img = $('mkf-s-img'); img.src = img.getAttribute('data-dir') + d + '-720.webp';
+    drawPhotos(dish.photos);
     Object.keys(SIZES).forEach(function (s) {
       $('mkf-size-' + s).checked = s === now.s;
       $('mkf-info-' + s).textContent = dish.grams[s] + 'g, ' + dish.kcal[s] + ' kcal'; $('mkf-price-' + s).textContent = '£' + PRICE[s];
@@ -151,8 +154,23 @@
     });
     $('mkf-made').innerHTML = dish.made; $('mkf-s-more').open = false;
     drawSheet();
-    if (!sheet.open) { sheet.showModal(); $('mkf-s-body').scrollTop = 0; }
+    if (!sheet.open) { sheet.showModal(); $('mkf-s-body').scrollTop = 0; } $('mkf-photos').scrollLeft = 0;
   }
+  // Its photos: swipe, or press a dot.
+  function drawPhotos(photos) {
+    var ul = $('mkf-photos'), dots = $('mkf-dots'), dir = ul.getAttribute('data-dir');
+    ul.textContent = dots.textContent = '';
+    photos.forEach(function (p, i) {
+      var li = el('li', /-close$/.test(p[0]) ? 'is-close' : ''), img = el('img'), dot = el('button');
+      img.alt = p[1]; img.src = dir + p[0] + '.webp'; li.appendChild(img); ul.appendChild(li);
+      dot.type = 'button'; dot.setAttribute('aria-label', 'Photo ' + (i + 1) + ' of ' + photos.length); if (!i) dot.setAttribute('aria-current', 'true');
+      dot.addEventListener('click', function () { ul.scrollTo({ left: i * ul.clientWidth, behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); }); dots.appendChild(dot);
+    });
+  }
+  $('mkf-photos').addEventListener('scroll', function () {
+    var at = Math.round(this.scrollLeft / (this.clientWidth || 1));
+    [].forEach.call($('mkf-dots').children, function (b, i) { if (i === at) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }, { passive: true });
   function drawSheet() {
     var dish = DISHES[now.d], milk = now.x.split('').some(function (c) { return MILK.indexOf(c) >= 0; });
     var has = dish.contains.concat(milk && dish.contains.indexOf('milk') < 0 ? ['milk'] : []).sort();
