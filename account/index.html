@@ -543,8 +543,8 @@ window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDo
 window.MK_MEMBERS = 'https://script.google.com/macros/s/AKfycbzt7ixSl-1IA9XvnRDt2pP4B7WkaVbb98yaEETpdEgeUKDe2yeLcMD7UrBlrQ6yCCHAcQ/exec';
 </script>
 <script src="../assets/js/sessions.js?v=20261226a" defer></script>
-<link rel="modulepreload" href="../assets/js/account-firebase.js?v=f1f22046">
-<script type="module" src="../assets/js/account.js?v=972880b6"></script>
+<link rel="modulepreload" href="../assets/js/account-firebase.js?v=0d157487">
+<script type="module" src="../assets/js/account.js?v=5de0f40f"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -671,11 +671,13 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <h2>Notifications</h2>
 <ul class="mka-rows" id="mka-notify">
 <li><label class="mka-row mka-plain mka-switch"><span>Upcoming sessions<small>By email</small></span><input type="checkbox" role="switch" id="mka-remind"></label></li>
+<li><label class="mka-row mka-plain mka-switch"><span>Cancelled sessions<small>By email</small></span><input type="checkbox" role="switch" id="mka-cancelled"></label></li>
 </ul>
 <div id="mka-staff" hidden>
 <h2>Staff</h2>
 <ul class="mka-rows">
-<li><button type="button" class="mka-row" id="mka-mail-open"><span>Who wants session emails</span></button></li>
+<li><button type="button" class="mka-row" id="mka-mail-on-open"><span>Who wants session emails</span></button></li>
+<li><button type="button" class="mka-row" id="mka-mail-cancelled-open"><span>Who wants cancellation emails</span></button></li>
 <li><button type="button" class="mka-row" id="mka-team-open"><span>Volunteers</span></button></li>
 <li><button type="button" class="mka-row" id="mka-staff-open"><span>Children’s emergency contacts</span></button></li>
 </ul>

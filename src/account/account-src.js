@@ -5,11 +5,11 @@
     In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
     chooses to add it, their children's school. If they add an emergency contact (contacts/<their id>): their
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
-    If they press the switch for emails about upcoming sessions (reminders/<their id>): their email address, and on or off.
+    If they press a switch under Notifications (reminders/<their id>): their email address, and on or off for each.
     Only they and session staff can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
     loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, whether it still needs confirming, and yes or no to:
-    emergency contact added, session emails on, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
+    emergency contact added, session emails on, cancellation emails on, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -173,7 +173,7 @@ function draw() {
   const more = store.me();
   $('school').hidden = $('contact').hidden = !hasChildren(me);
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
-  $('remind').checked = !!more.remind;
+  for (const name of Object.values(SWITCHES)) $(name).checked = !!more[name];
   $('staff').hidden = !more.staff;
   // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
   $('v-plan').textContent = more.plan || (more.helped !== undefined ? 'Volunteer' : '');
@@ -197,14 +197,17 @@ for (const b of document.querySelectorAll('[data-edit]')) {
 }
 
 // ---------- notifications ----------
-// The switch moves at once and is put back if it didn't save.
-let pressed = false;   // since they signed in: what is still loading from before is then out of date
-$('remind').addEventListener('change', async () => {
-  const box = $('remind'), on = box.checked, set = (v) => { store.keep({ remind: v || undefined }); box.checked = v; };
+// Two switches. Each saves on its own, moves at once, and is put back if it didn't save.
+const SWITCHES = { on: 'remind', cancelled: 'cancelled' };   // what each is called in the database, and here (its id, and in mk-me)
+let pressed = {};   // since they signed in: what is still loading from before is then out of date
+for (const [which, name] of Object.entries(SWITCHES)) $(name).addEventListener('change', async () => {
+  const box = $(name), yes = box.checked, set = (v) => { store.keep({ [name]: v || undefined }); box.checked = v; };
   if (user.confirm) { set(false); return say('Confirm your email first.', true, $('notify')); }   // anyone can type someone else's address
-  pressed = true; set(on);
-  if (!(await run(box, () => backend.remind(on)))) { set(!on); say($('msg').textContent || 'That didn’t save. Try again.', true, $('notify')); }
-  box.focus({ preventScroll: true });   // it is off while it saves, which loses a keyboard's place
+  pressed[which] = true; set(yes); say(''); box.disabled = true;
+  try { await backend.remind(which, yes); }
+  catch (e) { set(!yes); say(MESSAGES[e.code] || 'That didn’t save. Try again.', true, $('notify')); }
+  box.disabled = false;
+  if (document.activeElement === document.body) box.focus({ preventScroll: true });   // being off while it saves loses a keyboard's place
 });
 
 // ---------- emergency contact ----------
@@ -258,11 +261,12 @@ for (const b of [$('door-back'), $('team-back'), $('mail-back')]) b.addEventList
 addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden && $('mail').hidden) return; forget(); show('you', true); });
 function forget() { door = []; team = []; wanted = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off']) $(n).replaceChildren(); }
 
-// ---------- for session staff: who wants an email about upcoming sessions ----------
+// ---------- for session staff: who wants which emails ----------
 let wanted = [];   // the addresses of those who do
-$('mail-open').addEventListener('click', () => run($('mail-open'), async () => {
-  const all = (await backend.reminders()).sort((a, b) => a.email.localeCompare(b.email)), off = all.filter((r) => !r.on);
-  wanted = all.filter((r) => r.on).map((r) => r.email);
+for (const [which, title] of [['on', 'Session emails'], ['cancelled', 'Cancellation emails']]) $('mail-' + which + '-open').addEventListener('click', (e) => run(e.currentTarget, async () => {
+  const all = (await backend.reminders()).sort((a, b) => a.email.localeCompare(b.email)), off = all.filter((r) => r[which] === false);
+  wanted = all.filter((r) => r[which]).map((r) => r.email);
+  $('mail').querySelector('h1').textContent = title;
   $('mail-on').replaceChildren(...(wanted.length ? wanted.map((a) => el('li', '', a)) : [el('li', '', 'None yet.')]));
   $('mail-off').replaceChildren(...off.map((r) => el('li', '', r.email)));
   $('mail-copy').hidden = !wanted.length; $('mail-no').hidden = !off.length;
@@ -353,7 +357,8 @@ else if (last) {
 function extras() {
   const u = user, add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
   if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
-  add('remind', backend.reminded().then((v) => (pressed ? store.me().remind : v)));
+  const chosen = backend.reminded();
+  for (const [which, name] of Object.entries(SWITCHES)) add(name, chosen.then((v) => (pressed[which] ? store.me()[name] : v[which])));
   add('staff', backend.staff());
   add('plan', backend.plan());
   backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
@@ -362,7 +367,7 @@ async function onUser(u, why) {
   user = u;
   if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; pressed = false; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; pressed = {}; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, confirm: u.confirm || undefined, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }

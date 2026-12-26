@@ -116,9 +116,10 @@ const backend = {
   async contact() { const s = await getDoc(myContact()); return s.exists() ? plain(s) : null; },
   async saveContact(c) { await setDoc(myContact(), { ...c, updated: serverTimestamp() }); },
   async dropContact() { await deleteDoc(myContact()); },
-  // Do they want an email about upcoming sessions? Nothing is sent from here: session staff read the list and send it themselves.
-  async reminded() { return (await getDoc(myReminders())).data()?.on === true; },
-  async remind(on) { const u = await proved(); await setDoc(myReminders(), { email: u.email, on, updated: serverTimestamp() }); },
+  // Do they want an email about upcoming sessions (on), and about cancelled ones (cancelled)? Each is true, false or not there: never
+  // chosen. Nothing is sent from here: session staff read the lists and send the emails themselves.
+  async reminded() { return (await getDoc(myReminders())).data() || {}; },
+  async remind(which, yes) { const u = await proved(); await setDoc(myReminders(), { email: u.email, [which]: yes, updated: serverTimestamp() }, { merge: true }); },
   async reminders() { return (await getDocs(collection(db, 'reminders'))).docs.map(plain); },
   async staff() { const u = await proved(); return !!u && (await getDoc(doc(db, 'staff', u.email))).exists(); },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
