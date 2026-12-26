@@ -182,6 +182,7 @@
 
   // ---------- the page ----------
   ['pointerdown', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { root.classList.toggle('mkf-tap', t === 'pointerdown'); }, true); });   // (why: food.css)
+  document.addEventListener('touchstart', function () {}, { passive: true });   // without this, iPhones never show a button as pressed
   document.querySelectorAll('[data-dish]').forEach(function (b) { b.addEventListener('click', function () { show(b.getAttribute('data-dish')); }); });
   $('mkf-sessions').addEventListener('change', function (e) {
     var sid = e.target.value; order.at = order.at.filter(function (x) { return x !== sid; }); if (e.target.checked) order.at.push(sid);
