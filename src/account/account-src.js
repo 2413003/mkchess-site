@@ -60,6 +60,7 @@ function show(name, focus) {
 }
 const MESSAGES = {
   [codes.wrong]: 'Wrong password. If you joined with Google, use the Google button.',
+  [codes.google]: 'This account opens with Google. Use the Google button.',
   [codes.many]: 'Too many tries. Wait a few minutes, then try again.',
   [codes.offline]: 'No connection. Try again.',
   [codes.email]: 'Check your email address.',
@@ -305,8 +306,9 @@ else if (last) {
   if (seen.email) user = { email: seen.email, password: seen.password };
   show('you'); draw();
 } else if (!seen.email) show('in');
-async function onUser(u) {
+async function onUser(u, why) {
   user = u;
+  if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
   if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo

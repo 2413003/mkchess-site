@@ -4,7 +4,7 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // One record per person. Only they can see, change or delete it, and it can only hold these details.
     match /people/{uid} {
-      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function mine() { return owner() && request.auth.uid == uid; }
       function valid() {
         let d = request.resource.data;
         return d.keys().hasOnly(['who', 'city', 'school', 'updated'])
@@ -20,7 +20,7 @@ service cloud.firestore {
     // The emergency contact a parent adds for their children. They can see, change and delete their own.
     // Session staff can read them all, and change none.
     match /contacts/{uid} {
-      function mine() { return request.auth != null && request.auth.uid == uid; }
+      function mine() { return owner() && request.auth.uid == uid; }
       function text(v, most) { return v is string && v.size() > 0 && v.size() <= most; }
       function phone(v) { return v is string && v.matches('[0-9 +()-]{7,20}'); }
       function valid() {
@@ -53,7 +53,13 @@ service cloud.firestore {
     // Who the session staff are: one empty document each, named with their email address (small letters), added by hand in the
     // console. It must be an address they have proved is theirs, which signing in with Google does.
     match /staff/{email} { allow get: if proved() && request.auth.token.email == email; }
-    function proved() { return request.auth != null && request.auth.token.email_verified == true; }
+    // Anyone can join with a password in someone else's name. Once the real person has signed in with Google, that is the only
+    // way into the account, so a password sign-in from before is worth nothing.
+    function owner() {
+      return request.auth != null && (request.auth.token.firebase.sign_in_provider == 'google.com'
+        || !('google.com' in request.auth.token.firebase.identities));
+    }
+    function proved() { return owner() && request.auth.token.email_verified == true; }
     function staff() { return proved() && exists(/databases/$(database)/documents/staff/$(request.auth.token.email)); }
     // Everything else is closed.
   }

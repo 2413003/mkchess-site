@@ -19,6 +19,12 @@ let auth;
 const LEFT = 'mk-left';   // they chose to sign out: nothing old is brought back
 const kept = () => { try { return Object.keys(localStorage).some((k) => k.startsWith('firebase:authUser:')); } catch (e) { return false; } };
 const left = (yes) => { try { if (yes) localStorage.setItem(LEFT, '1'); else localStorage.removeItem(LEFT); } catch (e) { /* private browsing */ } };
+// An account with Google on it can only be opened with Google (firebase/firestore.rules says why). How they signed in is in their pass.
+function passwordOnGoogle(u) {
+  if (!u.providerData.some((p) => p.providerId === 'google.com')) return false;
+  try { return JSON.parse(atob(u.toJSON().stsTokenManager.accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).firebase.sign_in_provider === 'password'; }
+  catch (e) { return false; }
+}
 export async function start() {
   let late = false;
   const found = Promise.resolve(window.mkFound);
@@ -43,7 +49,13 @@ const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; }
 
 const backend = {
   onUser(fn) {
-    onAuthStateChanged(auth, (u) => { if (u) left(false); return fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }); });
+    let why;
+    onAuthStateChanged(auth, (u) => {
+      if (u && passwordOnGoogle(u)) { why = codes.google; left(true); signOut(auth); return; }   // comes back here, signed out
+      if (u) left(false);
+      const reason = why; why = undefined;
+      fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }, reason);
+    });
   },
   // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
   google() { return signInWithRedirect(auth, google); },
