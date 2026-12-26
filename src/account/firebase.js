@@ -39,6 +39,7 @@ export async function start() {
 const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
 const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
+const myReminders = () => doc(db, 'reminders', auth.currentUser.uid);
 const helper = (address) => doc(db, 'volunteers', address);
 // Whoever is signed in, once their address is proved to be theirs; null until then. Their pass says so too: one from before
 // they confirmed is swapped for a new one, or the database would go on refusing them for up to an hour.
@@ -115,6 +116,10 @@ const backend = {
   async contact() { const s = await getDoc(myContact()); return s.exists() ? plain(s) : null; },
   async saveContact(c) { await setDoc(myContact(), { ...c, updated: serverTimestamp() }); },
   async dropContact() { await deleteDoc(myContact()); },
+  // Do they want an email about upcoming sessions? Nothing is sent from here: session staff read the list and send it themselves.
+  async reminded() { return (await getDoc(myReminders())).data()?.on === true; },
+  async remind(on) { const u = await proved(); await setDoc(myReminders(), { email: u.email, on, updated: serverTimestamp() }); },
+  async reminders() { return (await getDocs(collection(db, 'reminders'))).docs.map(plain); },
   async staff() { const u = await proved(); return !!u && (await getDoc(doc(db, 'staff', u.email))).exists(); },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
   // Volunteers: one record each, named with their email address, written by session staff. They can read their own.
@@ -129,5 +134,5 @@ const backend = {
     if (!u) return null;
     return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
   },
-  async removeNow() { await deleteDoc(myContact()); await deleteDoc(mine()); left(true); await deleteUser(auth.currentUser); },
+  async removeNow() { await deleteDoc(myContact()); await deleteDoc(myReminders()); await deleteDoc(mine()); left(true); await deleteUser(auth.currentUser); },
 };

@@ -5,9 +5,11 @@
     In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
     chooses to add it, their children's school. If they add an emergency contact (contacts/<their id>): their
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
+    If they press the switch for emails about upcoming sessions (reminders/<their id>): their email address, and on or off.
+    Only they and session staff can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
     loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, whether it still needs confirming, and yes or no to:
-    emergency contact added, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
+    emergency contact added, session emails on, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -55,7 +57,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team']) if ($(n)) $(n).hidden = n !== name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team', 'mail']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -171,6 +173,7 @@ function draw() {
   const more = store.me();
   $('school').hidden = $('contact').hidden = !hasChildren(me);
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
+  $('remind').checked = !!more.remind;
   $('staff').hidden = !more.staff;
   // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
   $('v-plan').textContent = more.plan || (more.helped !== undefined ? 'Volunteer' : '');
@@ -192,6 +195,17 @@ for (const b of document.querySelectorAll('[data-edit]')) {
     if (await save(form.querySelector('button'), next)) { fold(b, form, false); draw(); b.focus(); }
   });
 }
+
+// ---------- notifications ----------
+// The switch moves at once and is put back if it didn't save.
+let pressed = false;   // since they signed in: what is still loading from before is then out of date
+$('remind').addEventListener('change', async () => {
+  const box = $('remind'), on = box.checked, set = (v) => { store.keep({ remind: v || undefined }); box.checked = v; };
+  if (user.confirm) { set(false); return say('Confirm your email first.', true, $('notify')); }   // anyone can type someone else's address
+  pressed = true; set(on);
+  if (!(await run(box, () => backend.remind(on)))) { set(!on); say($('msg').textContent || 'That didn’t save. Try again.', true, $('notify')); }
+  box.focus({ preventScroll: true });   // it is off while it saves, which loses a keyboard's place
+});
 
 // ---------- emergency contact ----------
 const contactForm = $('contact-form'), field = { children: $('c-children'), name: $('c-name'), phone: $('c-phone'), other: $('c-other'), otherPhone: $('c-other-phone') };
@@ -240,9 +254,22 @@ $('staff-open').addEventListener('click', () => run($('staff-open'), async () =>
   $('door-find').value = ''; $('door-find').hidden = door.length < 8; drawDoor();
   history.pushState('door', ''); show('door', true);
 }));
-for (const b of [$('door-back'), $('team-back')]) b.addEventListener('click', () => history.back());
-addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden) return; forget(); show('you', true); });
-function forget() { door = []; team = []; $('door-list').replaceChildren(); $('team-list').replaceChildren(); }
+for (const b of [$('door-back'), $('team-back'), $('mail-back')]) b.addEventListener('click', () => history.back());
+addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden && $('mail').hidden) return; forget(); show('you', true); });
+function forget() { door = []; team = []; wanted = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off']) $(n).replaceChildren(); }
+
+// ---------- for session staff: who wants an email about upcoming sessions ----------
+let wanted = [];   // the addresses of those who do
+$('mail-open').addEventListener('click', () => run($('mail-open'), async () => {
+  const all = (await backend.reminders()).sort((a, b) => a.email.localeCompare(b.email)), off = all.filter((r) => !r.on);
+  wanted = all.filter((r) => r.on).map((r) => r.email);
+  $('mail-on').replaceChildren(...(wanted.length ? wanted.map((a) => el('li', '', a)) : [el('li', '', 'None yet.')]));
+  $('mail-off').replaceChildren(...off.map((r) => el('li', '', r.email)));
+  $('mail-copy').hidden = !wanted.length; $('mail-no').hidden = !off.length;
+  $('mail-copy').textContent = wanted.length === 1 ? 'Copy 1 email' : 'Copy ' + wanted.length + ' emails';
+  history.pushState('mail', ''); show('mail', true);
+}));
+$('mail-copy').addEventListener('click', () => run($('mail-copy'), async () => { await navigator.clipboard.writeText(wanted.join(', ')); $('mail-copy').textContent = 'Copied'; }));
 
 // ---------- volunteering ----------
 // A session is kept as '2027-01-06|bletchley' (its date, and its name in sessions.js).
@@ -326,6 +353,7 @@ else if (last) {
 function extras() {
   const u = user, add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
   if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
+  add('remind', backend.reminded().then((v) => (pressed ? store.me().remind : v)));
   add('staff', backend.staff());
   add('plan', backend.plan());
   backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
@@ -334,7 +362,7 @@ async function onUser(u, why) {
   user = u;
   if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; pressed = false; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, confirm: u.confirm || undefined, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
