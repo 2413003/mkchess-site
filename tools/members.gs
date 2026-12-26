@@ -8,7 +8,7 @@
 
   To set it up (once)
     1. Project Settings, Script Properties: STRIPE_KEY = a restricted key from the MK Chess Stripe account that can only
-       READ Customers and Subscriptions. Nothing else, so the worst a leaked key could do is look.
+       READ Customers, Subscriptions and Products. Nothing else, so the worst a leaked key could do is look.
     2. Deploy, New deployment, Web app. Execute as: me. Who has access: anyone. Copy its address to MK_MEMBERS in account/index.html.
   After a change here, paste it there and use Deploy, Manage deployments, Edit, New version: the address stays the same.
 */

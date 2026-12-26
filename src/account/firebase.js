@@ -1,7 +1,7 @@
 // Accounts on Firebase: sign-in by Authentication, the one record per person in Firestore.
 import { initializeApp } from 'firebase/app';
 import {
-  initializeAuth, indexedDBLocalPersistence, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
+  initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
   GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
@@ -9,9 +9,25 @@ import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDoc
 
 import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
-const auth = initializeAuth(app, { persistence: [indexedDBLocalPersistence, browserLocalPersistence], popupRedirectResolver: browserPopupRedirectResolver });
 const db = getFirestore(app);
-if (TESTING) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); connectFirestoreEmulator(db, '127.0.0.1', 8080); }
+let auth;
+
+// Once signed in, a device stays signed in, in every tab and after a restart, until the person signs out.
+// The sign-in is kept in localStorage, which can always be read at once. Firebase would rather use IndexedDB, but a tab that
+// is asleep in the background can hold that shut, and a new tab then finds nobody signed in (seen on iPhones).
+// The header's script (index.html) brings over a sign-in kept the old way, before 26 December 2026: window.mkFound.
+const LEFT = 'mk-left';   // they chose to sign out: nothing old is brought back
+const kept = () => { try { return Object.keys(localStorage).some((k) => k.startsWith('firebase:authUser:')); } catch (e) { return false; } };
+const left = (yes) => { try { if (yes) localStorage.setItem(LEFT, '1'); else localStorage.removeItem(LEFT); } catch (e) { /* private browsing */ } };
+export async function start() {
+  let late = false;
+  const found = Promise.resolve(window.mkFound);
+  await Promise.race([found, new Promise((ok) => setTimeout(() => { late = true; ok(); }, 3000))]);
+  auth = initializeAuth(app, { persistence: browserLocalPersistence, popupRedirectResolver: browserPopupRedirectResolver });
+  if (TESTING) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true }); connectFirestoreEmulator(db, '127.0.0.1', 8080); }
+  if (late) found.then(() => { if (kept() && !auth.currentUser) location.reload(); });
+  return backend;
+}
 
 const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
@@ -25,9 +41,9 @@ const OLD_LINK = ['auth/expired-action-code', 'auth/invalid-action-code', 'auth/
 const old = (e) => { throw OLD_LINK.includes(e.code) ? fail(codes.expired) : e; };
 const quiet = (e) => { throw CLOSED.includes(e.code) ? fail(codes.closed) : e; };
 
-export const backend = {
+const backend = {
   onUser(fn) {
-    onAuthStateChanged(auth, (u) => fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }));
+    onAuthStateChanged(auth, (u) => { if (u) left(false); return fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password') }); });
   },
   // The page itself goes to Google and comes back. (A pop-up becomes a second tab on phones, and people get stuck in it.)
   google() { return signInWithRedirect(auth, google); },
@@ -50,7 +66,7 @@ export const backend = {
   async newPassword(code, address, password) { await confirmPasswordReset(auth, code, password).catch(old); await signInWithEmailAndPassword(auth, address, password); },
   async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
   async save(me) { await setDoc(mine(), { ...me, updated: serverTimestamp() }); },
-  signOut() { return signOut(auth); },
+  signOut() { left(true); return signOut(auth); },
   // Firebase only deletes an account just after a sign-in, so that is asked for first and nothing is ever half deleted.
   async remove(password) {
     const u = auth.currentUser;
@@ -78,5 +94,5 @@ export const backend = {
     if (!window.MK_MEMBERS || !u.emailVerified) return null;
     return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
   },
-  async removeNow() { await deleteDoc(myContact()); await deleteDoc(mine()); await deleteUser(auth.currentUser); },
+  async removeNow() { await deleteDoc(myContact()); await deleteDoc(mine()); left(true); await deleteUser(auth.currentUser); },
 };
