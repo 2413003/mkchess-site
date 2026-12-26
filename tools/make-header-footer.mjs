@@ -33,7 +33,7 @@
     - The copies sit inside the same three boxes as on the home page (.site-wrapper > .site-main > .inner),
       and the tool checks that every rule of the home page picks out the same parts in both places.
 
-  The menu's behaviour is the script at the end of the header, the same on every page.
+  The menus and their script are copied too, outside those boxes (why: the comment in the script).
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -66,6 +66,7 @@ function between(s, open, close) {
 // ---------------------------------------------------------------------------------------------
 const home = read('index.html');
 const header = between(home, '<header id="header">', '</header>');
+const menus = between(home, '<div id="mk-menus">', '</script></div>');   // the two menus and their script
 // The footer carries two snippets of the home page's own code (a script and a style block). Their
 // boxes stay, empty, so everything keeps its place; the styles are picked up below with the rest.
 const footer = between(home, '<footer id="footer">', '</footer>')
@@ -74,7 +75,7 @@ const footer = between(home, '<footer id="footer">', '</footer>')
 const spriteOpen = /<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" version="1\.1"[^>]*display="none"[^>]*>/.exec(home);
 if (!spriteOpen) fail('cannot find the icon sheet at the top of the home page');
 const spriteBody = home.slice(spriteOpen.index + spriteOpen[0].length, home.indexOf('</svg>', spriteOpen.index));
-const usedIcons = [...new Set([...(header + footer).matchAll(/xlink:href="#(icon-[0-9a-z-]+)"/g)].map((m) => m[1]))];
+const usedIcons = [...new Set([...(header + menus + footer).matchAll(/xlink:href="#(icon-[0-9a-z-]+)"/g)].map((m) => m[1]))];
 const symbols = [...spriteBody.matchAll(/<symbol id="(icon-[0-9a-z-]+)"[\s\S]*?<\/symbol>/g)];
 for (const id of usedIcons) if (!symbols.some((m) => m[1] === id)) fail('icon ' + id + ' is used but not drawn in the icon sheet');
 const sprite = spriteOpen[0] + symbols.filter((m) => usedIcons.includes(m[1])).map((m) => m[0]).join('') + '</svg>';
@@ -94,7 +95,7 @@ function relink(html, prefix) {
 }
 const NOTE = 'a copy of the home page\'s, written by tools/make-header-footer.mjs: change the home page and run the tool, not this';
 const wrap = (cls, inner) => `<div class="site-wrapper ${SCOPE} ${SCOPE}-${cls}"><div class="site-main"><div class="inner">${inner}</div></div></div>`;
-const headerBlock = (prefix) => `<!-- mk:header · ${NOTE} -->\n${sprite}\n${wrap('top', relink(header, prefix))}\n<!-- /mk:header -->`;
+const headerBlock = (prefix) => `<!-- mk:header · ${NOTE} -->\n${sprite}\n<div class="${SCOPE}">${relink(menus, prefix)}</div>\n${wrap('top', relink(header, prefix))}\n<!-- /mk:header -->`;
 const footerBlock = (prefix) => `<!-- mk:footer · ${NOTE} -->\n${wrap('foot', relink(footer, prefix))}\n<!-- /mk:footer -->`;
 const RE_HEADER = /<!-- mk:header\b[\s\S]*?<!-- \/mk:header -->/;
 const RE_FOOTER = /<!-- mk:footer\b[\s\S]*?<!-- \/mk:footer -->/;
@@ -150,17 +151,17 @@ const asked = await page.evaluate(({ homeHtml, sels, pageHtml }) => {
   const parse = (h) => new DOMParser().parseFromString(h, 'text/html');
   // name every part of the header and footer once, so the same part can be recognised in every version
   const base = parse(homeHtml);
-  let k = 0; for (const id of ['header', 'footer']) { const r = base.getElementById(id); r.setAttribute('data-k', id); for (const e of r.querySelectorAll('*')) e.setAttribute('data-k', e.id || 'n' + (++k)); }
+  let k = 0; for (const id of ['mk-menus', 'header', 'footer']) { const r = base.getElementById(id); r.setAttribute('data-k', id); for (const e of r.querySelectorAll('*')) e.setAttribute('data-k', e.id || 'n' + (++k)); }
   for (const e of base.querySelectorAll('#footer script, #footer style')) e.remove();   // as in the copies
-  const hd = base.getElementById('header').outerHTML, ft = base.getElementById('footer').outerHTML;
-  const copy = parse(pageHtml.replace('{HEADER}', hd).replace('{FOOTER}', ft));
+  const hd = base.getElementById('header').outerHTML, ft = base.getElementById('footer').outerHTML, mn = base.getElementById('mk-menus').outerHTML;
+  const copy = parse(pageHtml.replace('{MENUS}', () => mn).replace('{HEADER}', hd).replace('{FOOTER}', ft));
   const states = { both: () => 0, desktop: (d) => d.querySelectorAll('[data-visibility="mobile"]').forEach((e) => e.remove()), phone: (d) => d.querySelectorAll('[data-visibility="desktop"]').forEach((e) => e.remove()) };
   const frames = (d) => { // the three boxes around the header (and, in a copy, around the footer too)
     const out = []; for (const id of ['header', 'footer']) { const el = d.getElementById(id); const I = el.parentElement, M = I.parentElement, W = M.parentElement; out.push([W, 'W'], [M, 'M'], [I, 'I']); } return out; };
   const res = {};
   for (const [state, strip] of Object.entries(states)) {
     const H = base.cloneNode(true), C = copy.cloneNode(true); strip(H); strip(C);
-    const parts = (d) => [...d.querySelectorAll('#header, #header *, #footer, #footer *')].map((e) => [e, e.getAttribute('data-k')]);
+    const parts = (d) => [...d.querySelectorAll('#mk-menus, #mk-menus *, #header, #header *, #footer, #footer *')].map((e) => [e, e.getAttribute('data-k')]);
     const hp = parts(H), cp = parts(C), hf = frames(H), cf = frames(C);
     for (const sel of sels) {
       const r = res[sel] || (res[sel] = { parts: 0, frames: '', differs: [], err: null });
@@ -179,7 +180,7 @@ const asked = await page.evaluate(({ homeHtml, sels, pageHtml }) => {
 }, {
   homeHtml: home, sels: uniq,
   pageHtml: `<!doctype html><html lang="en-GB"><head><title>x</title></head><body class="mkp"><a class="mkp-skip" href="#main">Skip</a>`
-    + `<div class="site-wrapper ${SCOPE} ${SCOPE}-top"><div class="site-main"><div class="inner">{HEADER}</div></div></div><main id="main" class="mkp-wrap"><p>x</p></main>`
+    + `<div class="${SCOPE}">{MENUS}</div><div class="site-wrapper ${SCOPE} ${SCOPE}-top"><div class="site-main"><div class="inner">{HEADER}</div></div></div><main id="main" class="mkp-wrap"><p>x</p></main>`
     + `<div class="site-wrapper ${SCOPE} ${SCOPE}-foot"><div class="site-main"><div class="inner">{FOOTER}</div></div></div></body></html>`,
 });
 await browser.close();
@@ -272,7 +273,6 @@ out.push('/* the home page\'s rules */');
 if (frames.length) out.push(frames.join('\n'));
 out.push(`/* only in the copies */
 .site-wrapper.${SCOPE}{min-height:0}                      /* on the home page this box holds the whole page and fills the screen */
-.site-wrapper.${SCOPE}-top{z-index:100}                   /* the menu slides in from here and must cover the page */
 .site-wrapper.${SCOPE}-foot{background:#fff}
 @media (max-width:736px){.${SCOPE} [data-visibility="desktop"]{display:none!important}}
 @media (min-width:737px){.${SCOPE} [data-visibility="mobile"]{display:none!important}}`);
@@ -297,7 +297,7 @@ for (const [file, prefix] of PAGES) {
   const next = html.replace(RE_HEADER, () => headerBlock(prefix)).replace(RE_FOOTER, () => footerBlock(prefix))
     .replace(RE_STYLE, () => `<style id="mk-hf">\n${css.replaceAll('@@', prefix)}</style>`).replace(/<script src="[^"]*header-footer\.js[^"]*" defer><\/script>\n?/, '');
   const own = next.replace(RE_HEADER, '').replace(RE_FOOTER, '');
-  const clash = [...new Set([...(header + footer).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))].filter((id) => new RegExp('\\bid="' + id + '"').test(own));
+  const clash = [...new Set([...(header + menus + footer).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]))].filter((id) => new RegExp('\\bid="' + id + '"').test(own));
   if (clash.length) fail(file + ' uses an id that the header or footer also uses: ' + clash.join(', '));
   put(file, stamp(next));
 }
