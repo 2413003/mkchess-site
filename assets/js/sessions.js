@@ -122,6 +122,15 @@
     if (opts.includeCancelled === false) out = out.filter(function (o) { return !o.cancelled; });
     return out.slice(0, count);
   }
+  // Sessions that have been held, today's included, newest first.
+  function past(months) {
+    var t0 = today(), out = [];
+    for (var i = 0; i < months; i++) Object.keys(SESSIONS).forEach(function (k) {
+      var m = new Date(t0.getFullYear(), t0.getMonth() - i, 1);
+      datesInMonth(SESSIONS[k], m.getFullYear(), m.getMonth()).forEach(function (d) { var o = occurrence(SESSIONS[k], d); if (d <= t0 && !o.cancelled) out.push(o); });
+    });
+    return out.sort(function (a, b) { return b.date - a.date; });
+  }
   function next(k, includeCancelled) {
     var list = upcoming({ keys: [k], count: 1, includeCancelled: includeCancelled !== false });
     return list[0] || null;
@@ -180,7 +189,7 @@
   }
 
   window.MKC = {
-    SESSIONS: SESSIONS, upcoming: upcoming, next: next, iso: iso, utcStamp: utcStamp,
+    SESSIONS: SESSIONS, upcoming: upcoming, past: past, next: next, iso: iso, utcStamp: utcStamp,
     DAYS: DAYS, DAYS_LONG: DAYS_LONG, MONTHS: MONTHS, timeRange: timeRange, dateKey: key,
     times: times, countdown: countdown, clock: clock,
     who: who, suits: suits, keysFor: keysFor

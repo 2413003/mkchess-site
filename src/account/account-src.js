@@ -7,7 +7,7 @@
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
     loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, and yes or no to:
-    emergency contact added, member, session staff). Both are cleared when they sign out.
+    emergency contact added, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -43,6 +43,7 @@ const away = {
 async function leave(why, go) { away.set(why); try { await go(); away.set(''); } catch (e) { away.set(''); throw e; } }
 const track = (name, method) => { if (window.gtag) window.gtag('event', name, { method }); };
 const tidy = (s) => String(s || '').replace(/\s+/g, ' ').trim();
+const sessionsText = (n) => n + (n === 1 ? ' session' : ' sessions');
 const hasChildren = (m) => m.who === 'parent' || m.who === 'both';
 const isHome = (city) => /^(milton keynes|mk)$/i.test(city);
 
@@ -53,7 +54,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door']) if ($(n)) $(n).hidden = n !== name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -155,7 +156,9 @@ function draw() {
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
   $('staff').hidden = !more.staff;
   // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
-  $('v-plan').textContent = more.plan || '';
+  $('v-plan').textContent = more.plan || (more.helped !== undefined ? 'Volunteer' : '');
+  $('help').hidden = more.helped === undefined;
+  $('v-help').textContent = more.helped ? sessionsText(more.helped) : 'None yet';
   $('membership').href = more.plan ? STRIPE + '?prefilled_email=' + encodeURIComponent(user.email) : '../#membership';
   $('as').textContent = user && user.email ? 'Signed in as ' + user.email : '';
 }
@@ -220,8 +223,59 @@ $('staff-open').addEventListener('click', () => run($('staff-open'), async () =>
   $('door-find').value = ''; $('door-find').hidden = door.length < 8; drawDoor();
   history.pushState('door', ''); show('door', true);
 }));
-$('door-back').addEventListener('click', () => history.back());
-addEventListener('popstate', () => { if (!$('door').hidden) { door = []; $('door-list').replaceChildren(); show('you', true); } });
+for (const b of [$('door-back'), $('team-back')]) b.addEventListener('click', () => history.back());
+addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden) return; forget(); show('you', true); });
+function forget() { door = []; team = []; $('door-list').replaceChildren(); $('team-list').replaceChildren(); }
+
+// ---------- volunteering ----------
+// A session is kept as '2027-01-06|bletchley' (its date, and its name in sessions.js).
+const long = (d) => MKC.DAYS[d.getDay()] + ' ' + d.getDate() + ' ' + MKC.MONTHS[d.getMonth()] + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear());
+function sessionName(k) { const [day, which] = k.split('|'), s = MKC.SESSIONS[which]; return long(new Date(day + 'T12:00')) + (s ? ', ' + s.place : ''); }
+let helped = [];
+$('help-open').addEventListener('click', () => {
+  const open = $('help-list').hidden;
+  $('help-list').replaceChildren(...(helped.length ? [...helped].sort().reverse().map((k) => el('li', '', sessionName(k))) : [el('li', '', 'Your sessions will show here.')]));
+  fold($('help-open'), $('help-list'), open);
+});
+// For session staff: tick who helped at a session.
+let team = [], removing = false;
+function drawTeam() {
+  const at = $('team-session').value;
+  $('team-list').hidden = !team.length; $('team-edit').hidden = !team.length;
+  $('team-edit').textContent = removing ? 'Done' : 'Remove someone';
+  $('team-list').replaceChildren(...team.map((v) => {
+    const li = el('li'), row = el(removing ? 'div' : 'label', 'mka-row mka-plain'), name = el('span', '', v.name), side = el('b');
+    name.append(el('small', '', sessionsText(v.sessions.length)));
+    if (removing) {
+      const b = el('button', 'mka-remove', 'Remove'); b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + v.name); side.append(b);
+      b.addEventListener('click', () => { if (confirm('Remove ' + v.name + ' and their history?')) run(b, async () => { await backend.dropVolunteer(v.email); team = team.filter((x) => x !== v); if (!team.length) removing = false; drawTeam(); }); });
+    } else {
+      const box = el('input'); box.type = 'checkbox'; box.checked = v.sessions.includes(at); side.append(box);
+      box.addEventListener('change', async () => {
+        const on = box.checked; box.disabled = true;
+        try { await backend.helped(v.email, at, on); v.sessions = on ? [...v.sessions, at] : v.sessions.filter((k) => k !== at); name.lastChild.textContent = sessionsText(v.sessions.length); say(''); }
+        catch (e) { box.checked = !on; say(MESSAGES[e.code] || 'That didn’t save. Try again.', true, $('team-list')); }
+        box.disabled = false;
+      });
+    }
+    row.append(name, side); li.append(row); return li;
+  }));
+}
+$('team-open').addEventListener('click', () => run($('team-open'), async () => {
+  team = (await backend.volunteers()).sort((a, b) => a.name.localeCompare(b.name)); removing = false;
+  $('team-session').replaceChildren(...MKC.past(12).map((o) => { const k = MKC.dateKey(o.date) + '|' + o.key, n = el('option', '', sessionName(k)); n.value = k; return n; }));
+  drawTeam(); history.pushState('team', ''); show('team', true);
+}));
+$('team-session').addEventListener('change', drawTeam);
+$('team-edit').addEventListener('click', () => { removing = !removing; drawTeam(); });
+$('team-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const button = $('team-form').querySelector('button'), name = tidy($('t-name').value), address = $('t-email').value.trim().toLowerCase();
+  if (!name) { $('t-name').focus(); return say('Add their name.', true, button); }
+  if (!/^[^\s@/]+@[^\s@/]+\.[^\s@/]+$/.test(address)) { $('t-email').focus(); return say('Check their email address.', true, button); }
+  if (team.some((v) => v.email === address)) { $('t-email').focus(); return say('They’re already on the list.', true, button); }
+  if (await run(button, () => backend.addVolunteer(address, name))) { team.push({ email: address, name, sessions: [] }); team.sort((a, b) => a.name.localeCompare(b.name)); $('team-form').reset(); drawTeam(); say(name + ' is added.', false, button); }
+});
 
 // ---------- signing out, deleting ----------
 $('out').addEventListener('click', () => run($('out'), () => backend.signOut()));
@@ -254,7 +308,7 @@ else if (last) {
 async function onUser(u) {
   user = u;
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); door = []; $('door-list').replaceChildren(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
@@ -263,6 +317,7 @@ async function onUser(u) {
   if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
   add('staff', backend.staff());
   add('plan', backend.plan());
+  backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
   if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
   remember();
   if ($('who').hidden || !last) show('you');

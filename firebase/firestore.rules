@@ -36,6 +36,20 @@ service cloud.firestore {
       allow create, update: if mine() && valid();
       allow read: if staff();
     }
+    // Volunteers: one record each, named with their email address in small letters. Session staff keep them. A volunteer can
+    // read their own, once their address is proved to be theirs.
+    match /volunteers/{email} {
+      function valid() {
+        let d = request.resource.data;
+        return email == email.lower() && email.matches('[^@/ ]+@[^@/ ]+') && email.size() <= 120
+          && d.keys().hasOnly(['name', 'sessions', 'updated']) && d.keys().hasAll(['name', 'sessions', 'updated'])
+          && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+          && d.sessions is list && d.sessions.size() <= 3000 && d.updated == request.time;
+      }
+      allow get: if proved() && request.auth.token.email.lower() == email;
+      allow read, delete: if staff();
+      allow create, update: if staff() && valid();
+    }
     // Who the session staff are: one empty document each, named with their email address (small letters), added by hand in the
     // console. It must be an address they have proved is theirs, which signing in with Google does.
     match /staff/{email} { allow get: if proved() && request.auth.token.email == email; }

@@ -5,7 +5,7 @@ import {
   GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, deleteDoc, serverTimestamp } from 'firebase/firestore/lite';
+import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
 
 import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
@@ -16,6 +16,7 @@ if (TESTING) { connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarni
 const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
 const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
+const helper = (address) => doc(db, 'volunteers', address);
 const plain = (s) => { const { updated, ...d } = s.data(); return d; };
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
@@ -65,6 +66,12 @@ export const backend = {
   async dropContact() { await deleteDoc(myContact()); },
   async staff() { const u = auth.currentUser; return u.emailVerified && (await getDoc(doc(db, 'staff', u.email))).exists(); },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
+  // Volunteers: one record each, named with their email address, written by session staff. They can read their own.
+  async volunteer() { const u = auth.currentUser; if (!u.emailVerified) return null; const s = await getDoc(helper(u.email.toLowerCase())); return s.exists() ? plain(s) : null; },
+  async volunteers() { return (await getDocs(collection(db, 'volunteers'))).docs.map((s) => ({ email: s.id, ...plain(s) })); },
+  async addVolunteer(address, name) { await setDoc(helper(address), { name, sessions: [], updated: serverTimestamp() }); },
+  async helped(address, session, yes) { await updateDoc(helper(address), { sessions: yes ? arrayUnion(session) : arrayRemove(session), updated: serverTimestamp() }); },
+  async dropVolunteer(address) { await deleteDoc(helper(address)); },
   // 'Member', 'Pro' or null. Only for an email address that is known to be theirs: anyone can type someone else's.
   async plan() {
     const u = auth.currentUser;

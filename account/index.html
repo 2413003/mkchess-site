@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/account.css?v=871bd933">
+<link rel="stylesheet" href="../assets/css/account.css?v=449d0689">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -541,9 +541,9 @@ window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDo
 /* Says whether the person signed in has a paid membership: tools/members.gs, a small script in Galen's Google account. */
 window.MK_MEMBERS = '';
 </script>
-<script src="../assets/js/sessions.js?v=20261225c" defer></script>
-<link rel="modulepreload" href="../assets/js/account-firebase.js?v=2f837b80">
-<script type="module" src="../assets/js/account.js?v=5622e6f7"></script>
+<script src="../assets/js/sessions.js?v=20261226a" defer></script>
+<link rel="modulepreload" href="../assets/js/account-firebase.js?v=65c50224">
+<script type="module" src="../assets/js/account.js?v=b6fc6ac3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -659,8 +659,16 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <li id="mka-school" hidden><button type="button" class="mka-row" data-edit="school" aria-expanded="false"><span>Children’s school</span><b id="mka-v-school"></b></button>
 <form class="mka-edit" data-field="school" hidden><label for="mka-f-school">Helps us choose where to run clubs.</label><input id="mka-f-school" type="text" maxlength="80" autocomplete="off"><button type="submit" class="mka-btn mka-primary">Save</button></form></li>
 <li><a class="mka-row" id="mka-membership" href="../#membership"><span>Membership</span><b id="mka-v-plan"></b></a></li>
-<li id="mka-staff" hidden><button type="button" class="mka-row" id="mka-staff-open"><span>Children’s emergency contacts</span></button></li>
+<li id="mka-help" hidden><button type="button" class="mka-row" id="mka-help-open" aria-expanded="false"><span>Volunteering</span><b id="mka-v-help"></b></button>
+<ul class="mka-dates" id="mka-help-list" hidden></ul></li>
 </ul>
+<div id="mka-staff" hidden>
+<h2>Staff</h2>
+<ul class="mka-rows">
+<li><button type="button" class="mka-row" id="mka-team-open"><span>Volunteers</span></button></li>
+<li><button type="button" class="mka-row" id="mka-staff-open"><span>Children’s emergency contacts</span></button></li>
+</ul>
+</div>
 <ul class="mka-rows">
 <li><button type="button" class="mka-row mka-plain" id="mka-out"><span>Sign out</span></button></li>
 <li><button type="button" class="mka-row mka-plain mka-red" id="mka-delete" aria-expanded="false"><span>Delete account</span></button>
@@ -676,6 +684,21 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <h1 tabindex="-1">Emergency contacts</h1>
 <input id="mka-door-find" type="search" placeholder="Find a name" aria-label="Find a name" autocomplete="off" hidden>
 <ul class="mka-door" id="mka-door-list"></ul>
+</section>
+
+<section id="mka-team" class="mka-narrow" hidden>
+<button type="button" class="mka-back" id="mka-team-back"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>Account</button>
+<h1 tabindex="-1">Volunteers</h1>
+<p class="mka-lede">Tick who helped. It saves as you go.</p>
+<select id="mka-team-session" aria-label="Session"></select>
+<ul class="mka-rows mka-ticks" id="mka-team-list"></ul>
+<h2>Add a volunteer</h2>
+<form id="mka-team-form" novalidate>
+<label for="mka-t-name">Name</label><input id="mka-t-name" type="text" maxlength="80" autocomplete="off">
+<label for="mka-t-email">Email</label><input id="mka-t-email" type="email" maxlength="120" autocomplete="off" autocapitalize="none" spellcheck="false" inputmode="email">
+<button type="submit" class="mka-btn mka-primary">Add</button>
+</form>
+<button type="button" class="mka-link" id="mka-team-edit" aria-pressed="false" hidden>Remove someone</button>
 </section>
 
 <p id="mka-msg" class="mka-msg" role="status" aria-live="polite"></p>

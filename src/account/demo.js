@@ -14,6 +14,7 @@ export const backend = {
   async reset() {}, async resetFor() { return ''; }, async newPassword() {}, async load() { return people.get(now).me; }, async save(me) { people.get(now).me = me; },
   async contact() { return people.get(now).contact || null; }, async saveContact(c) { people.get(now).contact = c; }, async dropContact() { delete people.get(now).contact; },
   async staff() { return false; }, async contacts() { return []; }, async plan() { return null; },
+  async volunteer() { return null; }, async volunteers() { return []; }, async addVolunteer() {}, async helped() {}, async dropVolunteer() {},
   async returned() { return null; }, async removeNow() {},
   async signOut() { now = null; tell(null); },
   async remove(password) {
