@@ -22,13 +22,13 @@
     chilli: {
       code: 'Chilli', name: 'Beef Chilli & Rice', about: 'Beef mince, kidney beans and peppers in a spiced tomato sauce, with rice.',
       grams: { S: 250, R: 500 }, kcal: { S: 255, R: 509 }, protein: { S: 21, R: 42 }, extras: 'csf', contains: [],
-      photos: [['chilli-720', 'The chilli and rice on a plate'], ['chilli-close', 'Close-up of the chilli on white rice'], ['chilli-rice-close', 'The chilli and rice from above'], ['chilli-beans-close', 'Kidney beans, mince and peppers up close']],
+      photos: [['chilli-720', 'The chilli and rice on a plate'], ['chilli-front-close', 'Close-up of the chilli on white rice'], ['chilli-above-close', 'The chilli and rice from above'], ['chilli-tubs-close', 'The rice and the chilli in their tubs']],
       made: 'Cooked rice (28%) [water, rice], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (25%), kidney beans (16%), onion, red pepper, green pepper, tomato purée, garlic, rapeseed oil, salt, chilli powder, cumin, paprika, oregano, black pepper.'
     },
     bolognese: {
       code: 'Bolog', name: 'Beef Bolognese', about: 'Beef mince, carrot and celery in a tomato and herb sauce, with penne and Cheddar.',
       grams: { S: 230, R: 460 }, kcal: { S: 259, R: 517 }, protein: { S: 21, R: 43 }, extras: 'cf', more: 'c', contains: ['celery', 'milk', 'wheat'],
-      photos: [['bolognese-720', 'The bolognese on a plate'], ['bolognese-cheddar-close', 'Penne and beef sauce with melted Cheddar'], ['bolognese-close', 'Close-up of the penne and beef sauce'], ['bolognese-tub', 'The bolognese in its tub, with Cheddar melted on top']],
+      photos: [['bolognese-720', 'The bolognese on a plate'], ['bolognese-fork-close', 'Penne and beef sauce, stirred together in the tub'], ['bolognese-melted-close', 'The bolognese from above, with Cheddar melted on top'], ['bolognese-tub-close', 'The bolognese in its tub: penne, sauce and melted Cheddar']],
       made: 'Cooked penne (30%) [water, durum <b>wheat</b> semolina], chopped tomatoes [tomatoes, tomato juice, acidity regulator (citric acid)], beef mince (27%), onion, carrot, <b>celery</b>, Cheddar cheese (<b>milk</b>), tomato purée, garlic, rapeseed oil, salt, oregano, basil, black pepper.'
     }
   };
