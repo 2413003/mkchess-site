@@ -40,7 +40,7 @@ for (const s of pages.flatMap((p) => p.data)) {
   const at = parts.filter((p) => /^\d{8}[a-z]+$/.test(p)), meals = parts.map((p) => meal.exec(p)).filter(Boolean);
   if (!at.length || !meals.length || at.length + meals.length !== parts.length) { odd.push(name); continue; }
   const due = at.length * meals.reduce((a, m) => a + m[1] * F.PRICE[m[3]], 0);
-  orders.push({ at, name, meals, wrong: due * 100 !== s.amount_total });
+  orders.push({ at, name, meals, wrong: due * 100 !== s.amount_total, part: !!(charge && charge.amount_refunded) });
 }
 
 const low = (w) => w[0].toLowerCase() + w.slice(1), plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), out = [];
@@ -55,7 +55,7 @@ for (const o of sessions) {
   const count = (t) => Object.keys(t).sort().map((k) => t[k] + ' ' + (t === extra ? low(k) : k)).join(', ').replace(/cheddar/g, 'Cheddar');
   out.push(o.cancelled ? o.session.place + ' today is CANCELLED, but ' + plural(mine.length, 'food order') + ' (' + plural(n, 'meal') + ') still ' + (mine.length === 1 ? 'needs' : 'need') + ' a refund in Stripe.'
     : o.session.place + ' today, bring ' + plural(n, 'meal') + ': ' + count(bring) + '.' + (Object.keys(extra).length ? ' Extras: ' + count(extra) + '.' : ''));
-  out.push(...mine.map((x) => '- ' + x.name + ': ' + x.meals.map((m) => m[1] + ' ' + low(F.SIZES[m[3]]) + ' ' + byCode[m[2]].name + (m[4] ? ' with ' + [...m[4]].map((c) => low(F.EXTRAS[c]).replace('cheddar', 'Cheddar')).join(' and ') : '')).join('; ') + (x.wrong ? ' (what they paid doesn\'t match: check it in Stripe)' : '')));
+  out.push(...mine.map((x) => '- ' + x.name + ': ' + x.meals.map((m) => m[1] + ' ' + low(F.SIZES[m[3]]) + ' ' + byCode[m[2]].name + (m[4] ? ' with ' + [...m[4]].map((c) => low(F.EXTRAS[c]).replace('cheddar', 'Cheddar')).join(' and ') : '')).join('; ') + (x.wrong ? ' (what they paid doesn\'t match: check it in Stripe)' : '') + (x.part ? ' (partly refunded: they may have cancelled this one, so check it in Stripe)' : '')));
 }
 if (odd.length && sessions.length) out.push('Couldn\'t read the order from ' + odd.join(', ') + ': look it up in Stripe.');
 console.log(out.length ? out.join('\n') : 'NONE');

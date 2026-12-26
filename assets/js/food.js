@@ -3,7 +3,7 @@
 
   To change
     AT      the sessions food can be ordered for (keys from sessions.js). Only hosted ones: somebody has to heat it.
-    LEAD    how many days ahead ordering closes: 1 = until midnight the night before
+    LEAD    how many days ahead ordering closes: 1 = until midnight the night before. The page's Questions say so too: change both together.
     DISHES  the food. Ingredients and allergens are word for word from mkfood.co.uk: change both together.
     PRICE   a small or regular meal, in pounds. LINKS must have a checkout for every total up to MOST.
     PHOTOS  in each dish: the file in assets/food (webp) and what it shows, the plate first. A name ending in -close fills the frame.
