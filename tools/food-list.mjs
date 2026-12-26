@@ -54,7 +54,7 @@ for (const o of sessions) {
   }
   const count = (t) => Object.keys(t).sort().map((k) => t[k] + ' ' + (t === extra ? low(k) : k)).join(', ').replace(/cheddar/g, 'Cheddar');
   out.push(o.cancelled ? o.session.place + ' today is CANCELLED, but ' + plural(mine.length, 'food order') + ' (' + plural(n, 'meal') + ') still ' + (mine.length === 1 ? 'needs' : 'need') + ' a refund in Stripe.'
-    : o.session.place + ' today, bring ' + plural(n, 'meal') + ': ' + count(bring) + '.' + (Object.keys(extra).length ? ' Extras: ' + count(extra) + '.' : ''));
+    : o.session.place + ' today, bring ' + plural(n, 'meal') + ' and cutlery: ' + count(bring) + '.' + (Object.keys(extra).length ? ' Extras: ' + count(extra) + '.' : ''));
   out.push(...mine.map((x) => '- ' + x.name + ': ' + x.meals.map((m) => m[1] + ' ' + low(F.SIZES[m[3]]) + ' ' + byCode[m[2]].name + (m[4] ? ' with ' + [...m[4]].map((c) => low(F.EXTRAS[c]).replace('cheddar', 'Cheddar')).join(' and ') : '')).join('; ') + (x.wrong ? ' (what they paid doesn\'t match: check it in Stripe)' : '') + (x.part ? ' (partly refunded: they may have cancelled this one, so check it in Stripe)' : '')));
 }
 if (odd.length && sessions.length) out.push('Couldn\'t read the order from ' + odd.join(', ') + ': look it up in Stripe.');
