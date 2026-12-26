@@ -54,3 +54,10 @@ function stripe(path, key) {
   if (r.getResponseCode() !== 200) throw new Error('Stripe answered ' + r.getResponseCode());
   return JSON.parse(r.getContentText());
 }
+
+// To run by hand in the script editor, never from the site. None of them prints a name, an address or the key.
+// check: how many people would see Member and Pro. (One made-up address is asked about too: it should be the only "none".)
+function check() { var key = PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'), who = {}, n = {}; stripe('/v1/subscriptions?limit=100&expand[]=data.customer&expand[]=data.plan.product', key).data.forEach(function (s) { if (s.customer && s.customer.email) who[s.customer.email.trim().toLowerCase()] = 1; }); Object.keys(who).concat('nobody@example.com').forEach(function (e) { var p = planFor(e) || 'none'; n[p] = (n[p] || 0) + 1; }); console.log(JSON.stringify(n)); }
+// shape: is the saved key the right kind?   saved: is anything saved at all?
+function shape() { var k = PropertiesService.getScriptProperties().getProperty('STRIPE_KEY'); console.log(k ? JSON.stringify({ length: k.length, restricted: /^rk_live_/.test(k), full: /^sk_/.test(k), publishable: /^pk_/.test(k), test: /_test_/.test(k), spaces: /\s/.test(k), odd: /[^A-Za-z0-9_\s]/.test(k) }) : 'not set'); }
+function saved() { var all = PropertiesService.getScriptProperties().getProperties(); console.log(JSON.stringify(Object.keys(all).map(function (n) { return { nameLength: n.length, nameIsKey: /^[rs]k_/.test(n), valueLength: all[n].length, valueIsKey: /^rk_live_/.test(all[n]) }; }))); }
