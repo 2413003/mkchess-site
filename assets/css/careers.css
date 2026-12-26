@@ -29,27 +29,35 @@
 }
 @media (max-width: 480px) { .mkj .mkp-btn { display: flex; width: 100%; } .mkj-end p { text-align: center; } }
 
-/* ---------- The careers page. As at Apple, Google and Anthropic: a headline, people and one button; what we're about; then the roles. ---------- */
+/* ---------- The careers page: a headline, people and one button; come and see it first; then the roles. ---------- */
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 .mkw section + section { margin-top: 72px; }
-.mkw h1 { margin: 0; font-size: clamp(42px, 7.6vw, 80px); line-height: 1.03; letter-spacing: -0.035em; }
-.mkw h2 { margin: 0 0 24px; font-size: clamp(28px, 3.6vw, 38px); }
-.mkw picture { display: contents; }   /* so that each photo fills its own box */
+.mkw h1 { margin: 0; font-size: clamp(46px, 7.6vw, 104px); line-height: 1; letter-spacing: -0.045em; }
+.mkw h2 { margin: 0; font-size: clamp(28px, 3.6vw, 40px); }
+.mkw picture { display: contents; }   /* so that the photo fills its own box */
 .mkw-top { padding-top: 24px; }
-.mkw-intro p { margin: 16px 0 24px; font: 400 clamp(19px, 2vw, 22px)/1.45 var(--mk-font); color: var(--mk-mute); }
+.mkw-intro p { margin: 14px 0 24px; font: 400 clamp(19px, 2vw, 22px)/1.45 var(--mk-font); color: var(--mk-mute); }
 .mkw-hero { margin-top: 28px; border-radius: 24px; overflow: hidden; background: var(--mk-panel); aspect-ratio: 4 / 3; }
 .mkw-hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; }
 
-.mkw-why p { margin: 0; max-width: 940px; font: 600 clamp(27px, 4.3vw, 46px)/1.24 var(--mk-font); letter-spacing: -0.025em; color: #86868b; }
-.mkw-why strong { display: block; font-weight: 600; color: var(--mk-ink); }
-
-.mkw-believe { padding: 32px 24px; border-radius: 24px; background: var(--mk-panel); }
-.mkw-believe h2 { margin-bottom: 14px; }
-.mkw-believe p { margin: 0; font: 400 clamp(19px, 2.1vw, 23px)/1.5 var(--mk-font); color: var(--mk-ink); }
+/* The sessions: swiped on a phone, where the next one is the first they see; side by side from 737px. */
+.mkw-note { max-width: 660px; margin: 12px 0 0; font: 400 clamp(17px, 1.7vw, 19px)/1.6 var(--mk-font); color: var(--mk-mute); text-wrap: pretty; }
+.mkw-note a { color: var(--mk-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.mkw-see { display: grid; grid-auto-flow: column; grid-auto-columns: 80%; gap: 14px; margin: 24px -16px 0; padding: 4px 16px; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 16px; scrollbar-width: none; }
+.mkw-see::-webkit-scrollbar { display: none; }
+.mkw-see li { scroll-snap-align: start; }
+.mkw-see li[hidden], .mkw-when[hidden] { display: none; }
+.mkw-see a { display: block; border-radius: 20px; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.mkw-photo { position: relative; display: block; border-radius: 20px; overflow: hidden; background: var(--mk-panel); aspect-ratio: 4 / 3; }
+.mkw-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+.mkw-when { position: absolute; left: 12px; top: 12px; padding: 8px 13px; border-radius: 999px; background: #fff; color: var(--mk-ink); font: 600 15px/1.2 var(--mk-font); }
+.mkw-name { display: block; margin-top: 14px; font: 600 19px/1.35 var(--mk-font); letter-spacing: -0.01em; }
+.mkw-rule { display: block; margin-top: 2px; font: 400 16px/1.45 var(--mk-font); color: var(--mk-mute); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .mkw-see a:hover img { transform: scale(1.03); } }
 
 /* A role's title and place, never its pay (that is on the role's own page). The whole row is the link. */
-.mkw-roles { margin: 0; padding: 0; list-style: none; border-bottom: 1px solid var(--mk-line); }
+.mkw-roles { margin: 24px 0 0; padding: 0; list-style: none; border-bottom: 1px solid var(--mk-line); }
 .mkw-roles li { border-top: 1px solid var(--mk-line); }
 .mkw-roles a { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 16px; padding: 20px 0; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .mkw-role { font: 600 19px/1.35 var(--mk-font); letter-spacing: -0.01em; }
@@ -58,17 +66,13 @@ html { scroll-behavior: smooth; }
 @media (hover: hover) { .mkw-roles a:hover .mkw-go { background: #e8e8ed; } }
 .mkw-roles a:active .mkw-go { background: #dededf; }
 
-@media (max-width: 767px) {   /* the photos run to the edges of the screen as they are swiped */
-  .mkw .mkp-photos { margin: 0 -16px; padding: 0 16px; scroll-padding: 0 16px; scrollbar-width: none; }
-  .mkw .mkp-photos::-webkit-scrollbar { display: none; }
-}
 @media (min-width: 737px) {
-  .mkw section + section { margin-top: 128px; }
-  .mkw-top { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: 56px; align-items: end; padding-top: 64px; }
-  .mkw-intro p { margin-top: 0; }
-  .mkw-hero { grid-column: 1 / -1; margin-top: 52px; aspect-ratio: 16 / 9; }
-  .mkw-believe { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 56px; padding: 64px 56px; }
-  .mkw-believe h2 { margin: 0; }
+  .mkw section + section { margin-top: 120px; }
+  .mkw-top { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 56px; align-items: end; padding-top: 56px; }
+  .mkw-intro { padding-bottom: 6px; }
+  .mkw-intro p { margin: 0 0 20px; }
+  .mkw-hero { grid-column: 1 / -1; margin-top: 44px; aspect-ratio: 16 / 9; }
+  .mkw-see { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 36px 0 0; padding: 0; overflow: visible; }
   .mkw-roles a { grid-template-columns: 5fr 4fr auto; column-gap: 24px; padding: 18px 0; }
   .mkw-place { grid-area: 1 / 2; margin: 0; }
   .mkw-go { grid-area: 1 / 3; }
