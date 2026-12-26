@@ -1,0 +1,37 @@
+/* MK Chess role pages (careers/…). Uses the tokens in mk.css and the page layout in session.css. px only, never rem. */
+.mkj { padding: 16px 0 0; }
+.mkj h1 { margin: 0; }
+.mkj-facts { margin: 16px 0 0; padding: 0; list-style: none; font: 400 17px/1.6 var(--mk-font); color: var(--mk-mute); }
+.mkj-facts li:first-child { color: var(--mk-ink); font-weight: 600; }
+.mkj-nb { white-space: nowrap; }
+.mkj-apply { margin-top: 24px; }
+.mkj-apply .mkp-btn { min-width: 160px; }
+.mkj-apply p { margin: 12px 0 0; font: 400 16px/1.5 var(--mk-font); color: var(--mk-mute); }
+.mkj-apply p a { display: inline-block; padding: 8px 0; text-decoration: none; overflow-wrap: anywhere; }
+.mkj-apply p a:hover { text-decoration: underline; }
+.mkj-top .mkj-apply p { display: none; }
+
+.mkj-about { margin: 40px 0 28px; font: 400 19px/1.55 var(--mk-font); color: var(--mk-ink); }
+.mkj details { border-top: 1px solid var(--mk-line); }
+.mkj details:last-of-type { border-bottom: 1px solid var(--mk-line); }
+.mkj summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.mkj summary::-webkit-details-marker { display: none; }
+.mkj summary h2 { margin: 0; font: 600 19px/1.35 var(--mk-font); letter-spacing: -0.01em; }
+/* a plus that turns into a minus */
+.mkj summary::after { content: ''; flex: 0 0 16px; height: 16px; opacity: .55; transition: background-size .2s;
+  background: linear-gradient(currentColor, currentColor) center / 16px 2px no-repeat, linear-gradient(currentColor, currentColor) center / 2px 16px no-repeat; }
+.mkj details[open] summary::after { background-size: 16px 2px, 2px 0; }
+.mkj details ul, .mkj details p { margin: 0; padding: 0 32px 24px 0; font: 400 17px/1.55 var(--mk-font); color: var(--mk-mute); }
+.mkj details ul { list-style: none; }
+.mkj details li + li { margin-top: 10px; }
+
+/* Wide screens: the role and its Apply button stay in view beside the detail. */
+@media (min-width: 900px) {
+  .mkj { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 72px; align-items: start; padding-top: 24px; }
+  .mkj-top { position: sticky; top: 40px; }
+  .mkj-top .mkj-apply p { display: block; }
+  .mkj-about { margin-top: 6px; font-size: 21px; }
+  .mkj-end { display: none; }
+}
+@media (max-width: 480px) { .mkj-apply .mkp-btn { width: 100%; } .mkj-apply p { text-align: center; } }
+@media (prefers-reduced-motion: reduce) { .mkj summary::after { transition: none; } }
