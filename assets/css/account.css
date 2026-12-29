@@ -50,8 +50,13 @@
 .mka-back { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; margin: -12px 0 4px; padding: 0; border: 0; background: none; font: 500 16px/1.3 var(--mk-font); color: var(--mk-mute); cursor: pointer; }
 .mka-back svg { width: 8px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .mka-door { list-style: none; margin: 16px 0 0; padding: 0; }
-.mka-door li { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--mk-line); font: 400 17px/1.5 var(--mk-font); color: var(--mk-mute); }
+.mka-door li { margin: 0; padding: 14px 0; border-bottom: 1px solid var(--mk-line); font: 400 17px/1.5 var(--mk-font); color: var(--mk-mute); overflow-wrap: anywhere; }
 .mka-door h2 { margin: 0 0 2px; font-size: 17px; }
+.mka-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.mka-line h2 { min-width: 0; }
+.mka-line time { flex: none; font-size: 15px; }
+.mka-line + p a { font-weight: 400; }
+.mka input[type="search"] { margin: 12px 0 0; }
 .mka-door p { margin: 0; }
 .mka-door a { display: inline-block; padding: 4px 0; color: var(--mk-green-ink); font-weight: 600; }
 .mka select { box-sizing: border-box; width: 100%; height: 52px; padding: 0 40px 0 16px; margin: 0 0 16px; border: 1px solid #8a8a8f; border-radius: 14px; color: var(--mk-ink); font: 600 17px/1.2 var(--mk-font); -webkit-appearance: none; appearance: none;

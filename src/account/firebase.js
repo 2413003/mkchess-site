@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset,
   sendEmailVerification, applyActionCode, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
+import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, getCount, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
 
 import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
@@ -40,6 +40,7 @@ const google = new GoogleAuthProvider();
 const mine = () => doc(db, 'people', auth.currentUser.uid);
 const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
 const myReminders = () => doc(db, 'reminders', auth.currentUser.uid);
+const myLine = () => doc(db, 'accounts', auth.currentUser.uid);
 const helper = (address) => doc(db, 'volunteers', address);
 // Whoever is signed in, once their address is proved to be theirs; null until then. Their pass says so too: one from before
 // they confirmed is swapped for a new one, or the database would go on refusing them for up to an hour.
@@ -50,6 +51,14 @@ async function proved() {
   return u;
 }
 const plain = (s) => { const { updated, ...d } = s.data(); return d; };
+// The site's owner can see everyone with an account. A page can't ask Firebase for that list, so each person's own page puts them on it
+// as they sign in, and puts it right if anything has changed: address, whether it is confirmed, and the name Google gave us.
+let listed = Promise.resolve();
+const list = () => { listed = (async () => {
+  const confirmed = !!(await proved()), u = auth.currentUser, name = (u.displayName || '').trim().slice(0, 100);
+  const now = { email: u.email, confirmed, ...(name ? { name } : {}) }, was = (await getDoc(myLine())).data() || {};
+  if (['email', 'confirmed', 'name'].some((k) => was[k] !== now[k])) await setDoc(myLine(), { ...now, joined: new Date(u.metadata.creationTime), updated: serverTimestamp() });
+})().catch(() => {}); };   // the next visit tries again
 const fail = (code) => Object.assign(new Error(code), { code });
 const NO_MATCH = ['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found'];
 const CLOSED = ['auth/user-cancelled', 'auth/redirect-cancelled-by-user'];
@@ -62,7 +71,7 @@ const backend = {
     let why;
     onAuthStateChanged(auth, (u) => {
       if (u && passwordOnGoogle(u)) { why = codes.google; left(true); signOut(auth); return; }   // comes back here, signed out
-      if (u) left(false);
+      if (u) { left(false); list(); }
       const reason = why; why = undefined;
       fn(u && { email: u.email, password: u.providerData.some((p) => p.providerId === 'password'), confirm: !u.emailVerified }, reason);
     });
@@ -99,7 +108,7 @@ const backend = {
     if (bad && !yes) old(bad);
   },
   // Have they pressed the link since this page opened?
-  async confirmed() { const u = auth.currentUser; if (u && !u.emailVerified) await u.reload(); return !!u && u.emailVerified; },
+  async confirmed() { const u = auth.currentUser; if (u && !u.emailVerified) { await u.reload(); if (u.emailVerified) list(); } return !!u && u.emailVerified; },
   async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
   async save(me) { await setDoc(mine(), { ...me, updated: serverTimestamp() }); },
   signOut() { left(true); return signOut(auth); },
@@ -121,7 +130,14 @@ const backend = {
   async reminded() { return (await getDoc(myReminders())).data() || {}; },
   async remind(which, yes) { const u = await proved(); await setDoc(myReminders(), { email: u.email, [which]: yes, updated: serverTimestamp() }, { merge: true }); },
   async reminders() { return (await getDocs(collection(db, 'reminders'))).docs.map(plain); },
-  async staff() { const u = await proved(); return !!u && (await getDoc(doc(db, 'staff', u.email))).exists(); },
+  // 'owner' (one person: Galen), 'staff' or null.
+  async role() { const u = await proved(), s = u && await getDoc(doc(db, 'staff', u.email)); return s && s.exists() ? (s.data().owner === true ? 'owner' : 'staff') : null; },
+  // For the owner: how many accounts there are, and everyone's, newest first, with what they have said about who is coming.
+  async howMany() { await listed; return (await getCount(collection(db, 'accounts'))).data().count; },
+  async accounts() {
+    const [all, people] = await Promise.all(['accounts', 'people'].map((c) => getDocs(collection(db, c)))), said = new Map(people.docs.map((s) => [s.id, plain(s)]));
+    return all.docs.map((s) => ({ ...said.get(s.id), ...plain(s), joined: s.data().joined.toDate() })).sort((a, b) => b.joined - a.joined);
+  },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },
   // Volunteers: one record each, named with their email address, written by session staff. They can read their own.
   async volunteer() { const u = await proved(); if (!u) return null; const s = await getDoc(helper(u.email.toLowerCase())); return s.exists() ? plain(s) : null; },
@@ -135,5 +151,5 @@ const backend = {
     if (!u) return null;
     return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
   },
-  async removeNow() { await deleteDoc(myContact()); await deleteDoc(myReminders()); await deleteDoc(mine()); left(true); await deleteUser(auth.currentUser); },
+  async removeNow() { await listed; await deleteDoc(myContact()); await deleteDoc(myReminders()); await deleteDoc(mine()); await deleteDoc(myLine()); left(true); await deleteUser(auth.currentUser); },
 };

@@ -7,9 +7,11 @@
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
     If they press a switch under Notifications (reminders/<their id>): their email address, and on or off for each.
     Only they and session staff can read it.
+    For the owner's list of accounts (accounts/<their id>, written by firebase.js as they sign in): their email address, whether it is
+    confirmed, the name Google gave us, and when they joined. Only they and the owner can read it.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
     loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, whether it still needs confirming, and yes or no to:
-    emergency contact added, session emails on, cancellation emails on, member, session staff, and how many sessions they helped at). Both are cleared when they sign out.
+    emergency contact added, session emails on, cancellation emails on, member, session staff, and how many sessions they helped at; for the owner, that he is, and how many accounts there are). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -57,7 +59,7 @@ function say(text, error, above) {
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
 function show(name, focus) {
-  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team', 'mail']) if ($(n)) $(n).hidden = n !== name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team', 'mail', 'all']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -175,6 +177,7 @@ function draw() {
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
   for (const name of Object.values(SWITCHES)) $(name).checked = !!more[name];
   $('staff').hidden = !more.staff;
+  $('owner').hidden = !more.owner; $('v-all').textContent = more.accounts || '';
   // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
   $('v-plan').textContent = more.plan || (more.helped !== undefined ? 'Volunteer' : '');
   $('help').hidden = more.helped === undefined;
@@ -257,9 +260,9 @@ $('staff-open').addEventListener('click', () => run($('staff-open'), async () =>
   $('door-find').value = ''; $('door-find').hidden = door.length < 8; drawDoor();
   history.pushState('door', ''); show('door', true);
 }));
-for (const b of [$('door-back'), $('team-back'), $('mail-back')]) b.addEventListener('click', () => history.back());
-addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden && $('mail').hidden) return; forget(); show('you', true); });
-function forget() { door = []; team = []; wanted = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off']) $(n).replaceChildren(); }
+for (const b of [$('door-back'), $('team-back'), $('mail-back'), $('all-back')]) b.addEventListener('click', () => history.back());
+addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden && $('mail').hidden && $('all').hidden) return; forget(); show('you', true); });
+function forget() { door = []; team = []; wanted = []; everyone = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off', 'all-list']) $(n).replaceChildren(); }
 
 // ---------- for session staff: who wants which emails ----------
 let wanted = [];   // the addresses of those who do
@@ -274,6 +277,32 @@ for (const [which, title] of [['on', 'Session emails'], ['cancelled', 'Cancellat
   history.pushState('mail', ''); show('mail', true);
 }));
 $('mail-copy').addEventListener('click', () => run($('mail-copy'), async () => { await navigator.clipboard.writeText(wanted.join(', ')); $('mail-copy').textContent = 'Copied'; }));
+
+// ---------- for the owner: everyone with an account ----------
+// The database only gives this list to the one person marked as owner in its "staff" folder (firebase/firestore.rules), whatever a page asks for.
+let everyone = [];
+const COMING = { adult: 'Adult', teen: 'Under 18', parent: 'Children', both: 'Adult and children' };
+const shortDay = (d) => d.getDate() + ' ' + MKC.MONTHS[d.getMonth()].slice(0, 3) + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear());
+const about = (a) => [COMING[a.who], a.school, a.city && !isHome(a.city) && a.city, !a.confirmed && 'Email not confirmed'].filter(Boolean).join(' · ');
+function drawAll() {
+  const find = $('all-find').value.trim().toLowerCase();
+  const rows = everyone.filter((a) => [a.name, a.email, about(a)].join(' ').toLowerCase().includes(find)).map((a) => {
+    const li = el('li'), top = el('div', 'mka-line'), mail = el('a', '', a.email), more = about(a); mail.href = 'mailto:' + a.email;
+    const name = el('h2', '', a.name); if (!a.name) name.append(mail);
+    top.append(name, el('time', '', shortDay(a.joined))); li.append(top);
+    if (a.name) { const p = el('p'); p.append(mail); li.append(p); }
+    if (more) li.append(el('p', '', more));
+    return li;
+  });
+  $('all-list').replaceChildren(...(rows.length ? rows : [el('li', '', 'No match.')]));
+}
+$('all-find').addEventListener('input', drawAll);
+$('all-open').addEventListener('click', () => run($('all-open'), async () => {
+  everyone = await backend.accounts(); store.keep({ accounts: everyone.length }); $('v-all').textContent = everyone.length;
+  $('all').querySelector('h1').textContent = everyone.length === 1 ? '1 account' : everyone.length + ' accounts';
+  $('all-find').value = ''; $('all-find').hidden = everyone.length < 8; drawAll();
+  history.pushState('all', ''); show('all', true);
+}));
 
 // ---------- volunteering ----------
 // A session is kept as '2027-01-06|bletchley' (its date, and its name in sessions.js).
@@ -359,7 +388,8 @@ function extras() {
   if (me && hasChildren(me)) add('contact', backend.contact().then((c) => !!c));
   const chosen = backend.reminded();
   for (const [which, name] of Object.entries(SWITCHES)) add(name, chosen.then((v) => (pressed[which] ? store.me()[name] : v[which])));
-  add('staff', backend.staff());
+  const role = backend.role();
+  add('staff', role.then(Boolean)); add('owner', role.then((r) => r === 'owner')); add('accounts', role.then((r) => (r === 'owner' ? backend.howMany() : 0)));
   add('plan', backend.plan());
   backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
 }

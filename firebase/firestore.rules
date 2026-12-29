@@ -2,7 +2,7 @@ rules_version = '2';
 // Who may read and change MK Chess accounts. Paste into Firebase console, Firestore, Rules, then Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
-    // One record per person. Only they can see, change or delete it, and it can only hold these details.
+    // One record per person. Only they can change or delete it, and it can only hold these details. The site's owner can read them all.
     match /people/{uid} {
       function mine() { return owner() && request.auth.uid == uid; }
       function valid() {
@@ -16,6 +16,23 @@ service cloud.firestore {
       }
       allow get, delete: if mine();
       allow create, update: if mine() && valid();
+      allow read: if siteOwner();
+    }
+    // Everyone with an account, for the site's owner alone to read. Each person's own visit to the account page writes their line, and
+    // it can only say what is true of the sign-in it comes from: their address, and whether it is proved to be theirs.
+    match /accounts/{uid} {
+      function mine() { return owner() && request.auth.uid == uid; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['email', 'name', 'confirmed', 'joined', 'updated'])
+          && d.keys().hasAll(['email', 'confirmed', 'joined', 'updated'])
+          && d.email == request.auth.token.email && d.confirmed == request.auth.token.email_verified
+          && (!('name' in d) || (d.name is string && d.name.size() > 0 && d.name.size() <= 100))
+          && d.joined is timestamp && d.joined <= request.time && d.updated == request.time;
+      }
+      allow get, delete: if mine();
+      allow create, update: if mine() && valid();
+      allow read: if siteOwner();
     }
     // The emergency contact a parent adds for their children. They can see, change and delete their own.
     // Session staff can read them all, and change none.
@@ -65,8 +82,9 @@ service cloud.firestore {
       allow read, delete: if staff();
       allow create, update: if staff() && valid();
     }
-    // Who the session staff are: one empty document each, named with their email address (small letters), added by hand in the
-    // console. It must be an address they have proved is theirs, which signing in with Google does.
+    // Who the session staff are: one document each, named with their email address (small letters), added by hand in the console.
+    // It must be an address they have proved is theirs, which signing in with Google does. The document is empty, except the site
+    // owner's: that has one field, owner, set to true. Nothing on the site can write here, so nobody can make themselves either.
     match /staff/{email} { allow get: if proved() && request.auth.token.email == email; }
     // Anyone can join with a password in someone else's name. Once the real person has signed in with Google, that is the only
     // way into the account, so a password sign-in from before is worth nothing.
@@ -76,6 +94,7 @@ service cloud.firestore {
     }
     function proved() { return owner() && request.auth.token.email_verified == true; }
     function staff() { return proved() && exists(/databases/$(database)/documents/staff/$(request.auth.token.email)); }
+    function siteOwner() { return proved() && get(/databases/$(database)/documents/staff/$(request.auth.token.email)).data.get('owner', false) == true; }
     // Everything else is closed.
   }
 }
