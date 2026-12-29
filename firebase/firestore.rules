@@ -94,7 +94,7 @@ service cloud.firestore {
     }
     function proved() { return owner() && request.auth.token.email_verified == true; }
     function staff() { return proved() && exists(/databases/$(database)/documents/staff/$(request.auth.token.email)); }
-    function siteOwner() { return proved() && get(/databases/$(database)/documents/staff/$(request.auth.token.email)).data.get('owner', false) == true; }
+    function siteOwner() { return staff() && get(/databases/$(database)/documents/staff/$(request.auth.token.email)).data.get('owner', false) == true; }
     // Everything else is closed.
   }
 }
