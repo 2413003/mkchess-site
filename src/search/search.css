@@ -1,0 +1,27 @@
+/* What search draws: a row for each thing found, in the suggestions (#mk-find-list) and on the results page (#mk-results).
+   The box is styled in each page's header, <style id="mk-search">, which first clears every style inside #mk-find: hence the two
+   names in front of each rule here. Sizes are in em, so that both are larger on very wide screens, like the header.
+   The results page has larger pictures and more of each answer: the --mk-f values on #mk-results, below. */
+:is(#mk-find #mk-find-list, #mk-results) .mk-f { display: block; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f > a { display: flex; align-items: center; gap: var(--mk-f-gap, .75em); box-sizing: border-box; min-height: 4em; padding: var(--mk-f-pad, .5em .75em); border-radius: 1em; color: #1d1d1f; text-decoration: none; cursor: pointer; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-p { display: flex; flex: none; align-items: center; justify-content: center; width: var(--mk-f-pic, 3em); height: var(--mk-f-pic, 3em); overflow: hidden; border-radius: calc(var(--mk-f-pic, 3em) / 4); background: var(--mk-f-tile, #f5f5f7); }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-p img { display: block; width: 100%; height: 100%; object-fit: cover; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-p svg { display: block; width: 1.5em; height: 1.5em; fill: #1d1d1f; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-p .mk-f-o { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-x { display: block; flex: 1; min-width: 0; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-t { display: block; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+:is(#mk-find #mk-find-list, #mk-results) .mk-f-l { display: -webkit-box; margin-top: .15em; overflow: hidden; overflow-wrap: anywhere; -webkit-box-orient: vertical; -webkit-line-clamp: var(--mk-f-lines, 2); color: #6e6e73; font-size: .875em; line-height: 1.4; }
+
+#mk-find #mk-find-list .mk-f-t i { font-style: normal; font-weight: 400; }
+#mk-find #mk-find-list .mk-f.is-on > a, #mk-find #mk-find-list .mk-f > a:active { --mk-f-tile: #fff; background: #f5f5f7; }
+@media (hover: hover) { #mk-find #mk-find-list:not(:has(.is-on)) .mk-f > a:hover { --mk-f-tile: #fff; background: #f5f5f7; } }
+#mk-find #mk-find-list .mk-f-n { display: block; padding: .75em; color: #6e6e73; overflow-wrap: anywhere; }
+
+#mk-results { --mk-f-gap: .9em; --mk-f-pad: .65em 0; --mk-f-pic: 4.45em; --mk-f-lines: 4; font-size: 18px; }
+#mk-results .mk-r-h { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#mk-results .mk-r-n { margin: 0 0 .75em; color: #6e6e73; font-size: .95em; overflow-wrap: anywhere; }
+#mk-results .mk-r-n b { color: #1d1d1f; font-weight: 600; }
+#mk-results .mk-f-l i { color: #1d1d1f; font-style: normal; font-weight: 600; }
+#mk-results .mk-f > a:focus-visible { outline: 3px solid #1ed760; outline-offset: 2px; }
+@media (hover: hover) { #mk-results .mk-f > a:hover .mk-f-t { text-decoration: underline; text-underline-offset: 3px; } }
+@media (min-width: 1681px) { #mk-results { font-size: 24px; } }

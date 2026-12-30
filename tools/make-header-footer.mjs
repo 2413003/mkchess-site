@@ -2,7 +2,7 @@
 /*
   One header and one footer for the whole site.
 
-  The home page (index.html) holds the site's header and footer: the menu button, logo and account
+  The home page (index.html) holds the site's header and footer: the menu button, logo, search and account
   icon (filled in once signed in) at the top, the menu that slides in, and the footer with its links. Every other page shows
   a copy of them. This tool makes the copies, so the pages can never drift apart:
 
@@ -33,7 +33,7 @@
     - The copies sit inside the same three boxes as on the home page (.site-wrapper > .site-main > .inner),
       and the tool checks that every rule of the home page picks out the same parts in both places.
 
-  The menus and their script are copied too, outside those boxes (why: the comment in the script).
+  The menus, the search box and their scripts are copied too, outside those boxes (why: the comments in the scripts).
 */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -50,7 +50,7 @@ const SCOPE = 'mkhf';
 export const PAGES = [
   ['bletchley/index.html', '../'], ['unity-place/index.html', '../'], ['national-badminton-centre/index.html', '../'],
   ['lion-and-sun/index.html', '../'], ['willen-lake/index.html', '../'], ['schools/index.html', '../'],
-  ['privacy/index.html', '../'], ['account/index.html', '../'], ['careers/index.html', '../'], ['careers/session-leader/index.html', '../../'], ['careers/cook/index.html', '../../'], ['food-tnch8n4g/index.html', '../'], ['404.html', ''],
+  ['privacy/index.html', '../'], ['account/index.html', '../'], ['careers/index.html', '../'], ['careers/session-leader/index.html', '../../'], ['careers/cook/index.html', '../../'], ['food-tnch8n4g/index.html', '../'], ['search/index.html', '../'], ['404.html', ''],
 ];
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
@@ -88,7 +88,7 @@ function fixUrl(v, prefix) {
 }
 function relink(html, prefix) {
   return html
-    .replace(/(?<![:\w-])(href|src)="([^"]*)"/g, (m, a, v) => `${a}="${fixUrl(v, prefix)}"`)   // not xlink:href (icons)
+    .replace(/(?<![:\w-])(href|src|action)="([^"]*)"/g, (m, a, v) => `${a}="${fixUrl(v, prefix)}"`)   // not xlink:href (icons)
     .replace(/(?<![:\w-])srcset="([^"]*)"/g, (m, v) => 'srcset="' + v.split(',').map((part) => {
       const t = part.trim().split(/\s+/); t[0] = fixUrl(t[0], prefix); return t.join(' ');
     }).join(', ') + '"');
@@ -110,7 +110,7 @@ const sources = [{ name: cssFile, css: read(cssFile) }];
   while ((m = re.exec(home))) { n++; if (/id="mk-c"/.test(m[1])) continue; sources.push({ name: 'style ' + n, css: m[2] }); }
 }
 const DYNAMIC = new Set([':hover', ':focus', ':active', ':focus-visible', ':focus-within', ':visited', ':target']);
-const STATES = new Set(['is-open', 'is-away']);   // classes that script adds later (the open menu, and how it leaves): like :hover, they say when, not which element
+const STATES = new Set(['is-open', 'is-away', 'is-page']);   // classes that script adds later (the open menu or search, how the menu leaves, search on its own page): like :hover, they say when, not which element
 const isPseudoEl = (v) => v.startsWith('::') || [':before', ':after', ':first-letter', ':first-line'].includes(v);
 function matchable(sel) {              // the selector with :hover, ::before and the like taken off, to ask "which element is this about?"
   const out = selParser((root) => {
