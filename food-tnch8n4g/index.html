@@ -567,28 +567,29 @@ html{font-size:10pt}
 .mkhf #mk-find #mk-find-list{bottom:0;width:auto;max-width:none;max-height:none;padding:.25em .25em 1.5em;border-radius:0;box-shadow:none}
 .mkhf #mk-find.is-up{position:fixed;z-index:100;top:0;bottom:0;display:block;height:auto;pointer-events:auto}
 .mkhf #mk-find.is-up::before{content:"";position:absolute;inset:0 0 -8em;background:#fff;transition:opacity .15s linear}
-.mkhf #mk-find.is-up .mk-find-bar{padding-left:.125em;transition:transform .3s cubic-bezier(.4,0,.2,1)}
-.mkhf #mk-find.is-up .mk-find-bar::before{content:"";position:absolute;inset:0;background:#fff;transition:opacity .1s linear}
+.mkhf #mk-find.is-up .mk-find-bar{padding-left:.125em;isolation:isolate;transition:transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-bar::before,.mkhf #mk-find.is-up .mk-find-bar::after{content:"";position:absolute;z-index:-1;inset:0;background:#fff;transition:opacity .1s linear}
+.mkhf #mk-find.is-up .mk-find-bar::after{left:auto;width:3.5em;transition-duration:0s}
 .mkhf #mk-find.is-up .mk-find-back{position:relative;display:flex;width:3em;height:3em}
-.mkhf #mk-find.is-up .mk-find-back svg{transition:opacity .15s linear .05s,transform .3s cubic-bezier(.4,0,.2,1)}
-.mkhf #mk-find.is-up .mk-find-box{transition:margin .3s cubic-bezier(.4,0,.2,1)}
-.mkhf #mk-find.is-up .mk-find-box::before{transition:opacity .1s linear,transform .3s cubic-bezier(.4,0,.2,1)}
-.mkhf #mk-find.is-up .mk-find-hint{transition:opacity .1s linear .05s,transform .3s cubic-bezier(.4,0,.2,1)}
-.mkhf #mk-find.is-up .mk-find-go svg{transition:transform .3s cubic-bezier(.4,0,.2,1)}
+.mkhf #mk-find.is-up .mk-find-back svg{transition:opacity .15s linear .05s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-box{transition:margin .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-box::before{transition:opacity 0s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-hint{transition:opacity .1s linear .03s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-go svg{transition:transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-up :is(.mk-find-q,.mk-find-x){transition:opacity .1s linear .15s}
-.mkhf #mk-find.is-up #mk-find-list{transition:opacity .15s linear .1s,transform .3s cubic-bezier(.4,0,.2,1)}
+.mkhf #mk-find.is-up #mk-find-list{transition:opacity .15s linear .1s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-off,.mkhf #mk-find.is-off .mk-find-bar,.mkhf #mk-find.is-off #mk-find-list{pointer-events:none}
 .mkhf #mk-find.is-off::before{opacity:0;transition-delay:.05s}
 .mkhf #mk-find.is-off .mk-find-bar{transform:translateY(var(--mk-y,0));transition-duration:.25s}
-.mkhf #mk-find.is-off .mk-find-bar::before{opacity:0;transition-delay:.1s}
+.mkhf #mk-find.is-off .mk-find-bar::before,.mkhf #mk-find.is-off .mk-find-bar::after{opacity:0;transition-duration:.1s;transition-delay:.1s}
 .mkhf #mk-find.is-off .mk-find-back svg{opacity:0;transform:scale(.7);transition-duration:.1s,.25s;transition-delay:0s}
 .mkhf #mk-find.is-off .mk-find-box{margin-left:var(--mk-l,0);transition-duration:.25s}
-.mkhf #mk-find.is-off .mk-find-box::before,.mkhf #mk-find.is-off .mk-find-hint{opacity:var(--mk-o);transform:translateX(var(--mk-x,0));transition-duration:.1s,.25s;transition-delay:.1s,0s}
-.mkhf #mk-find.is-off .mk-find-hint{transition-delay:.03s,0s}
+.mkhf #mk-find.is-off .mk-find-box::before,.mkhf #mk-find.is-off .mk-find-hint{opacity:var(--mk-o);transform:translateX(var(--mk-x,0));transition-duration:.1s,.25s;transition-delay:.1s,-.016s}
+.mkhf #mk-find.is-off .mk-find-hint{transition-delay:.03s,-.016s}
 .mkhf #mk-find.is-off .mk-find-go svg{transform:translateX(var(--mk-x,0)) scale(var(--mk-s));transition-duration:.25s}
 .mkhf #mk-find.is-off :is(.mk-find-q,.mk-find-x){opacity:var(--mk-o);transition-duration:.05s;transition-delay:0s}
 .mkhf #mk-find.is-off #mk-find-list{opacity:0;transform:translateY(-.5em);transition-duration:.08s,.25s;transition-delay:0s}
-.mkhf #mk-find .mk-find-bar.is-still,.mkhf #mk-find .mk-find-bar.is-still *,.mkhf #mk-find .mk-find-bar.is-still .mk-find-box::before{transition:none!important}
+.mkhf #mk-find .mk-find-bar.is-still,.mkhf #mk-find .mk-find-bar.is-still::before,.mkhf #mk-find .mk-find-bar.is-still::after,.mkhf #mk-find .mk-find-bar.is-still *,.mkhf #mk-find .mk-find-bar.is-still .mk-find-box::before{transition:none!important}
 }
 @media (min-width:1681px){
 .mkhf #mk-find{font-size:22px;height:80px}
@@ -596,7 +597,7 @@ html{font-size:10pt}
 .mkhf #mk-find #mk-find-list{top:80px}
 }
 @media (prefers-reduced-motion:reduce){
-.mkhf #mk-find::before,.mkhf #mk-find .mk-find-bar::before,.mkhf #mk-find .mk-find-box::before,.mkhf #mk-find *{transition:none!important}
+.mkhf #mk-find::before,.mkhf #mk-find .mk-find-bar::before,.mkhf #mk-find .mk-find-bar::after,.mkhf #mk-find .mk-find-box::before,.mkhf #mk-find *{transition:none!important}
 }
 .mkhf button:hover{opacity:.7}
 .mkhf *,*.mkhf{margin:0;padding:0;box-sizing:border-box}
@@ -607,13 +608,13 @@ html{font-size:10pt}
 @media (min-width:737px){.mkhf [data-visibility="mobile"]{display:none!important}}
 </style>
 <script>
-/* Google Analytics, started the way the home page starts it: at the first scroll, tap or key press,
-   or four seconds after the page has loaded, so it never holds the page up. The privacy page's
+/* Google Analytics, started the way the home page starts it: a second after the first scroll, tap or
+   key press, or four seconds after the page has loaded, so it never holds up the page or what was tapped. The privacy page's
    switch (mk-analytics-off) turns it off here too. */
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');
 (function(){var done=0,evs=['scroll','pointerdown','touchstart','keydown','mousemove'],opt={capture:true,passive:true};
 function go(){if(done)return;done=1;for(var i=0;i<evs.length;i++)removeEventListener(evs[i],soon,opt);try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)}
-function soon(){setTimeout(go,1)}
+function soon(){setTimeout(go,1000)}
 for(var i=0;i<evs.length;i++)addEventListener(evs[i],soon,opt);
 addEventListener('load',function(){setTimeout(go,4000)});})();
 </script>
@@ -629,12 +630,12 @@ addEventListener('load',function(){setTimeout(go,4000)});})();
    it is ready when someone goes for the box. */
 (function(){
 var d=document,h=d.documentElement,f=d.getElementById('mk-find'),box=f.elements.q,file=d.getElementById('mk-find-js').getAttribute('src'),root=file.split('assets/js/')[0],phone=matchMedia('(max-width:736px)'),glass=d.getElementsByClassName('mk-lens'),bar=f.querySelector('.mk-find-bar'),loaded,pushed,folding,hidden,
-F=window.mkFind={form:f,box:box,list:d.getElementById('mk-find-list'),said:d.getElementById('mk-find-said'),root:root,phone:phone,asked:'',open:open,go:go};
+F=window.mkFind={form:f,box:box,list:d.getElementById('mk-find-list'),said:d.getElementById('mk-find-said'),root:root,phone:phone,asked:'',open:open,go:go,touch:touch};
 function load(){if(loaded)return;loaded=1;(window.MKC?[file]:[root+'assets/js/sessions.js',file]).forEach(function(u){var s=d.createElement('script');s.src=u;s.async=false;d.head.appendChild(s)})}
 /* is-up, not is-open: the menu's styles watch for that name anywhere on the page, so using it made phones work through the whole header on every press */
 function has(c){return f.classList.contains(c)}
 function isOpen(){return has('is-up')&&!has('is-off')}
-function mark(on){clearTimeout(folding);f.classList.toggle('is-up',on);f.classList.remove('is-off');box.setAttribute('aria-expanded',on);h.style.overflow=on&&phone.matches?'hidden':'';hide(on&&phone.matches)}
+function mark(on){clearTimeout(folding);f.classList.toggle('is-up',on);f.classList.remove('is-off');box.setAttribute('aria-expanded',on);if(!on)h.style.overflow='';hide(on&&phone.matches)}
 function hide(on){if(on)hidden=glass[0];if(hidden)hidden.style.opacity=on?0:''}/* the magnifying glass in the header, while the one in the box stands in for it (turned sideways, a phone's header is taken off the page: hence "hidden") */
 /* On a phone the magnifying glass turns into the box, and back (how it looks is in the styles above). This puts the box where it comes from:
    the glass in the header or, on the results page, its place under the header. */
@@ -642,16 +643,23 @@ function fold(){var page=has('is-page');if(has('is-off')||!page&&!glass[0])retur
 bar.removeAttribute('style');bar.classList.add('is-still');f.classList.add('is-up','is-off');b=(page?bar.lastChild:f.querySelector('.mk-find-go')).getBoundingClientRect();
 s.setProperty('--mk-y',a.top-b.top+(a.height-b.height)/2+'px');s.setProperty(page?'--mk-l':'--mk-x',a.left-b.left+(page?0:(a.width-b.width)/2)+'px');
 bar.offsetWidth;bar.classList.remove('is-still')}
-/* On a phone search fills the screen, so the phone's own Back closes it: opening it adds a step to the history. */
-function open(){load();if(isOpen())return;if(F.show)F.show();if(phone.matches){history.pushState({mkFind:1},'');pushed=1;fold()}mark(true)}
-function close(now){if(!isOpen())return;mark(false);if(phone.matches&&now!==true){f.classList.add('is-up','is-off');hide(true);folding=setTimeout(mark,250,false)}box.blur();if(pushed){pushed=0;history.back()}}
+function open(){load();if(isOpen())return;if(F.show)F.show();if(phone.matches)fold();mark(true)}
+function close(now){if(!isOpen())return;mark(false);if(phone.matches&&now!==true){f.classList.add('is-up','is-off');hide(true);folding=setTimeout(mark,250,false)}
+if(has('is-off'))setTimeout(function(){if(!isOpen())box.blur()},50);else box.blur();if(pushed){pushed=0;history.back()}}
+/* A finger on the magnifying glass opens search there and then, and the keyboard comes when it lifts (phones don't allow it sooner). Waiting
+   for the lift, as a click does, left a tenth of a second with nothing happening, and the phone then showed nothing new until its keyboard
+   was ready. A finger that slides away before it lifts has changed its mind. */
+function touch(e){if(e.touches.length>1||!e.cancelable)return;e.preventDefault();open();var b=e.currentTarget;
+b.ontouchcancel=b.ontouchend=function(e){b.ontouchcancel=b.ontouchend=null;if(e.cancelable)e.preventDefault();var t=e.changedTouches[0],r=b.getBoundingClientRect();
+if(e.type==='touchend'&&t.clientX>r.left-24&&t.clientX<r.right+24&&t.clientY<r.bottom+24)box.focus({preventScroll:true});else close()}}
 /* A suggestion was chosen. The new page takes the place of that step, so Back goes to the page they came from. */
 function go(url,e){var here=url.split('#')[0]===location.href.split('#')[0],page=/^http/.test(url);
 if(pushed&&page){e.preventDefault();pushed=0;if(here)mark(false),box.blur();location.replace(url)}else if(!pushed&&(here||!page))close()}
 f.addEventListener('submit',function(e){var q=box.value.trim();if(!q){e.preventDefault();box.focus()}else if(pushed){e.preventDefault();pushed=0;location.replace(f.action+'?q='+encodeURIComponent(q).replace(/%20/g,'+'))}});
 f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.className==='mk-find-back')close();if(b.className==='mk-find-x'){box.value='';box.focus();if(F.show)F.show()}});
 f.addEventListener('pointerenter',load);
-box.addEventListener('focus',open);
+/* On a phone search fills the screen: the page behind stays put, and the phone's own Back closes it, as it is a step in the history */
+box.addEventListener('focus',function(){open();if(!phone.matches)return;h.style.overflow='hidden';if(!pushed){history.pushState({mkFind:1},'');pushed=1}});
 /* On a computer it closes when they go elsewhere: tabbing on, a click in the calendar (a page of its own), a click anywhere. */
 f.addEventListener('mousedown',function(e){if(e.target!==box)e.preventDefault()});/* the cursor stays in the box */
 f.addEventListener('focusout',function(){if(!phone.matches)setTimeout(function(){var a=d.activeElement;if(a&&a!==d.body&&!f.contains(a))close()})});
@@ -705,7 +713,7 @@ window.mkPaint=paint;paint();addEventListener('storage',paint);document.addEvent
 /* People who signed in before 26 December 2026: their sign-in was kept where a sleeping tab could lock it. Move it (see src/account/firebase.js). */
 var K='firebase:authUser:',D='firebaseLocalStorage';window.mkFound=new Promise(function(ok){try{var l=localStorage,have=function(){return l.getItem('mk-left')||Object.keys(l).some(function(k){return!k.indexOf(K)})};
 if(have()||!indexedDB.databases)return ok();indexedDB.databases().then(function(a){if(!a.some(function(x){return x.name===D+'Db'}))return ok();
-var o=indexedDB.open(D+'Db');o.onerror=ok;o.onsuccess=function(){try{var q=o.result.transaction(D).objectStore(D).getAll();q.onerror=ok;q.onsuccess=function(){q.result.forEach(function(r){if(!have()&&!r.fbase_key.indexOf(K)){l.setItem(r.fbase_key,JSON.stringify(r.value));if(!l.getItem('mk-me'))l.setItem('mk-me',JSON.stringify({email:r.value.email}))}});o.result.close();paint();ok()}}catch(e){ok()}}},ok)}catch(e){ok()}})})()</script><div id="desktop" class="container-component instance-16 columns full screen" data-visibility="desktop"><div class="wrapper"><div class="inner"><div><ul id="opensidebardesktop" class="icons-component instance-1"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebardesktop-icon-1-title"><title id="opensidebardesktop-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home" aria-label="MK Chess"><svg width="84" height="14" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div><div id="mobile" class="container-component instance-13 columns full screen" data-visibility="mobile"><div class="wrapper"><div class="inner"><div><ul id="opensidebarmobile" class="icons-component instance-9" data-visibility="mobile"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebarmobile-icon-1-title"><title id="opensidebarmobile-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home" aria-label="MK Chess"><svg width="84" height="14" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><button class="mk-lens" type="button" aria-label="Search"><svg aria-hidden="true"><use xlink:href="#icon-mk-search"></use></svg></button><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div></header></div></div></div>
+var o=indexedDB.open(D+'Db');o.onerror=ok;o.onsuccess=function(){try{var q=o.result.transaction(D).objectStore(D).getAll();q.onerror=ok;q.onsuccess=function(){q.result.forEach(function(r){if(!have()&&!r.fbase_key.indexOf(K)){l.setItem(r.fbase_key,JSON.stringify(r.value));if(!l.getItem('mk-me'))l.setItem('mk-me',JSON.stringify({email:r.value.email}))}});o.result.close();paint();ok()}}catch(e){ok()}}},ok)}catch(e){ok()}})})()</script><div id="desktop" class="container-component instance-16 columns full screen" data-visibility="desktop"><div class="wrapper"><div class="inner"><div><ul id="opensidebardesktop" class="icons-component instance-1"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebardesktop-icon-1-title"><title id="opensidebardesktop-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home" aria-label="MK Chess"><svg width="84" height="14" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div><div id="mobile" class="container-component instance-13 columns full screen" data-visibility="mobile"><div class="wrapper"><div class="inner"><div><ul id="opensidebarmobile" class="icons-component instance-9" data-visibility="mobile"><li><a class="n01" href="#" role="button"><svg aria-labelledby="opensidebarmobile-icon-1-title"><title id="opensidebarmobile-icon-1-title">Menu</title><use xlink:href="#icon-mk-menu"></use></svg><span class="label">Menu</span></a></li></ul></div><div><a class="mk-logo" href="../#home" aria-label="MK Chess"><svg width="84" height="14" aria-hidden="true"><use xlink:href="#icon-mk-name"></use></svg></a></div><div><div class="mk-acct"><button class="mk-lens" type="button" aria-label="Search" ontouchstart="mkFind.touch(event)"><svg aria-hidden="true"><use xlink:href="#icon-mk-search"></use></svg></button><a class="mk-signin" href="../account/" aria-label="Sign in"><svg aria-hidden="true"><use xlink:href="#icon-mk-account"></use></svg></a><a class="mk-me" href="../account/" aria-label="Your account"><svg aria-hidden="true"><use xlink:href="#icon-mk-account-on"></use></svg></a></div></div></div></div></div></header></div></div></div>
 <!-- /mk:header -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="icon-mk-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 3.75v16.5M4.5 3.75v4.5a3 3 0 0 0 6 0v-4.5"/><path d="M17.75 20.25V3.75c-2.1.9-3.25 3.4-3.25 6.5v3.25h3.25"/></g></symbol></svg>
 <script>

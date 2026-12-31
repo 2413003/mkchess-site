@@ -76,7 +76,7 @@ if (process.argv[2]) { const r = await ask(process.argv.slice(2).join(' ')); con
       const f = document.getElementById('mk-find'), page = f.classList.contains('is-page'), mid = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width].map(Math.round).join(); };
       const start = page ? f.querySelector('.mk-find-box') : document.querySelector('.mk-lens svg'), box = page ? start : f.querySelector('.mk-find-go svg'), a = mid(start);
       if (page) f.q.focus(); else document.querySelector('.mk-lens').click();
-      const moving = document.getAnimations().filter((x) => x.effect.target.closest('#mk-find')); moving.forEach((x) => { x.pause(); x.currentTime = 0; }); const c = mid(box); moving.forEach((x) => x.finish());
+      const moving = document.getAnimations().filter((x) => x.effect.target.closest('#mk-find')); moving.forEach((x) => { x.pause(); x.currentTime = Math.min(0, x.effect.getComputedTiming().delay); }); const c = mid(box); moving.forEach((x) => x.finish());
       return [a, c, document.activeElement === f.q && f.querySelectorAll('.mk-f').length > 0 && !f.classList.contains('is-off')];
     });
     if (from !== to) say(`${path || 'home'} at ${w}px: the box starts at ${to}, not ${from}`); if (!end) say(`${path || 'home'} at ${w}px: not ready to type in`);

@@ -134,32 +134,44 @@
     return m.avif === true ? 'assets/i/' + im[0] + '-' + n + '.avif' : 'assets/i/' + im[0] + '-' + im[3] + '.webp';
   };
 
-  /* ---- analytics and the sign-up form script: after the page is usable ---- */
-  var tpDone = 0;
-  m.tp = function () {
-    if (tpDone) return;
-    tpDone = 1;
+  /* ---- analytics and the sign-up form script ----
+     Together they are 1.6 MB of code, which keeps a phone busy for a second or two. They used to start on the first tap, so whatever had been
+     tapped had to wait for them (search took up to three quarters of a second to open). Now analytics starts a second after the first tap,
+     scroll or key press, or 4 seconds after the page has loaded. The form script, twice the size, starts when the form is less than a screen
+     away, so never while a phone is at the top of the page, where search and the menu are. */
+  var held = {}, watched = 0;
+  m.tp = function (which) {                    // fetch the held scripts: all of them, or those with this in their address
     // The switch on the privacy page: this visitor has turned analytics and the sign-up form script off.
     try { if (localStorage.getItem('mk-analytics-off') === '1') return; } catch (e) {}
-    var a = d.querySelectorAll('script[data-mk-src]'), seen = {}, i, u, s;
+    var a = d.querySelectorAll('script[data-mk-src]'), i, u, s;
     for (i = 0; i < a.length; i++) {
       u = a[i].getAttribute('data-mk-src');
-      if (seen[u]) continue;
-      seen[u] = 1;
+      if (held[u] || (which && u.indexOf(which) < 0)) continue;
+      held[u] = 1;
       s = d.createElement('script'); s.async = true; s.src = u;
       d.head.appendChild(s);
     }
   };
+  function stats() { m.tp('gtag'); }
+  function form() {
+    var f = d.querySelector('[class^="klaviyo-form"]'), io;
+    if (watched || !f) return;
+    watched = 1;
+    if (!w.IntersectionObserver) return m.tp();
+    io = new IntersectionObserver(function (es) { if (es[es.length - 1].isIntersecting) { io.disconnect(); m.tp(); } }, { rootMargin: '0px 0px 800px 0px' });
+    io.observe(f);
+  }
   var evs = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
   function act() {
     for (var i = 0; i < evs.length; i++) w.removeEventListener(evs[i], act, passive);
-    setTimeout(m.tp, 1);
+    setTimeout(stats, 1000);
     m.css();
   }
   for (var i = 0; i < evs.length; i++) w.addEventListener(evs[i], act, passive);
+  w.addEventListener('scroll', form, passive);
   w.addEventListener('load', function () {
     setTimeout(function () { m.css(); }, 60);
-    setTimeout(m.tp, __TP_DELAY__);
+    setTimeout(function () { stats(); form(); }, __TP_DELAY__);
   });
 
   /* Called by the site script once it has set everything up. */

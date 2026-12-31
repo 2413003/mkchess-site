@@ -33,18 +33,23 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('home: AVIF detected', st.avif === true);
   await p.context().close();
 }
-// 2. analytics + sign-up script: not during load, yes after the first interaction, and yes after the timeout without one
+// 2. analytics + sign-up form script: neither during load nor straight after a tap; analytics a second later; the form's when the form is near
 {
-  const p = await page(CAND); const seen = []; await p.route(/klaviyo|googletagmanager/, (r) => { seen.push(r.request().url()); r.abort(); });
+  const is = (re) => (u) => re.test(u), G = is(/gtag\/js/), K = is(/klaviyo\.js/);
+  const p = await page(CAND, 390, 844); const seen = []; await p.route(/klaviyo|googletagmanager/, (r) => { seen.push(r.request().url()); r.abort(); });
   await p.goto(CAND, { waitUntil: 'load' }); await sleep(800);
   ok('third-party: nothing requested during load', seen.length === 0, seen.join(','));
-  await p.mouse.move(100, 200); await p.mouse.wheel(0, 300); await sleep(600);
-  ok('third-party: analytics + Klaviyo requested after first interaction', seen.some((u) => /gtag/.test(u)) && seen.some((u) => /klaviyo/.test(u)), seen.length + ' requests');
-  ok('third-party: each script requested once', seen.filter((u) => /gtag\/js/.test(u)).length === 1 && seen.filter((u) => /klaviyo\.js/.test(u)).length === 1, seen.join(' , '));
+  await p.mouse.click(5, 300); await sleep(700);
+  ok('third-party: nothing straight after a tap, so that what was tapped comes first', seen.length === 0, seen.join(','));
+  await sleep(4500);
+  ok('third-party: then analytics, but not the form script while at the top of the page', seen.some(G) && !seen.some(K), seen.join(','));
+  await p.evaluate(() => scrollTo(0, 900)); await sleep(800);
+  ok('third-party: the form script as the form comes near', seen.some(K), seen.join(','));
+  ok('third-party: each script requested once', seen.filter(G).length === 1 && seen.filter(K).length === 1, seen.join(' , '));
   await p.context().close();
   const q = await page(CAND); const seen2 = []; await q.route(/klaviyo|googletagmanager/, (r) => { seen2.push(r.request().url()); r.abort(); });
   await q.goto(CAND, { waitUntil: 'load' }); await sleep(5200);
-  ok('third-party: loads by itself a few seconds after load when nobody interacts', seen2.length >= 2, seen2.length + ' requests');
+  ok('third-party: analytics by itself a few seconds after load when nobody interacts', seen2.some(G), seen2.length + ' requests');
   await q.context().close();
 }
 // 3. deep links open the right section straight away, with the full stylesheet applied before first paint
