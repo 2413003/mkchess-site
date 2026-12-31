@@ -77,9 +77,9 @@ if (process.argv[2]) { const r = await ask(process.argv.slice(2).join(' ')); con
       const start = page ? f.querySelector('.mk-find-box') : document.querySelector('.mk-lens svg'), box = page ? start : f.querySelector('.mk-find-go svg'), a = mid(start);
       if (page) f.q.focus(); else document.querySelector('.mk-lens').click();
       const moving = document.getAnimations().filter((x) => x.effect.target.closest('#mk-find')); moving.forEach((x) => { x.pause(); x.currentTime = Math.min(0, x.effect.getComputedTiming().delay); }); const c = mid(box); moving.forEach((x) => x.finish());
-      return [a, c, document.activeElement === f.q && f.querySelectorAll('.mk-f').length > 0 && !f.classList.contains('is-off')];
+      return [a, c, document.activeElement === f.q && f.querySelectorAll('.mk-f').length > 0 && !f.classList.contains('is-off') && getComputedStyle(f.querySelector('.mk-find-go')).visibility === 'hidden'];   // no magnifying glass in the box once it is open
     });
-    if (from !== to) say(`${path || 'home'} at ${w}px: the box starts at ${to}, not ${from}`); if (!end) say(`${path || 'home'} at ${w}px: not ready to type in`);
+    if (from !== to) say(`${path || 'home'} at ${w}px: the box starts at ${to}, not ${from}`); if (!end) say(`${path || 'home'} at ${w}px: not ready to type in, or still showing the magnifying glass`);
     await g.tap('.mk-find-back'); await g.waitForTimeout(500);
     const left = await g.evaluate(() => { const f = document.getElementById('mk-find'), m = document.querySelector('.mk-lens'); return f.className.replace('is-page', '') + document.documentElement.style.overflow + (m ? m.style.opacity : ''); });
     if (left) say(`${path || 'home'} at ${w}px: left behind after closing: ${left}`); await k.close();

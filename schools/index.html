@@ -560,13 +560,16 @@ html{font-size:10pt}
 .mkhf .mk-lens:hover{opacity:1}
 }
 @media (max-width:736px){
-.mkhf #mk-find{--mk-o:.011;--mk-s:1.2;display:none}
-.mkhf #mk-find.is-page{--mk-o:1;--mk-s:1;display:block;top:3.5em}
+.mkhf #mk-find{--mk-o:.011;--mk-g:1;display:none}
+.mkhf #mk-find.is-page{--mk-o:1;--mk-g:0;display:block;top:3.5em}
 .mkhf #mk-find .mk-find-bar{top:0;display:flex;align-items:center;width:auto;max-width:none;height:3.5em;padding:0 1em}
 .mkhf #mk-find .mk-find-box{position:relative;z-index:0;overflow:hidden;border:0;background:none}
 .mkhf #mk-find .mk-find-box::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;background:#f2f2f4}
+.mkhf #mk-find .mk-find-go{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}
+.mkhf #mk-find .mk-find-go svg{opacity:0}
+.mkhf #mk-find .mk-find-q{padding-left:1.0588em}
 .mkhf #mk-find .mk-find-q::placeholder{opacity:0}
-.mkhf #mk-find .mk-find-q:placeholder-shown~.mk-find-hint{position:absolute;z-index:-1;top:0;left:0;display:block;padding-left:2.5882em;color:#6e6e73;font-size:1.0625em;line-height:2.5882em}
+.mkhf #mk-find .mk-find-q:placeholder-shown~.mk-find-hint{position:absolute;z-index:-1;top:0;left:0;display:block;padding-left:1.0588em;color:#6e6e73;font-size:1.0625em;line-height:2.5882em}
 .mkhf #mk-find .mk-find-back svg{width:1.5em;height:1.5em}
 .mkhf #mk-find #mk-find-list{bottom:0;width:auto;max-width:none;max-height:none;padding:.25em .25em 1.5em;border-radius:0;box-shadow:none}
 .mkhf #mk-find.is-up{position:fixed;z-index:100;top:0;bottom:0;display:block;height:auto;pointer-events:auto}
@@ -578,8 +581,9 @@ html{font-size:10pt}
 .mkhf #mk-find.is-up .mk-find-back svg{transition:opacity .15s linear .05s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-up .mk-find-box{transition:margin .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-up .mk-find-box::before{transition:opacity 0s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
-.mkhf #mk-find.is-up .mk-find-hint{transition:opacity .1s linear .03s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
-.mkhf #mk-find.is-up .mk-find-go svg{transition:transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-hint{transition:opacity .1s linear .08s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
+.mkhf #mk-find.is-up .mk-find-go{transition:visibility 0s .1s}
+.mkhf #mk-find.is-up .mk-find-go svg{transition:opacity .1s linear,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-up :is(.mk-find-q,.mk-find-x){transition:opacity .1s linear .15s}
 .mkhf #mk-find.is-up #mk-find-list{transition:opacity .15s linear .1s,transform .28s cubic-bezier(.25,.5,.35,1) -.016s}
 .mkhf #mk-find.is-off,.mkhf #mk-find.is-off .mk-find-bar,.mkhf #mk-find.is-off #mk-find-list{pointer-events:none}
@@ -589,8 +593,9 @@ html{font-size:10pt}
 .mkhf #mk-find.is-off .mk-find-back svg{opacity:0;transform:scale(.7);transition-duration:.1s,.25s;transition-delay:0s}
 .mkhf #mk-find.is-off .mk-find-box{margin-left:var(--mk-l,0);transition-duration:.25s}
 .mkhf #mk-find.is-off .mk-find-box::before,.mkhf #mk-find.is-off .mk-find-hint{opacity:var(--mk-o);transform:translateX(var(--mk-x,0));transition-duration:.1s,.25s;transition-delay:.1s,-.016s}
-.mkhf #mk-find.is-off .mk-find-hint{transition-delay:.03s,-.016s}
-.mkhf #mk-find.is-off .mk-find-go svg{transform:translateX(var(--mk-x,0)) scale(var(--mk-s));transition-duration:.25s}
+.mkhf #mk-find.is-off .mk-find-hint{transition-duration:.08s,.25s;transition-delay:0s,-.016s}
+.mkhf #mk-find.is-off .mk-find-go{visibility:visible;transition-delay:0s}
+.mkhf #mk-find.is-off .mk-find-go svg{opacity:var(--mk-g);transform:translateX(var(--mk-x,0)) scale(1.2);transition-duration:.1s,.25s;transition-delay:.08s,-.016s}
 .mkhf #mk-find.is-off :is(.mk-find-q,.mk-find-x){opacity:var(--mk-o);transition-duration:.05s;transition-delay:0s}
 .mkhf #mk-find.is-off #mk-find-list{opacity:0;transform:translateY(-.5em);transition-duration:.08s,.25s;transition-delay:0s}
 .mkhf #mk-find .mk-find-bar.is-still,.mkhf #mk-find .mk-find-bar.is-still::before,.mkhf #mk-find .mk-find-bar.is-still::after,.mkhf #mk-find .mk-find-bar.is-still *,.mkhf #mk-find .mk-find-bar.is-still .mk-find-box::before{transition:none!important}
