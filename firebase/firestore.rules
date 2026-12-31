@@ -82,10 +82,41 @@ service cloud.firestore {
       allow read, delete: if staff();
       allow create, update: if staff() && valid();
     }
+    // Uniform: a T-shirt size, and the home address to send it to. Each person keeps their own, once their address (email) is proved to
+    // be theirs. Only the site's owner can see anyone else's: session staff can't. The one change he can make is to mark a uniform as
+    // sent, and that has to take the home address away in the same go. Nobody else can say that one was sent.
+    match /uniform/{uid} {
+      function mine() { return owner() && request.auth.uid == uid; }
+      function text(v, most) { return v is string && v.size() > 0 && v.size() <= most; }
+      function valid() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['email', 'name', 'size', 'address', 'town', 'postcode', 'sent', 'updated'])
+          && d.keys().hasAll(['email', 'name', 'size', 'address', 'town', 'postcode', 'updated'])
+          && d.email == request.auth.token.email && d.size in ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']
+          && text(d.name, 80) && text(d.address, 200) && text(d.town, 60)
+          && d.postcode is string && d.postcode.matches('[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}')
+          && d.updated == request.time;
+      }
+      function markedSent() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['email', 'name', 'size', 'sent', 'updated'])
+          && d.email == resource.data.email && d.name == resource.data.name && d.size == resource.data.size
+          && d.sent == request.time && d.updated == request.time;
+      }
+      allow get, delete: if mine();
+      allow create: if mine() && proved() && valid() && !('sent' in request.resource.data);
+      allow update: if mine() && proved() && valid() && request.resource.data.get('sent', null) == resource.data.get('sent', null);
+      allow read, delete: if siteOwner();
+      allow update: if siteOwner() && markedSent();
+    }
     // Who the session staff are: one document each, named with their email address (small letters), added by hand in the console.
     // It must be an address they have proved is theirs, which signing in with Google does. The document is empty, except the site
     // owner's: that has one field, owner, set to true. Nothing on the site can write here, so nobody can make themselves either.
-    match /staff/{email} { allow get: if proved() && request.auth.token.email == email; }
+    // The owner can read the list.
+    match /staff/{email} {
+      allow get: if proved() && request.auth.token.email == email;
+      allow read: if siteOwner();
+    }
     // Anyone can join with a password in someone else's name. Once the real person has signed in with Google, that is the only
     // way into the account, so a password sign-in from before is worth nothing.
     function owner() {

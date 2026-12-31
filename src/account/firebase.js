@@ -6,7 +6,7 @@ import {
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset,
   sendEmailVerification, checkActionCode, applyActionCode, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
-import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, getCount, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
+import { getFirestore, connectFirestoreEmulator, doc, collection, query, where, getDoc, getDocs, getCount, setDoc, updateDoc, deleteDoc, deleteField, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
 
 import { codes } from './codes.js';
 const app = initializeApp(window.MK_FIREBASE);
@@ -41,6 +41,7 @@ const mine = () => doc(db, 'people', auth.currentUser.uid);
 const myContact = () => doc(db, 'contacts', auth.currentUser.uid);
 const myReminders = () => doc(db, 'reminders', auth.currentUser.uid);
 const myLine = () => doc(db, 'accounts', auth.currentUser.uid);
+const myUniform = () => doc(db, 'uniform', auth.currentUser.uid);
 const helper = (address) => doc(db, 'volunteers', address);
 // Whoever is signed in, once their address is proved to be theirs; null until then. Their pass says so too: one from before
 // they confirmed is swapped for a new one, or the database would go on refusing them for up to an hour.
@@ -50,7 +51,7 @@ async function proved() {
   if (!(await u.getIdTokenResult()).claims.email_verified) await u.getIdToken(true);
   return u;
 }
-const plain = (s) => { const { updated, ...d } = s.data(); return d; };
+const plain = (s) => { const { updated, ...d } = s.data(); if (d.sent) d.sent = d.sent.toDate(); return d; };
 // The site's owner can see everyone with an account. A page can't ask Firebase for that list, so each person's own page puts them on it
 // as they sign in, and puts it right if anything has changed: address, whether it is confirmed, and the name Google gave us.
 let listed = Promise.resolve();
@@ -100,7 +101,8 @@ const backend = {
   // The "confirm your email" email. It goes to the address of whoever is signed in, only when they join or ask for it again.
   // Its link opens Firebase's own page, whose Continue button comes back here. (Once Firebase lets us change where the link
   // goes, it opens account/ with a code, window.MK_CONFIRM, for confirm() to use.)
-  async sendConfirm() { await sendEmailVerification(auth.currentUser, { url: location.origin + '/account/' }); },
+  // Someone here for their uniform comes back to that.
+  async sendConfirm() { await sendEmailVerification(auth.currentUser, { url: location.origin + '/account/' + (location.hash === '#uniform' ? '#uniform' : '') }); },
   async confirm(code) {
     const bad = await applyActionCode(auth, code).then(() => null, (e) => e);
     await auth.authStateReady();
@@ -145,14 +147,28 @@ const backend = {
   // Volunteers: one record each, named with their email address, written by session staff. They can read their own.
   async volunteer() { const u = await proved(); if (!u) return null; const s = await getDoc(helper(u.email.toLowerCase())); return s.exists() ? plain(s) : null; },
   async volunteers() { return (await getDocs(collection(db, 'volunteers'))).docs.map((s) => ({ email: s.id, ...plain(s) })); },
-  async addVolunteer(address, name) { await setDoc(helper(address), { name, sessions: [], updated: serverTimestamp() }); },
+  async addVolunteer(address, name) { if (!(await getDoc(helper(address))).exists()) await setDoc(helper(address), { name, sessions: [], updated: serverTimestamp() }); },   // never over someone's history
   async helped(address, session, yes) { await updateDoc(helper(address), { sessions: yes ? arrayUnion(session) : arrayRemove(session), updated: serverTimestamp() }); },
   async dropVolunteer(address) { await deleteDoc(helper(address)); },
+  // The uniform someone has asked for (size, name and home address) or been sent (size and when); and the name we know them by, to start them off.
+  async uniform() { const s = await getDoc(myUniform()); return s.exists() ? plain(s) : null; },
+  async knownAs() { const v = auth.currentUser.displayName ? null : await this.volunteer(); return auth.currentUser.displayName || (v && v.name) || ''; },
+  async saveUniform(k) { const u = await proved(); await setDoc(myUniform(), { ...k, email: u.email, updated: serverTimestamp() }, { merge: true }); },   // merge: when they were last sent one stays
+  async dropUniform() { await deleteDoc(myUniform()); },
+  // For the owner: how many are waiting, everyone's, and marking one as sent, which takes the home address away for good.
+  // known: they are on the volunteer or the staff list.
+  async toSend() { return (await getCount(query(collection(db, 'uniform'), where('postcode', '>', '')))).data().count; },
+  async uniforms() {
+    const [all, team, staff] = await Promise.all(['uniform', 'volunteers', 'staff'].map((c) => getDocs(collection(db, c)))), known = new Set([...team.docs, ...staff.docs].map((s) => s.id.toLowerCase()));
+    return all.docs.map((s) => ({ id: s.id, known: known.has(s.data().email.toLowerCase()), asked: s.data().updated.toDate(), ...plain(s) })).sort((a, b) => a.asked - b.asked);
+  },
+  async sentUniform(id) { const now = serverTimestamp(), gone = deleteField(); await updateDoc(doc(db, 'uniform', id), { address: gone, town: gone, postcode: gone, sent: now, updated: now }); },
+  async dropUniformOf(id) { await deleteDoc(doc(db, 'uniform', id)); },
   // 'Member', 'Pro' or null. Only for an email address that is known to be theirs: anyone can type someone else's.
   async plan() {
     const u = window.MK_MEMBERS && await proved();
     if (!u) return null;
     return (await (await fetch(window.MK_MEMBERS, { method: 'POST', body: await u.getIdToken() })).json()).plan;
   },
-  async removeNow() { await listed; await deleteDoc(myContact()); await deleteDoc(myReminders()); await deleteDoc(mine()); await deleteDoc(myLine()); left(true); await deleteUser(auth.currentUser); },
+  async removeNow() { await listed; await deleteDoc(myContact()); await deleteDoc(myReminders()); await deleteDoc(myUniform()); await deleteDoc(mine()); await deleteDoc(myLine()); left(true); await deleteUser(auth.currentUser); },
 };

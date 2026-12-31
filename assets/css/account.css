@@ -10,7 +10,19 @@
 .mka label { display: block; font: 600 15px/1.4 var(--mk-font); color: var(--mk-ink); margin: 0 0 6px; }
 .mka input { box-sizing: border-box; width: 100%; height: 52px; padding: 0 16px; margin: 0 0 16px; border: 1px solid #8a8a8f; border-radius: 14px;
   background: #fff; color: var(--mk-ink); font: 400 17px/1.2 var(--mk-font); -webkit-appearance: none; appearance: none; }
-.mka input[aria-invalid="true"] { border-color: var(--mk-red); }
+.mka input[aria-invalid="true"], .mka textarea[aria-invalid="true"], .mka-sizes[aria-invalid="true"] span { border-color: var(--mk-red); }
+.mka textarea { display: block; box-sizing: border-box; width: 100%; min-height: 78px; padding: 13px 16px; margin: 0 0 16px; border: 1px solid #8a8a8f; border-radius: 14px;
+  background: #fff; color: var(--mk-ink); font: 400 17px/1.5 var(--mk-font); resize: none; field-sizing: content; -webkit-appearance: none; appearance: none; }
+/* One of a few choices, each a box to press (the radio button itself lies over it, unseen) */
+.mka-sizes { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
+.mka-sizes legend { padding: 0; margin: 0 0 6px; font: 600 15px/1.4 var(--mk-font); color: var(--mk-ink); }
+.mka-sizes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.mka .mka-sizes label { position: relative; margin: 0; }
+.mka .mka-sizes input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.mka-sizes span { display: flex; align-items: center; justify-content: center; height: 52px; border: 1px solid #8a8a8f; border-radius: 14px; font: 600 17px/1 var(--mk-font); }
+.mka-sizes input:checked + span { background: var(--mk-ink); border-color: var(--mk-ink); color: #fff; }
+.mka-sizes input:focus-visible + span { outline: 3px solid var(--mk-green); outline-offset: 2px; }
+@media (forced-colors: active) { .mka-sizes input:checked + span { background: Highlight; } }
 .mka-hint { font: 400 15px/1.45 var(--mk-font); color: var(--mk-mute); margin: -8px 0 16px; }
 .mka-btn { box-sizing: border-box; display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 52px; padding: 0 20px; border: 1px solid transparent;
   border-radius: 999px; font: 600 17px/1.2 var(--mk-font); color: var(--mk-ink); cursor: pointer; -webkit-appearance: none; appearance: none; }
@@ -23,6 +35,7 @@
 .mka-or { display: flex; align-items: center; gap: 14px; margin: 18px 0; font: 400 15px/1 var(--mk-font); color: var(--mk-mute); }
 .mka-or::before, .mka-or::after { content: ""; flex: 1; height: 1px; background: var(--mk-line); }
 .mka-link { display: block; min-height: 48px; margin: 8px auto 0; padding: 0 12px; border: 0; background: none; font: 600 16px/1.3 var(--mk-font); color: var(--mk-green-ink); cursor: pointer; }
+.mka-left { margin: -12px 0 0; padding: 0; }
 .mka-foot { font: 400 15px/1.5 var(--mk-font); color: var(--mk-mute); margin: 24px 0 0; overflow-wrap: anywhere; }
 .mka-edit a { color: inherit; text-decoration: underline; }
 
@@ -55,7 +68,14 @@
 .mka-line { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
 .mka-line h2 { min-width: 0; }
 .mka-line time { flex: none; font-size: 15px; }
-.mka-line + p a { font-weight: 400; }
+.mka-line b { flex: none; font-weight: 600; color: var(--mk-ink); }
+.mka-line + p a, .mka-post + p a { font-weight: 400; }
+.mka-post { white-space: pre-line; }
+.mka-acts { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.mka-acts .mka-msg { flex-basis: 100%; margin: 8px 0 0; }
+.mka-door .mka-remove { padding: 0; }
+.mka-act[disabled] { color: var(--mk-mute); cursor: default; }
+.mka-act { min-height: 44px; padding: 0; border: 0; background: none; font: 600 16px/1.3 var(--mk-font); color: var(--mk-green-ink); cursor: pointer; }
 .mka input[type="search"] { margin: 12px 0 0; }
 .mka-door p { margin: 0; }
 .mka-door a { display: inline-block; padding: 4px 0; color: var(--mk-green-ink); font-weight: 600; }
@@ -84,10 +104,12 @@
 .mka-msg.is-error { color: var(--mk-red); }
 .mka-rows li > .mka-msg { margin: 0; padding-top: 14px; }
 .mka-msg:empty { display: none; }
-.mka :is(button, a, input):focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; }
+label + .mka-msg, .mka-sizes .mka-msg { margin: 0 0 8px; }   /* under the name of the box it is about */
+.mka :is(button, a, input, textarea):focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; }
 /* The field someone is typing in: its own edge turns dark and 2px, as Google does it, with no ring around it. The padding gives up that 1px, so nothing moves.
    (The see-through outline only shows in Windows high contrast.) */
-.mka input:not([type="checkbox"]):focus, .mka select:focus { border: 2px solid var(--mk-ink); border-radius: 14px; outline: 2px solid transparent; }
+.mka input:not([type="checkbox"]):focus, .mka :is(select, textarea):focus { border: 2px solid var(--mk-ink); border-radius: 14px; outline: 2px solid transparent; }
 .mka input:not([type="checkbox"]):focus { padding: 0 15px; }
+.mka textarea:focus { padding: 12px 15px; }
 .mka select:focus { padding: 0 39px 0 15px; background-position: right 15px center; }
-.mka input[aria-invalid="true"]:focus { border-color: var(--mk-red); }
+.mka :is(input, textarea)[aria-invalid="true"]:focus { border-color: var(--mk-red); }

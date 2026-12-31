@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/account.css?v=fa95c073">
+<link rel="stylesheet" href="../assets/css/account.css?v=d19ec262">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -618,15 +618,15 @@ html{font-size:10pt}
   window.MK_RESET = code(/^resetPassword$/);
   window.MK_CONFIRM = code(/^verify(AndChange)?Email$/);
   window.MK_UNDO = code(/^recoverEmail$/);
-  if (link.has('oobCode')) history.replaceState(null, '', location.pathname);
+  if (link.has('oobCode')) history.replaceState(null, '', location.pathname + (/#uniform$/.test(link.get('continueUrl')) ? '#uniform' : ''));   // #uniform: see uniform/index.html
 }
 window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDomain: 'mkchess.co.uk', projectId: 'mkchess-co-uk', appId: '1:147215639681:web:f3782579ebcd05aaee1980' };
 /* Says whether the person signed in has a paid membership: tools/members.gs, a small script in Galen's Google account. */
 window.MK_MEMBERS = 'https://script.google.com/macros/s/AKfycbzt7ixSl-1IA9XvnRDt2pP4B7WkaVbb98yaEETpdEgeUKDe2yeLcMD7UrBlrQ6yCCHAcQ/exec';
 </script>
 <script src="../assets/js/sessions.js?v=20261226a" defer></script>
-<link rel="modulepreload" href="../assets/js/account-firebase.js?v=cf9f09de">
-<script type="module" src="../assets/js/account.js?v=ecec8653"></script>
+<link rel="modulepreload" href="../assets/js/account-firebase.js?v=40f8609b">
+<script type="module" src="../assets/js/account.js?v=ee167492"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -749,6 +749,7 @@ var o=indexedDB.open(D+'Db');o.onerror=ok;o.onsuccess=function(){try{var q=o.res
 </section>
 <script>/* The form starts hidden and only this shows it, so nobody signed in, or on the way back from Google, ever sees it flash by */
 (function () { var away, known = window.MK_RESET;
+if (location.hash === '#uniform') document.querySelector('#mka-in .mka-lede').textContent = 'Then add your T-shirt size and address.';
 try { away = sessionStorage.getItem('mka-away'); known = known || away || localStorage.getItem('mk-who') || localStorage.getItem('mk-me'); } catch (e) {}
 if (!known) document.getElementById('mka-in').hidden = false; else if (away) document.getElementById('mka-wait').hidden = false; })();</script>
 
@@ -799,6 +800,7 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <li><a class="mka-row" id="mka-membership" href="../#membership"><span>Membership</span><b id="mka-v-plan"></b></a></li>
 <li id="mka-help" hidden><button type="button" class="mka-row" id="mka-help-open" aria-expanded="false"><span>Volunteering</span><b id="mka-v-help"></b></button>
 <ul class="mka-dates" id="mka-help-list" hidden></ul></li>
+<li id="mka-uniform-row" hidden><button type="button" class="mka-row" id="mka-uniform-open"><span>Uniform</span><b id="mka-v-uniform"></b></button></li>
 </ul>
 <h2>Notifications</h2>
 <ul class="mka-rows" id="mka-notify">
@@ -809,6 +811,7 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <h2>Owner</h2>
 <ul class="mka-rows">
 <li><button type="button" class="mka-row" id="mka-all-open"><span>Accounts</span><b id="mka-v-all"></b></button></li>
+<li><button type="button" class="mka-row" id="mka-send-open"><span>Uniforms to send</span><b id="mka-v-send"></b></button></li>
 </ul>
 </div>
 <div id="mka-staff" hidden>
@@ -828,6 +831,38 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <button type="submit" class="mka-btn mka-danger">Delete account</button></form></li>
 </ul>
 <p class="mka-foot" id="mka-as"></p>
+</section>
+
+<section id="mka-uniform" class="mka-narrow" hidden>
+<button type="button" class="mka-back" id="mka-uniform-back"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>Account</button>
+<h1 tabindex="-1">Your uniform</h1>
+<p class="mka-lede" id="mka-uniform-note" hidden></p>
+<button type="button" class="mka-link mka-left" id="mka-uniform-resend" hidden>Resend</button>
+<button type="button" class="mka-link mka-left" id="mka-uniform-again" hidden>Ask for another</button>
+<form id="mka-uniform-form" class="mka-top" novalidate hidden>
+<fieldset class="mka-sizes" id="mka-u-size" role="radiogroup"><legend>T-shirt size</legend>
+<div><label><input type="radio" name="size" value="XS"><span>XS</span></label><label><input type="radio" name="size" value="S"><span>S</span></label><label><input type="radio" name="size" value="M"><span>M</span></label><label><input type="radio" name="size" value="L"><span>L</span></label><label><input type="radio" name="size" value="XL"><span>XL</span></label><label><input type="radio" name="size" value="2XL"><span>2XL</span></label><label><input type="radio" name="size" value="3XL"><span>3XL</span></label></div></fieldset>
+<label for="mka-u-name">Name</label><input id="mka-u-name" type="text" maxlength="80" autocomplete="name">
+<label for="mka-u-address">Home address</label><textarea id="mka-u-address" rows="2" maxlength="200" autocomplete="street-address"></textarea>
+<label for="mka-u-town">Town or city</label><input id="mka-u-town" type="text" maxlength="60" autocomplete="address-level2">
+<label for="mka-u-postcode">Postcode</label><input id="mka-u-postcode" type="text" maxlength="10" autocomplete="postal-code" autocapitalize="characters" autocorrect="off" spellcheck="false">
+<button type="submit" class="mka-btn mka-primary">Save</button>
+<button type="button" class="mka-link" id="mka-uniform-remove" hidden>Remove</button>
+</form>
+</section>
+
+<section id="mka-send" class="mka-narrow" hidden>
+<button type="button" class="mka-back" id="mka-send-back"><svg viewBox="0 0 10 16" aria-hidden="true"><path d="M8 2 2 8l6 6"/></svg>Account</button>
+<h1 tabindex="-1">Uniforms to send</h1>
+<p class="mka-lede" id="mka-send-sizes" hidden></p>
+<button type="button" class="mka-btn mka-primary" id="mka-send-copy" hidden></button>
+<ul class="mka-door" id="mka-send-list"></ul>
+<div id="mka-send-done" hidden>
+<h2>Sent</h2>
+<ul class="mka-door" id="mka-send-sent"></ul>
+</div>
+<button type="button" class="mka-link" id="mka-send-share">Share the form</button>
+<button type="button" class="mka-link" id="mka-send-edit" hidden>Remove someone</button>
 </section>
 
 <section id="mka-door" class="mka-narrow" hidden>

@@ -15,6 +15,8 @@ export const backend = {
   async contact() { return people.get(now).contact || null; }, async saveContact(c) { people.get(now).contact = c; }, async dropContact() { delete people.get(now).contact; },
   async role() { return null; }, async howMany() { return 0; }, async accounts() { return []; }, async contacts() { return []; }, async plan() { return null; },
   async reminded() { return people.get(now).remind || {}; }, async remind(which, yes) { people.get(now).remind = { ...people.get(now).remind, [which]: yes }; }, async reminders() { return []; },
+  async uniform() { return people.get(now).uniform || null; }, async knownAs() { return ''; }, async saveUniform(k) { people.get(now).uniform = k; }, async dropUniform() { delete people.get(now).uniform; },
+  async toSend() { return 0; }, async uniforms() { return []; }, async sentUniform() {}, async dropUniformOf() {},
   async volunteer() { return null; }, async volunteers() { return []; }, async addVolunteer() {}, async helped() {}, async dropVolunteer() {},
   async returned() { return null; }, async removeNow() {},
   async signOut() { now = null; tell(null); },

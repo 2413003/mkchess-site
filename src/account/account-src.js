@@ -9,9 +9,11 @@
     Only they and session staff can read it.
     For the owner's list of accounts (accounts/<their id>, written by firebase.js as they sign in): their email address, whether it is
     confirmed, the name Google gave us, and when they joined. Only they and the owner can read it.
+    If a volunteer or member of staff asks for a uniform (uniform/<their id>): their T-shirt size, name, email and home address. Only they
+    and the owner can read it, and the home address is deleted when he marks the uniform as sent.
     On the visitor's own device, so that every page can suit them, and draw them signed in, without
     loading any of this: mk-who (see sessions.js) and mk-me (these details, their email, whether it still needs confirming, and yes or no to:
-    emergency contact added, session emails on, cancellation emails on, member, session staff, and how many sessions they helped at; for the owner, that he is, and how many accounts there are). Both are cleared when they sign out.
+    emergency contact added, session emails on, cancellation emails on, member, session staff; how many sessions they helped at, and their T-shirt size or that it was sent (never their home address); for the owner, that he is, how many accounts there are, and how many uniforms to send). Both are cleared when they sign out.
 
   `backend` is firebase.js on the site (through later.js, so that the page never waits for it), and demo.js in the preview, which keeps everything in the page.
   Rebuild after a change:  cd src/account && npm install && npm run build
@@ -41,7 +43,7 @@ const store = {
     if (window.mkPaint) window.mkPaint();   // the header
   },
 };
-// Why they left for Google ('in' or 'delete'), kept while this tab is away.
+// Why they left for Google ('in', 'uniform' or 'delete'), kept while this tab is away.
 const away = {
   get() { try { return sessionStorage.getItem('mka-away') || ''; } catch (e) { return ''; } },
   set(w) { try { if (w) sessionStorage.setItem('mka-away', w); else sessionStorage.removeItem('mka-away'); } catch (e) { /* private browsing */ } },
@@ -59,8 +61,10 @@ function say(text, error, above) {
   if (text && above && m.nextElementSibling !== above) above.before(m);
   m.textContent = text || ''; m.classList.toggle('is-error', !!error);
 }
+let at = '';   // the screen that is up
 function show(name, focus) {
-  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team', 'mail', 'all']) if ($(n)) $(n).hidden = n !== name;
+  at = name;
+  for (const n of ['in', 'wait', 'new', 'who', 'you', 'door', 'team', 'mail', 'all', 'send', 'uniform']) if ($(n)) $(n).hidden = n !== name;
   say('');
   if (focus) { window.scrollTo(0, 0); const h = $(name).querySelector('h1'); h.focus({ preventScroll: true }); }
 }
@@ -85,7 +89,7 @@ async function run(button, job) {
 // Google refuses to sign people in inside the Instagram and Facebook apps' own browsers.
 if (/FBAN|FBAV|Instagram/i.test(navigator.userAgent)) { $('google').hidden = true; $('or').hidden = true; }
 { const logo = $('google').querySelector('img'); if (logo.complete && !logo.naturalWidth) logo.remove(); else logo.addEventListener('error', () => logo.remove()); }
-$('google').addEventListener('click', () => run($('google'), () => leave('in', () => backend.google())));
+$('google').addEventListener('click', () => run($('google'), () => leave(linked() ? 'uniform' : 'in', () => backend.google())));
 addEventListener('pageshow', (e) => { if (e.persisted && away.get()) location.reload(); });   // the Back button, from Google
 
 const email = $('email'), password = $('password');
@@ -130,7 +134,7 @@ $('confirm').addEventListener('click', async () => {
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden || !user || !user.confirm) return;
   const u = user;
-  if (await backend.confirmed().catch(() => false) && user === u) { say(''); u.confirm = false; store.keep({ confirm: undefined }); if (me) draw(); extras(); }
+  if (await backend.confirmed().catch(() => false) && user === u) { say(''); u.confirm = false; store.keep({ confirm: undefined }); if (me) draw(); extras(); if (at === 'uniform') openKit(); }
 });
 
 // ---------- who's coming ----------
@@ -178,11 +182,12 @@ function draw() {
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
   for (const name of Object.values(SWITCHES)) $(name).checked = !!more[name];
   $('staff').hidden = !more.staff;
-  $('owner').hidden = !more.owner; $('v-all').textContent = more.accounts || '';
+  $('owner').hidden = !more.owner; $('v-all').textContent = more.accounts || ''; $('v-send').textContent = more.toSend || '';
   // Paying members see their plan, and the row opens it in Stripe. Everyone else sees the plans.
   $('v-plan').textContent = more.plan || (more.helped !== undefined ? 'Volunteer' : '');
   $('help').hidden = more.helped === undefined;
   $('v-help').textContent = more.helped ? sessionsText(more.helped) : 'None yet';
+  $('uniform-row').hidden = !(more.staff || more.helped !== undefined || more.uniform); $('v-uniform').textContent = more.uniform || 'Add';
   $('membership').href = more.plan ? STRIPE + '?prefilled_email=' + encodeURIComponent(user.email) : '../#membership';
   $('as').textContent = user && user.email ? 'Signed in as ' + user.email : '';
 }
@@ -244,6 +249,54 @@ $('contact-remove').addEventListener('click', async () => {
   if (await run($('contact-remove'), async () => { await backend.dropContact(); store.keep({ contact: undefined }); })) { fold($('contact-open'), contactForm, false); draw(); $('contact-open').focus(); }
 });
 
+// ---------- uniform ----------
+// For volunteers and staff: a T-shirt size, and the home address to send it to. Those on the volunteer or staff list have a row for it. Anyone
+// else comes by the link Galen gives them, mkchess.co.uk/uniform (uniform/index.html), which opens this page at #uniform: they sign in,
+// and go straight to it. Their email has to be confirmed first, because anyone can type someone else's.
+const kitForm = $('uniform-form'), kitSizes = kitForm.elements.size, kitField = { name: $('u-name'), address: $('u-address'), town: $('u-town'), postcode: $('u-postcode') };
+let kit = null, called = '';   // what they have saved; the name we know them by
+function linked() { return location.hash === '#uniform'; }
+const tidyPostcode = (s) => { const m = /^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/.exec(s.toUpperCase().replace(/[^A-Z\d]/g, '')); return m ? m[1] + ' ' + m[2] : ''; };
+function drawKit(again) {
+  const k = kit || {}, sent = k.sent && !k.postcode && !again;
+  $('uniform-note').textContent = user.confirm ? 'First, open the link we sent to ' + user.email + '.' : sent ? 'We sent your ' + k.size + ' T-shirt on ' + shortDay(k.sent) + '.' : '';
+  $('uniform-note').hidden = kitForm.hidden = false; $(user.confirm || sent ? 'uniform-form' : 'uniform-note').hidden = true;
+  $('uniform-resend').hidden = !user.confirm; $('uniform-again').hidden = user.confirm || !sent;
+  kitForm.reset(); if (k.size) kitSizes.value = k.size;
+  kitField.name.value = (k.name || called).slice(0, 80); kitField.address.value = k.address || ''; kitField.town.value = k.town || (me && me.city) || HOME; kitField.postcode.value = k.postcode || '';
+  $('uniform-remove').hidden = !k.postcode;
+}
+async function getKit() { kit = await backend.uniform(); if (!kit) called = await backend.knownAs(); }
+async function openKit() {   // for those who come by the link
+  try { await getKit(); drawKit(); } catch (e) { say('Couldn’t load your details. Check your connection and reload.', true, $('uniform-note')); }
+}
+$('uniform-open').addEventListener('click', () => run($('uniform-open'), async () => { await getKit(); drawKit(); history.pushState('uniform', ''); show('uniform', true); }));
+$('uniform-back').addEventListener('click', () => { if (linked()) { history.replaceState(null, '', location.pathname); leaveKit(true); } else history.back(); });
+function leaveKit(top) {
+  if (!me) return show('who', true);
+  draw(); top = top || $('uniform-row').hidden; show('you', top);
+  if (!top) { $('uniform-open').focus({ preventScroll: true }); $('uniform-open').scrollIntoView({ block: 'center' }); }   // back where they were
+}
+$('uniform-resend').addEventListener('click', async () => { if (await run($('uniform-resend'), () => backend.sendConfirm())) say('Sent. It could be in your junk folder.', false, $('uniform-resend')); });
+$('uniform-again').addEventListener('click', () => { drawKit(true); kitForm.querySelector(':checked').focus(); });
+const allWell = () => { for (const i of kitForm.querySelectorAll('[aria-invalid]')) i.removeAttribute('aria-invalid'); say(''); };
+kitForm.addEventListener('input', allWell);
+kitForm.addEventListener('submit', async (e) => {
+  e.preventDefault(); allWell();
+  const button = kitForm.querySelector('[type=submit]'), k = { size: kitSizes.value, town: tidy(kitField.town.value), postcode: tidyPostcode(kitField.postcode.value), name: tidy(kitField.name.value) };
+  k.address = kitField.address.value.split('\n').map(tidy).filter(Boolean).join('\n');
+  const bad = (box, text, above = box) => { box.setAttribute('aria-invalid', 'true'); (above === box ? box : kitSizes[0]).focus(); say(text, true, above); };
+  if (!k.size) return bad($('u-size'), 'Choose a size.', $('u-size').lastElementChild);
+  if (!k.name) return bad(kitField.name, 'Add your name.');
+  if (!k.address) return bad(kitField.address, 'Add your home address.');
+  if (!k.town || (isHome(k.town) && k.postcode && !k.postcode.startsWith('MK'))) return bad(kitField.town, 'Check your town or city.');   // it starts as Milton Keynes
+  if (!k.postcode) return bad(kitField.postcode, 'Check your postcode.');
+  if (await run(button, async () => { await backend.saveUniform(k); kit = { ...kit, ...k }; store.keep({ uniform: k.size }); })) { drawKit(); say('Saved. We’ll send it to you.', false, button); }
+});
+$('uniform-remove').addEventListener('click', async () => {
+  if (await run($('uniform-remove'), async () => { await backend.dropUniform(); called = kit.name; kit = null; store.keep({ uniform: undefined }); })) { drawKit(); say('Removed.', false, kitForm.querySelector('[type=submit]')); }
+});
+
 // ---------- for session staff: everyone's emergency contacts ----------
 // The database only gives this list to the people in its "staff" folder (firebase/firestore.rules), whatever a page asks for.
 let door = [];
@@ -261,9 +314,13 @@ $('staff-open').addEventListener('click', () => run($('staff-open'), async () =>
   $('door-find').value = ''; $('door-find').hidden = door.length < 8; drawDoor();
   history.pushState('door', ''); show('door', true);
 }));
-for (const b of [$('door-back'), $('team-back'), $('mail-back'), $('all-back')]) b.addEventListener('click', () => history.back());
-addEventListener('popstate', () => { if ($('door').hidden && $('team').hidden && $('mail').hidden && $('all').hidden) return; forget(); show('you', true); });
-function forget() { door = []; team = []; wanted = []; everyone = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off', 'all-list']) $(n).replaceChildren(); }
+const LISTS = ['door', 'team', 'mail', 'all', 'send'];
+for (const n of LISTS) $(n + '-back').addEventListener('click', () => history.back());
+addEventListener('popstate', (e) => {
+  if (e.state === at || (at === 'uniform' && linked())) return;   // they closed the search box, which is a step of its own: nothing else has changed
+  if (at === 'uniform') leaveKit(); else if (LISTS.includes(at)) { forget(); show('you', true); }
+});
+function forget() { door = []; team = []; wanted = []; everyone = []; kits = []; for (const n of ['door-list', 'team-list', 'mail-on', 'mail-off', 'all-list', 'send-list', 'send-sent']) $(n).replaceChildren(); }
 
 // ---------- for session staff: who wants which emails ----------
 let wanted = [];   // the addresses of those who do
@@ -304,6 +361,47 @@ $('all-open').addEventListener('click', () => run($('all-open'), async () => {
   $('all-find').value = ''; $('all-find').hidden = everyone.length < 8; drawAll();
   history.pushState('all', ''); show('all', true);
 }));
+
+// ---------- for the owner: uniforms to send ----------
+// Each has a button to mark it as sent, which deletes the home address for good, and, if the person isn't on the volunteer or staff list, one
+// that adds them: parents know our DBS-checked volunteers by their uniform, so he should know who each one is for.
+let kits = [], dropping = false;
+const SIZES = [...kitSizes].map((i) => i.value);
+const post = (k) => [k.address, k.town, k.postcode].join('\n');
+function drawSend() {
+  const wait = kits.filter((k) => k.postcode), sent = kits.filter((k) => !k.postcode).sort((a, b) => b.sent - a.sent), n = wait.length;
+  const button = (k, text, look, job) => { const b = el('button', look, text); b.type = 'button'; b.setAttribute('aria-label', text + ': ' + k.name); b.addEventListener('click', () => job(b)); return b; };
+  const change = async (b, job) => { if (await run(b, job)) { drawSend(); $('send').querySelector('h1').focus({ preventScroll: true }); } };
+  const remove = (k) => button(k, 'Remove', 'mka-remove', (b) => { if (confirm('Remove ' + k.name + '?')) change(b, async () => { await backend.dropUniformOf(k.id); kits = kits.filter((x) => x !== k); }); });
+  store.keep({ toSend: n || undefined }); $('v-send').textContent = n || '';
+  $('send').querySelector('h1').textContent = (n || 'No') + (n === 1 ? ' uniform' : ' uniforms') + ' to send';
+  $('send-sizes').textContent = SIZES.map((s) => [wait.filter((k) => k.size === s).length, s]).filter(([many]) => many).map((x) => x.join(' × ')).join(', '); $('send-sizes').hidden = !n;
+  $('send-copy').hidden = !n; $('send-copy').textContent = n === 1 ? 'Copy address' : 'Copy ' + n + ' addresses';
+  $('send-list').replaceChildren(...wait.map((k) => {
+    const li = el('li'), top = el('div', 'mka-line'), mail = el('p'), a = el('a', '', k.email), acts = el('div', 'mka-acts'); a.href = 'mailto:' + k.email; mail.append(a);
+    top.append(el('h2', '', k.name), el('b', '', k.size)); li.append(top, el('p', 'mka-post', post(k)), mail);
+    if (k.sent) li.append(el('p', '', 'Had one on ' + shortDay(k.sent)));
+    if (dropping) acts.append(remove(k));
+    else {
+      acts.append(button(k, 'Mark as sent', 'mka-act', (b) => { if (confirm('Sent ' + k.name + '’s uniform? Their address is then deleted.')) change(b, async () => { await backend.sentUniform(k.id); k.sent = new Date(); k.postcode = ''; }); }));
+      if (!k.known) acts.append(button(k, 'Add to Volunteers', 'mka-act', async (b) => { if (await run(b, () => backend.addVolunteer(k.email.toLowerCase(), k.name))) { k.known = b.disabled = true; b.textContent = 'Added'; b.removeAttribute('aria-label'); } }));
+    }
+    li.append(acts); return li;
+  }));
+  $('send-done').hidden = !sent.length;
+  $('send-sent').replaceChildren(...sent.map((k) => { const li = el('li'), top = el('div', 'mka-line'); top.append(el('h2', '', k.name), el('time', '', k.size + ' · ' + shortDay(k.sent))); li.append(top); if (dropping) li.append(remove(k)); return li; }));
+  $('send-share').className = n ? 'mka-link' : 'mka-btn mka-primary mka-top';
+  $('send-edit').hidden = !kits.length; $('send-edit').textContent = dropping ? 'Done' : 'Remove someone';
+}
+$('send-open').addEventListener('click', () => run($('send-open'), async () => { kits = await backend.uniforms(); dropping = false; drawSend(); history.pushState('send', ''); show('send', true); }));
+$('send-edit').addEventListener('click', () => { dropping = !dropping; drawSend(); });
+$('send-copy').addEventListener('click', () => run($('send-copy'), async () => { await navigator.clipboard.writeText(kits.filter((k) => k.postcode).map((k) => [k.name, post(k), 'Size ' + k.size].join('\n')).join('\n\n')); $('send-copy').textContent = 'Copied'; }));
+$('send-share').addEventListener('click', async () => {   // the phone's share sheet or, where there is none, a copy of the link
+  const url = location.origin + '/uniform', words = (t) => { $('send-share').textContent = t; };
+  try { if (navigator.share) return await navigator.share({ url }); } catch (e) { if (e.name === 'AbortError') return; }   // they closed it
+  try { await navigator.clipboard.writeText(url); words('Link copied'); } catch (e) { words(url); }
+  setTimeout(words, 3000, 'Share the form');
+});
 
 // ---------- volunteering ----------
 // A session is kept as '2027-01-06|bletchley' (its date, and its name in sessions.js).
@@ -376,13 +474,15 @@ const seen = store.me(), last = store.who();
 let checked = false, note = null;   // note: something to say once the right screen is up
 const came = away.get();
 away.set('');
+if (came === 'uniform' && !linked()) history.replaceState(null, '', '#uniform');
 if (link) show('new');
 else if (came) { if (came === 'delete') $('wait').querySelector('h1').textContent = 'Deleting your account…'; show('wait'); }
 else if (last) {
   me = { who: last, city: seen.city || HOME, ...(seen.school ? { school: seen.school } : {}) };
   if (seen.email) user = { email: seen.email, password: seen.password, confirm: seen.confirm };
-  show('you'); draw();
+  if (!linked()) show('you'); draw();
 } else if (!seen.email) show('in');
+if (!link && !came && linked() && (last || seen.email)) show('uniform');   // its heading, until what they saved has arrived
 // These can arrive after the page is up. One that is no longer true goes.
 function extras() {
   const u = user, add = (k, job) => job.then((v) => { if (user && user.email === u.email) { store.keep({ [k]: v || undefined }); if (me) draw(); } }, () => {});
@@ -391,6 +491,8 @@ function extras() {
   for (const [which, name] of Object.entries(SWITCHES)) add(name, chosen.then((v) => (pressed[which] ? store.me()[name] : v[which])));
   const role = backend.role();
   add('staff', role.then(Boolean)); add('owner', role.then((r) => r === 'owner')); add('accounts', role.then((r) => (r === 'owner' ? backend.howMany() : 0)));
+  add('toSend', role.then((r) => (r === 'owner' ? backend.toSend() : 0)));
+  add('uniform', backend.uniform().then((k) => k && (k.postcode ? k.size : 'Sent')));
   add('plan', backend.plan());
   backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
 }
@@ -398,13 +500,14 @@ async function onUser(u, why) {
   user = u;
   if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); helped = []; pressed = {}; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); kitForm.reset(); kit = null; called = ''; helped = []; pressed = {}; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, confirm: u.confirm || undefined, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
-  catch (e) { if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
+  catch (e) { if (linked()) { show('uniform'); openKit(); return; } if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
   extras();
-  if (!me) { store.keep({ who: '', city: '', school: '' }); show('who', true); return; }
-  remember();
+  if (!me) { store.keep({ who: '', city: '', school: '' }); if (!linked()) { show('who', true); return; } }
+  else remember();
+  if (linked()) { if (me) draw(); if (at !== 'uniform') show('uniform', true); await openKit(); if (note) { say(...note, $('uniform-note')); note = null; } return; }
   if ($('who').hidden || !last) show('you');
   draw();
   if (note) { say(...note, $('list')); note = null; }
@@ -414,7 +517,7 @@ async function onUser(u, why) {
     const slow = setTimeout(() => { show('in'); say('Something went wrong. Try again.', true, $('google')); }, 20000);
     try {
       const back = await backend.returned();
-      if (back && came === 'in') track(back.isNew ? 'sign_up' : 'login', 'Google');
+      if (back && came !== 'delete') track(back.isNew ? 'sign_up' : 'login', 'Google');
       if (back && back.confirmed && came === 'delete') { await backend.removeNow(); note = ['Your account is deleted.', false]; }
     } catch (e) { if (e.code !== codes.closed) note = [MESSAGES[e.code] || 'Something went wrong. Try again.', true]; }
     clearTimeout(slow);
