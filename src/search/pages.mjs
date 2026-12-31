@@ -83,7 +83,7 @@ export const PAGES = [
     words: 'who us organisation organization charity nonprofit non-profit company mission values' },
   { url: '#history', title: 'Our story', line: 'Started at the University of Buckingham in 2024', icon: 'info',
     words: 'history story founder founded founders started runs run galen butler owner university buckingham society' },
-  { url: 'mailto:2413003@buckingham.ac.uk', title: 'Contact', line: '2413003@buckingham.ac.uk', icon: 'mail',
+  { url: 'mailto:contact@mkchess.co.uk', title: 'Contact', line: 'contact@mkchess.co.uk', icon: 'mail',
     words: 'email mail phone telephone number call ring text whatsapp message question questions ask enquire enquiry feedback complaint complain help support lost property refund partner sponsor' },
   { url: 'privacy/', title: 'Privacy', line: 'How MK Chess uses your information', icon: 'lock',
     words: 'policy cookies cookie data gdpr personal information analytics rights terms' },
