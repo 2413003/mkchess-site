@@ -87,7 +87,7 @@ for (const p of PAGES) {
   for (const n of p.line?.match(/£?\d+\.\d+/g) || []) if (!on.replace(/£ /g, '£').includes(n)) problems.push(`${p.url}: the page doesn't mention ${n}`);
   if (p.session && !fs.existsSync(path.join(ROOT, 'assets/images/search', p.url.replace(/\/$/, '') + '.webp'))) problems.push('no picture: assets/images/search/' + p.url.replace(/\/$/, '') + '.webp');
   if (p.icon && !ICONS[p.icon] && !home.includes(`<symbol id="${p.icon.startsWith('icon-') ? p.icon : 'icon-mk-' + p.icon}"`)) problems.push('no icon called ' + p.icon);
-  const f = [...(p.read ? facts(p.url) : []), ...said.map((x) => (Array.isArray(x) ? [x[1], x[0], x[2]].filter((y, i, a) => y || a.slice(i).some(Boolean)) : [x]))];
+  const f = [...(p.read ? facts(p.url) : []), ...said.map((x) => (Array.isArray(x) ? [x[1], x[0], x[2], x[3]].filter((y, i, a) => y || a.slice(i).some(Boolean)) : [x]))];
   const o = { u: p.url, t: p.title || `${s.title} · ${s.place.replace(/ Tavern$/, '')}`, k: p.words.replace(/\s+/g, ' ').trim() };
   if (s) o.s = p.session; else { o.l = p.line; o.i = p.icon; }
   if (f.length) o.f = f;

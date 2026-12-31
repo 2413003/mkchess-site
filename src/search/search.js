@@ -35,9 +35,9 @@
     var s = p.s && MKC && MKC.SESSIONS[p.s];
     return {
       p: p, s: s, i: i, title: p.t, T: learn(words(p.t), 3), K: learn(words(p.k), 2),
-      facts: (p.f || []).map(function (f) {   // [answer, question, other words for it]
+      facts: (p.f || []).map(function (f) {   // [answer, question, other words for it, 1 if it is the rule for every session]
         var A = words(f[0]), Q = words(f[1]).concat(words(f[2]));
-        return { a: f[1] && f[0].length < 9 ? f[1] + ' ' + f[0] : f[0], A: learn(A.concat(alike(A)), 1), Q: learn(Q.concat(alike(Q)), 1) };
+        return { a: f[1] && /^(yes|no)\b.{0,14}$/i.test(f[0]) ? f[1] + ' ' + f[0] : f[0], A: learn(A.concat(alike(A)), 1), Q: learn(Q.concat(alike(Q)), 1), up: f[3] ? 1.1 : 1 };
       })
     };
   });
@@ -117,7 +117,7 @@
     e.facts.forEach(function (f) {
       var s = 0;
       ws.forEach(function (t, k) {
-        var last = k === n - 1, x = Math.max(3 * best(t, f.A, last), 4 * best(t, f.Q, last));
+        var last = k === n - 1, x = f.up * Math.max(3 * best(t, f.A, last), 4 * best(t, f.Q, last));
         if (own[k]) s += x / 50; else { s += x; any[k] = Math.max(any[k], x); }
       });
       if (s > topS + 0.001) { topS = s; top = f; }

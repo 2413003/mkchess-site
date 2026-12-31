@@ -12,7 +12,8 @@
     words    other words people might type for it. Capitals don't matter. Near misses in spelling are caught without help.
     says     facts from that page that can be shown as the answer to a search: 'answer', ['question', 'answer'], or
              ['question', 'answer', 'other words for it']. An answer must be the page's own words: the tool checks, so search
-             can never say what the site doesn't. (An answer as short as "Yes" is shown with its question.)
+             can never say what the site doesn't. (One as short as "Yes" or "No, only players" is shown with its question.)
+             A 1 after those puts it above a session's own answer to the same question, as it is the rule for them all.
     faq      the page's questions live in another repo and show in a frame on it: check "says" there as well.
     read     take the facts from the page itself (session pages, Schools and the job pages).
 
@@ -70,8 +71,8 @@ export const PAGES = [
   // About
   { url: '#safety', title: 'Safety', line: 'Safeguarding, DBS checks and photography', icon: 'safety',
     words: 'safe safeguarding safeguard protection policy policies dbs checked secure welfare concern report',
-    // The page also says all under-16s must be accompanied. That is only true at Bletchley, so it is left out here.
-    says: [['Venues', 'All modern, clean, with staff on-hand, toilets, food, water and first-aid.', 'first aid medical injury'], ['Volunteers', 'All are DBS-Checked.'],
+    says: [['Can I drop off under-16s?', 'Under 16s can be dropped off at all-ages sessions, except Bletchley.', KIDS + ' parent stay', 1],
+      ['Venues', 'All modern, clean, with staff on-hand, toilets, food, water and first-aid.', 'first aid medical injury'], ['Volunteers', 'All are DBS-Checked.'],
       'Always ask for consent when taking photography.', 'Everyone is accounted for with emergency contact info.',
       'We always aim to pair adults with adults and juniors with juniors.'] },
   { url: '#for-all', title: 'For all', line: 'Ages, abilities, neurodiversity and wheelchairs', icon: 'people',
@@ -107,4 +108,4 @@ export const SAME = {
 };
 
 /* Words that say nothing about what is wanted: every page here is about chess in Milton Keynes. Ignored unless there is nothing else. */
-export const PLAIN = 'chess mk milton keynes club clubs session sessions event events the a an is are am was do does did i im id we you your my our me us to of in at on for and or can could would should will may might what whats how when where wheres who why which there theres it its be been have has had with any some please much long near nearby get got go going want need like from which this that these those if by just really very one ones';
+export const PLAIN = 'chess mk milton keynes club clubs session sessions event events the a an is are am was do does did i im id we you your my our me us to of in at on for and or can could would should will may might what whats how when where wheres who why which there theres it its be been have has had with any some please much long near nearby get got go going want need must allowed able ok okay like from which this that these those if by just really very one ones';
