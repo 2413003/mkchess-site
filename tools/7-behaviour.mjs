@@ -20,7 +20,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 {
   const p = await page(CAND); await p.route(/klaviyo|googletagmanager/, (r) => r.abort());
   await p.goto(CAND, { waitUntil: 'load' }); await sleep(1500);
-  const local = p._reqs.filter((u) => u.startsWith(CAND));
+  const local = p._reqs.filter((u) => u.startsWith(CAND) && !/search\.js|images\/search\//.test(u));   // search comes once the page is in
   ok('home: no JS errors', p._errors.length === 0, p._errors.join(' | '));
   ok('home: no video downloaded', !local.some((u) => /\.mp4/.test(u)));
   ok('home: no Google Fonts request from the page', !p._reqs.some((u) => /fonts\.googleapis\.com|fonts\.gstatic\.com/.test(u)));

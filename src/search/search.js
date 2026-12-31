@@ -2,7 +2,7 @@
   MK Chess search: finds pages and answers as people type, and fills the results page (search/).
 
   This is the source. The site loads assets/js/search.js, written from it by  node tools/make-search.mjs  (see there), and
-  only once someone goes to search, so no page is slower for having it. The box itself, and opening and closing it, are in
+  only once the page is in, so no page is slower for having it. The box itself, and opening and closing it, are in
   every page's header: "Search" in the script at the top of <body>, which leaves what this file needs in window.mkFind.
 */
 (function () {
@@ -192,20 +192,27 @@
   // What people look for and we don't have is worth knowing, once they have stopped typing
   function missed(q) { clearTimeout(quiet); if (q) quiet = setTimeout(function () { log('search_no_results', q); }, 1500); }
 
-  function show() {                // the suggestions under the box
-    var q = box.value.trim(), r = find(q), out = r.rows.slice(0, MOST), none = !out.length;
+  // The suggestions under the box. Only what is different from what is already there is touched: any change to a page makes a
+  // phone work out its styles again, which would hold up the box as it opens, or the next letter.
+  function show() {
+    var q = box.value.trim(), r = find(q), out = r.rows.slice(0, MOST), none = !out.length, hot = (r.hot || []).join(' '), kids;
     ALL.forEach(function (e) { e.next = null; });
     choose(-1);
     if (none) out = contact();
     rows = out.map(function (x, i) {
-      var n = made[x.e.i] || (made[x.e.i] = make(x.e));
-      n.setAttribute('role', 'presentation'); n.a.id = 'mk-f' + i; n.a.tabIndex = -1; n.a.setAttribute('role', 'option'); n.a.setAttribute('aria-selected', 'false');
-      marked(n.t, x.e.title, r.hot); n.l.textContent = x.line;
+      var n = made[x.e.i];
+      if (!n) { n = made[x.e.i] = make(x.e); n.setAttribute('role', 'presentation'); n.a.tabIndex = -1; n.a.setAttribute('role', 'option'); n.a.setAttribute('aria-selected', 'false'); }
+      if (n.a.id !== 'mk-f' + i) n.a.id = 'mk-f' + i;
+      if (n.hot !== hot) { n.hot = hot; marked(n.t, x.e.title, r.hot); }
+      if (n.l.textContent !== x.line) n.l.textContent = x.line;
       return n;
     });
-    list.textContent = '';
-    if (none) { var n = list.appendChild(el('p', 'mk-f-n', 'No results for \u201c' + q + '\u201d')); n.setAttribute('role', 'option'); n.setAttribute('aria-disabled', 'true'); n.setAttribute('aria-selected', 'false'); }
-    rows.forEach(function (n) { list.appendChild(n); });
+    kids = list.children;
+    if (none || kids.length !== rows.length || rows.some(function (n, i) { return kids[i] !== n; })) {
+      list.textContent = '';
+      if (none) { var n = list.appendChild(el('p', 'mk-f-n', 'No results for \u201c' + q + '\u201d')); n.setAttribute('role', 'option'); n.setAttribute('aria-disabled', 'true'); n.setAttribute('aria-selected', 'false'); }
+      rows.forEach(function (n) { list.appendChild(n); });
+    }
     said.textContent = none ? 'No results' : q ? rows.length + (rows.length === 1 ? ' result' : ' results') : '';
   }
   F.show = show;
@@ -235,7 +242,7 @@
   });
   // The list ends where a phone's or tablet's keyboard starts
   var vv = window.visualViewport;
-  function room() { list.style.maxHeight = vv && F.form.classList.contains('is-open') ? Math.max(120, Math.floor(vv.height + vv.offsetTop - list.getBoundingClientRect().top - (F.phone.matches ? 0 : 16))) + 'px' : ''; }
+  function room() { list.style.maxHeight = vv && F.form.classList.contains('is-up') ? Math.max(120, Math.floor(vv.height + vv.offsetTop - list.getBoundingClientRect().top - (F.phone.matches ? 0 : 16))) + 'px' : ''; }
   if (vv) { vv.addEventListener('resize', room); box.addEventListener('focus', room); }
 
   // ---------- the results page ----------
@@ -253,4 +260,5 @@
   })();
 
   show(); room();
+  if (F.phone.matches && F.form.classList.contains('is-up') && list.animate) list.animate({ opacity: [0, 1] }, 150);   // opened before this file had come: fade in, don't pop in
 })();

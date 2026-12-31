@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /*
-  Checks what search finds: things people really type, and what should come up first (or be in the list).
+  Checks what search finds: things people really type, and what should come up first (or be in the list). Then how it opens on a
+  phone: the box must start exactly where the magnifying glass is, end where it should, and leave nothing behind when it closes.
 
     CHROME_PATH=/usr/bin/google-chrome node tools/search-test.mjs            check them all
     CHROME_PATH=/usr/bin/google-chrome node tools/search-test.mjs "chess for kids"     show what one search finds
@@ -67,5 +68,22 @@ if (process.argv[2]) { const r = await ask(process.argv.slice(2).join(' ')); con
     if (why.length) { bad++; console.log(`✗ ${q || '(nothing typed)'}: ${why.join('; ')}\n    found${fixed ? ' (as "' + fixed + '")' : ''}: ${rows.map((r) => r.join(' | ')).join('\n           ') || 'nothing'}`); }
   }
   console.log(`${WANT.length - bad} of ${WANT.length} searches find the right thing.`);
+  let odd = 0; const say = (why) => { odd++; console.log('✗ on a phone: ' + why); };
+  for (const [path, w] of [['', 320], ['', 390], ['bletchley/', 390], ['account/', 600], ['search/?q=kids', 390]]) {
+    const k = await b.newContext({ viewport: { width: w, height: 800 }, isMobile: true, hasTouch: true }), g = await k.newPage();
+    await g.goto(s.url + path); await g.waitForFunction(() => window.mkFind && window.mkFind.show);
+    const [from, to, end] = await g.evaluate(async () => {
+      const f = document.getElementById('mk-find'), page = f.classList.contains('is-page'), mid = (e) => { const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2, r.width].map(Math.round).join(); };
+      const start = page ? f.querySelector('.mk-find-box') : document.querySelector('.mk-lens svg'), box = page ? start : f.querySelector('.mk-find-go svg'), a = mid(start);
+      if (page) f.q.focus(); else document.querySelector('.mk-lens').click();
+      const moving = document.getAnimations().filter((x) => x.effect.target.closest('#mk-find')); moving.forEach((x) => { x.pause(); x.currentTime = 0; }); const c = mid(box); moving.forEach((x) => x.finish());
+      return [a, c, document.activeElement === f.q && f.querySelectorAll('.mk-f').length > 0 && !f.classList.contains('is-off')];
+    });
+    if (from !== to) say(`${path || 'home'} at ${w}px: the box starts at ${to}, not ${from}`); if (!end) say(`${path || 'home'} at ${w}px: not ready to type in`);
+    await g.tap('.mk-find-back'); await g.waitForTimeout(500);
+    const left = await g.evaluate(() => { const f = document.getElementById('mk-find'), m = document.querySelector('.mk-lens'); return f.className.replace('is-page', '') + document.documentElement.style.overflow + (m ? m.style.opacity : ''); });
+    if (left) say(`${path || 'home'} at ${w}px: left behind after closing: ${left}`); await k.close();
+  }
+  if (!odd) console.log('On a phone it opens from the magnifying glass and closes back into it.'); bad += odd;
 }
 await b.close(); s.close(); process.exit(bad ? 1 : 0);
