@@ -85,3 +85,9 @@
 .mka-rows li > .mka-msg { margin: 0; padding-top: 14px; }
 .mka-msg:empty { display: none; }
 .mka :is(button, a, input):focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; }
+/* The field someone is typing in: its own edge turns dark and 2px, as Google does it, with no ring around it. The padding gives up that 1px, so nothing moves.
+   (The see-through outline only shows in Windows high contrast.) */
+.mka input:not([type="checkbox"]):focus, .mka select:focus { border: 2px solid var(--mk-ink); border-radius: 14px; outline: 2px solid transparent; }
+.mka input:not([type="checkbox"]):focus { padding: 0 15px; }
+.mka select:focus { padding: 0 39px 0 15px; background-position: right 15px center; }
+.mka input[aria-invalid="true"]:focus { border-color: var(--mk-red); }

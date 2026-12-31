@@ -13,7 +13,8 @@ html { scroll-behavior: smooth; }
   background: #fff; color: var(--mk-ink); font: 400 17px/1.4 var(--mk-font); -webkit-appearance: none; appearance: none; }
 .mks-field textarea { min-height: 124px; resize: vertical; }
 .mks-field input[type="text"]:hover, .mks-field textarea:hover { border-color: #8e8e93; }
-.mks-field input[type="text"]:focus-visible, .mks-field textarea:focus-visible { outline: 3px solid var(--mk-green); outline-offset: 2px; border-color: var(--mk-ink); border-radius: 14px; }
+/* The field someone is typing in, as on the account page: a dark 2px edge, no ring. */
+.mks-field input[type="text"]:focus, .mks-field textarea:focus { padding: 13px 15px; border: 2px solid var(--mk-ink); border-radius: 14px; outline: 2px solid transparent; }
 .mks-field [aria-invalid="true"] { border-color: var(--mk-red) !important; }
 .mks-hint { margin: 0; font: 400 16px/1.5 var(--mk-font); color: var(--mk-mute); }
 
