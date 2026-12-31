@@ -26,6 +26,7 @@ const STRIPE = 'https://billing.stripe.com/p/login/00waEX8KCbq39Vua3W7Re00';   /
 const MKC = window.MKC;
 let user = null, me = null, busy = false, link = window.MK_RESET || '';   // link: someone came from the password email
 let proof = window.MK_CONFIRM || '';   // someone came from the "confirm your email" email
+let undo = window.MK_UNDO || '';   // someone came from the email that says their address was changed, to put it back
 
 // ---------- small helpers ----------
 const store = {
@@ -421,6 +422,12 @@ async function onUser(u, why) {
   if (proof) {
     try { await backend.confirm(proof); note = ['Email confirmed.', false]; }
     catch (e) { note = [e.code === codes.expired ? 'That link has expired.' : 'Something went wrong. Try again.', true]; }
+  }
+  if (undo) {
+    try {
+      email.value = await backend.undo(undo); $('pass').hidden = false; $('forgot').hidden = false;
+      note = ['Your email is ' + email.value + ' again. If you didn’t change it, press “Forgot password?” to choose a new password.', false];
+    } catch (e) { note = [e.code === codes.expired ? 'That link has expired.' : 'Something went wrong. Try again.', true]; }
   }
   backend.onUser(onUser);
 })();

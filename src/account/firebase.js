@@ -4,7 +4,7 @@ import {
   initializeAuth, browserLocalPersistence, browserPopupRedirectResolver, connectAuthEmulator,
   GoogleAuthProvider, EmailAuthProvider, signInWithRedirect, reauthenticateWithRedirect, getRedirectResult, reauthenticateWithCredential, getAdditionalUserInfo,
   signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, verifyPasswordResetCode, confirmPasswordReset,
-  sendEmailVerification, applyActionCode, onAuthStateChanged, signOut, deleteUser,
+  sendEmailVerification, checkActionCode, applyActionCode, onAuthStateChanged, signOut, deleteUser,
 } from 'firebase/auth';
 import { getFirestore, connectFirestoreEmulator, doc, collection, getDoc, getDocs, getCount, setDoc, updateDoc, deleteDoc, arrayUnion, arrayRemove, serverTimestamp } from 'firebase/firestore/lite';
 
@@ -107,6 +107,9 @@ const backend = {
     const yes = await this.confirmed();   // a link pressed twice is no error to someone already confirmed
     if (bad && !yes) old(bad);
   },
+  // The link that puts back an email address someone changed. The page has no way to change it, but a thief who knew the password could
+  // ask Firebase directly. This device is signed out, ready for them to choose a new password. Returns the address.
+  async undo(code) { const { data } = await checkActionCode(auth, code).catch(old); await applyActionCode(auth, code).catch(old); await this.signOut(); return data.email; },
   // Have they pressed the link since this page opened?
   async confirmed() { const u = auth.currentUser; if (u && !u.emailVerified) { await u.reload(); if (u.emailVerified) list(); } return !!u && u.emailVerified; },
   async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
