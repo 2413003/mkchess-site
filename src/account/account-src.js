@@ -216,7 +216,7 @@ const justName = (s) => s.replace(/, [^,]*$/, '');
 const touch = matchMedia('(pointer: coarse)');   // a phone: its keyboard covers half the screen
 const why = () => (me && !me.schools ? 'Helps us choose where to run clubs.' : '');
 let finding = null, offered = [], marked = -1;   // the list, once asked for; the schools under the box; which one the arrow keys are on
-const getSchools = () => finding || (finding = fetch(LIST).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((all) => finder(all.schools)).catch((e) => { finding = null; throw e; }));
+const getSchools = () => finding || (finding = fetch('../assets/data/schools.json').then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((all) => finder(all.schools)).catch((e) => { finding = null; throw e; }));
 function openSchool(open) {
   fold(schoolRow, $('school-edit'), open); schoolBox.value = ''; offer([], why()); if (!open) return;
   const mine = me.schools || [], alone = me.who === 'teen';
