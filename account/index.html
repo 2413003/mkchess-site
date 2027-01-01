@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/account.css?v=d19ec262">
+<link rel="stylesheet" href="../assets/css/account.css?v=9495b9a7">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -626,7 +626,7 @@ window.MK_MEMBERS = 'https://script.google.com/macros/s/AKfycbzt7ixSl-1IA9XvnRDt
 </script>
 <script src="../assets/js/sessions.js?v=20261226a" defer></script>
 <link rel="modulepreload" href="../assets/js/account-firebase.js?v=40f8609b">
-<script type="module" src="../assets/js/account.js?v=ee167492"></script>
+<script type="module" src="../assets/js/account.js?v=414dba93"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -840,7 +840,9 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <button type="button" class="mka-link mka-left" id="mka-uniform-resend" hidden>Resend</button>
 <button type="button" class="mka-link mka-left" id="mka-uniform-again" hidden>Ask for another</button>
 <form id="mka-uniform-form" class="mka-top" novalidate hidden>
-<fieldset class="mka-sizes" id="mka-u-size" role="radiogroup"><legend>T-shirt size</legend>
+<fieldset class="mka-sizes" id="mka-u-fit" role="radiogroup"><legend>T-shirt</legend>
+<div><label><input type="radio" name="fit" value="mens"><span>Men’s</span></label><label><input type="radio" name="fit" value="womens"><span>Women’s</span></label></div></fieldset>
+<fieldset class="mka-sizes" id="mka-u-size" role="radiogroup"><legend>Size</legend>
 <div><label><input type="radio" name="size" value="XS"><span>XS</span></label><label><input type="radio" name="size" value="S"><span>S</span></label><label><input type="radio" name="size" value="M"><span>M</span></label><label><input type="radio" name="size" value="L"><span>L</span></label><label><input type="radio" name="size" value="XL"><span>XL</span></label><label><input type="radio" name="size" value="2XL"><span>2XL</span></label><label><input type="radio" name="size" value="3XL"><span>3XL</span></label></div></fieldset>
 <label for="mka-u-name">Name</label><input id="mka-u-name" type="text" maxlength="80" autocomplete="name">
 <label for="mka-u-address">Home address</label><textarea id="mka-u-address" rows="2" maxlength="200" autocomplete="street-address"></textarea>

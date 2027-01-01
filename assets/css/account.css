@@ -17,6 +17,7 @@
 .mka-sizes { min-width: 0; margin: 0 0 16px; padding: 0; border: 0; }
 .mka-sizes legend { padding: 0; margin: 0 0 6px; font: 600 15px/1.4 var(--mk-font); color: var(--mk-ink); }
 .mka-sizes > div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+#mka-u-fit > div { grid-template-columns: 1fr 1fr; }
 .mka .mka-sizes label { position: relative; margin: 0; }
 .mka .mka-sizes input { position: absolute; inset: 0; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .mka-sizes span { display: flex; align-items: center; justify-content: center; height: 52px; border: 1px solid #8a8a8f; border-radius: 14px; font: 600 17px/1 var(--mk-font); }
@@ -70,7 +71,7 @@
 .mka-line time { flex: none; font-size: 15px; }
 .mka-line b { flex: none; font-weight: 600; color: var(--mk-ink); }
 .mka-line + p a, .mka-post + p a { font-weight: 400; }
-.mka-post { white-space: pre-line; }
+.mka-post, #mka-send-sizes { white-space: pre-line; }
 .mka-acts { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .mka-acts .mka-msg { flex-basis: 100%; margin: 8px 0 0; }
 .mka-door .mka-remove { padding: 0; }

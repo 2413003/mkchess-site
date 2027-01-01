@@ -253,16 +253,18 @@ $('contact-remove').addEventListener('click', async () => {
 // For volunteers and staff: a T-shirt size, and the home address to send it to. Those on the volunteer or staff list have a row for it. Anyone
 // else comes by the link Galen gives them, mkchess.co.uk/uniform (uniform/index.html), which opens this page at #uniform: they sign in,
 // and go straight to it. Their email has to be confirmed first, because anyone can type someone else's.
-const kitForm = $('uniform-form'), kitSizes = kitForm.elements.size, kitField = { name: $('u-name'), address: $('u-address'), town: $('u-town'), postcode: $('u-postcode') };
+const kitForm = $('uniform-form'), kitFits = kitForm.elements.fit, kitSizes = kitForm.elements.size, kitField = { name: $('u-name'), address: $('u-address'), town: $('u-town'), postcode: $('u-postcode') };
 let kit = null, called = '';   // what they have saved; the name we know them by
+const FITS = { mens: 'Men’s', womens: 'Women’s' };
+const shirt = (k) => (FITS[k.fit] ? FITS[k.fit] + ' ' : '') + k.size;   // (anyone who saved before there was a choice has no fit)
 function linked() { return location.hash === '#uniform'; }
 const tidyPostcode = (s) => { const m = /^([A-Z]{1,2}\d[A-Z\d]?)(\d[A-Z]{2})$/.exec(s.toUpperCase().replace(/[^A-Z\d]/g, '')); return m ? m[1] + ' ' + m[2] : ''; };
 function drawKit(again) {
   const k = kit || {}, sent = k.sent && !k.postcode && !again;
-  $('uniform-note').textContent = user.confirm ? 'First, open the link we sent to ' + user.email + '.' : sent ? 'We sent your ' + k.size + ' T-shirt on ' + shortDay(k.sent) + '.' : '';
+  $('uniform-note').textContent = user.confirm ? 'First, open the link we sent to ' + user.email + '.' : sent ? shirt(k) + ', sent on ' + shortDay(k.sent) + '.' : '';
   $('uniform-note').hidden = kitForm.hidden = false; $(user.confirm || sent ? 'uniform-form' : 'uniform-note').hidden = true;
   $('uniform-resend').hidden = !user.confirm; $('uniform-again').hidden = user.confirm || !sent;
-  kitForm.reset(); if (k.size) kitSizes.value = k.size;
+  kitForm.reset(); if (k.size) kitSizes.value = k.size; if (k.fit) kitFits.value = k.fit;
   kitField.name.value = (k.name || called).slice(0, 80); kitField.address.value = k.address || ''; kitField.town.value = k.town || (me && me.city) || HOME; kitField.postcode.value = k.postcode || '';
   $('uniform-remove').hidden = !k.postcode;
 }
@@ -283,15 +285,16 @@ const allWell = () => { for (const i of kitForm.querySelectorAll('[aria-invalid]
 kitForm.addEventListener('input', allWell);
 kitForm.addEventListener('submit', async (e) => {
   e.preventDefault(); allWell();
-  const button = kitForm.querySelector('[type=submit]'), k = { size: kitSizes.value, town: tidy(kitField.town.value), postcode: tidyPostcode(kitField.postcode.value), name: tidy(kitField.name.value) };
+  const button = kitForm.querySelector('[type=submit]'), k = { fit: kitFits.value, size: kitSizes.value, town: tidy(kitField.town.value), postcode: tidyPostcode(kitField.postcode.value), name: tidy(kitField.name.value) };
   k.address = kitField.address.value.split('\n').map(tidy).filter(Boolean).join('\n');
-  const bad = (box, text, above = box) => { box.setAttribute('aria-invalid', 'true'); (above === box ? box : kitSizes[0]).focus(); say(text, true, above); };
-  if (!k.size) return bad($('u-size'), 'Choose a size.', $('u-size').lastElementChild);
+  const bad = (box, text) => { const choices = box.querySelector('div'); box.setAttribute('aria-invalid', 'true'); (choices ? choices.querySelector('input') : box).focus(); say(text, true, choices || box); };
+  if (!k.fit) return bad($('u-fit'), 'Choose men’s or women’s.');
+  if (!k.size) return bad($('u-size'), 'Choose a size.');
   if (!k.name) return bad(kitField.name, 'Add your name.');
   if (!k.address) return bad(kitField.address, 'Add your home address.');
   if (!k.town || (isHome(k.town) && k.postcode && !k.postcode.startsWith('MK'))) return bad(kitField.town, 'Check your town or city.');   // it starts as Milton Keynes
   if (!k.postcode) return bad(kitField.postcode, 'Check your postcode.');
-  if (await run(button, async () => { await backend.saveUniform(k); kit = { ...kit, ...k }; store.keep({ uniform: k.size }); })) { drawKit(); say('Saved. We’ll send it to you.', false, button); }
+  if (await run(button, async () => { await backend.saveUniform(k); kit = { ...kit, ...k }; store.keep({ uniform: shirt(k) }); })) { drawKit(); say('Saved. We’ll send it to you.', false, button); }
 });
 $('uniform-remove').addEventListener('click', async () => {
   if (await run($('uniform-remove'), async () => { await backend.dropUniform(); called = kit.name; kit = null; store.keep({ uniform: undefined }); })) { drawKit(); say('Removed.', false, kitForm.querySelector('[type=submit]')); }
@@ -375,11 +378,12 @@ function drawSend() {
   const remove = (k) => button(k, 'Remove', 'mka-remove', (b) => { if (confirm('Remove ' + k.name + '?')) change(b, async () => { await backend.dropUniformOf(k.id); kits = kits.filter((x) => x !== k); }); });
   store.keep({ toSend: n || undefined }); $('v-send').textContent = n || '';
   $('send').querySelector('h1').textContent = (n || 'No') + (n === 1 ? ' uniform' : ' uniforms') + ' to send';
-  $('send-sizes').textContent = SIZES.map((s) => [wait.filter((k) => k.size === s).length, s]).filter(([many]) => many).map((x) => x.join(' × ')).join(', '); $('send-sizes').hidden = !n;
+  const count = (some) => SIZES.map((s) => [some.filter((k) => k.size === s).length, s]).filter(([many]) => many).map((x) => x.join(' × ')).join(', ');
+  $('send-sizes').textContent = [...Object.keys(FITS), undefined].map((f) => [FITS[f], count(wait.filter((k) => k.fit === f))]).filter(([, some]) => some).map(([f, some]) => (f ? f + ': ' : '') + some).join('\n'); $('send-sizes').hidden = !n;
   $('send-copy').hidden = !n; $('send-copy').textContent = n === 1 ? 'Copy address' : 'Copy ' + n + ' addresses';
   $('send-list').replaceChildren(...wait.map((k) => {
     const li = el('li'), top = el('div', 'mka-line'), mail = el('p'), a = el('a', '', k.email), acts = el('div', 'mka-acts'); a.href = 'mailto:' + k.email; mail.append(a);
-    top.append(el('h2', '', k.name), el('b', '', k.size)); li.append(top, el('p', 'mka-post', post(k)), mail);
+    top.append(el('h2', '', k.name), el('b', '', shirt(k))); li.append(top, el('p', 'mka-post', post(k)), mail);
     if (k.sent) li.append(el('p', '', 'Had one on ' + shortDay(k.sent)));
     if (dropping) acts.append(remove(k));
     else {
@@ -389,13 +393,13 @@ function drawSend() {
     li.append(acts); return li;
   }));
   $('send-done').hidden = !sent.length;
-  $('send-sent').replaceChildren(...sent.map((k) => { const li = el('li'), top = el('div', 'mka-line'); top.append(el('h2', '', k.name), el('time', '', k.size + ' · ' + shortDay(k.sent))); li.append(top); if (dropping) li.append(remove(k)); return li; }));
+  $('send-sent').replaceChildren(...sent.map((k) => { const li = el('li'), top = el('div', 'mka-line'); top.append(el('h2', '', k.name), el('time', '', shirt(k) + ' · ' + shortDay(k.sent))); li.append(top); if (dropping) li.append(remove(k)); return li; }));
   $('send-share').className = n ? 'mka-link' : 'mka-btn mka-primary mka-top';
   $('send-edit').hidden = !kits.length; $('send-edit').textContent = dropping ? 'Done' : 'Remove someone';
 }
 $('send-open').addEventListener('click', () => run($('send-open'), async () => { kits = await backend.uniforms(); dropping = false; drawSend(); history.pushState('send', ''); show('send', true); }));
 $('send-edit').addEventListener('click', () => { dropping = !dropping; drawSend(); });
-$('send-copy').addEventListener('click', () => run($('send-copy'), async () => { await navigator.clipboard.writeText(kits.filter((k) => k.postcode).map((k) => [k.name, post(k), 'Size ' + k.size].join('\n')).join('\n\n')); $('send-copy').textContent = 'Copied'; }));
+$('send-copy').addEventListener('click', () => run($('send-copy'), async () => { await navigator.clipboard.writeText(kits.filter((k) => k.postcode).map((k) => [k.name, post(k), 'T-shirt: ' + shirt(k)].join('\n')).join('\n\n')); $('send-copy').textContent = 'Copied'; }));
 $('send-share').addEventListener('click', async () => {   // the phone's share sheet or, where there is none, a copy of the link
   const url = location.origin + '/uniform', words = (t) => { $('send-share').textContent = t; };
   try { if (navigator.share) return await navigator.share({ url }); } catch (e) { if (e.name === 'AbortError') return; }   // they closed it
@@ -492,7 +496,7 @@ function extras() {
   const role = backend.role();
   add('staff', role.then(Boolean)); add('owner', role.then((r) => r === 'owner')); add('accounts', role.then((r) => (r === 'owner' ? backend.howMany() : 0)));
   add('toSend', role.then((r) => (r === 'owner' ? backend.toSend() : 0)));
-  add('uniform', backend.uniform().then((k) => k && (k.postcode ? k.size : 'Sent')));
+  add('uniform', backend.uniform().then((k) => k && (k.postcode ? shirt(k) : 'Sent')));
   add('plan', backend.plan());
   backend.volunteer().then((v) => { if (user && user.email === u.email) { helped = v ? v.sessions : []; store.keep({ helped: v ? helped.length : undefined }); if (me) draw(); } }, () => {});
 }

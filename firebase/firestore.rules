@@ -82,25 +82,27 @@ service cloud.firestore {
       allow read, delete: if staff();
       allow create, update: if staff() && valid();
     }
-    // Uniform: a T-shirt size, and the home address to send it to. Each person keeps their own, once their address (email) is proved to
-    // be theirs. Only the site's owner can see anyone else's: session staff can't. The one change he can make is to mark a uniform as
-    // sent, and that has to take the home address away in the same go. Nobody else can say that one was sent.
+    // Uniform: a T-shirt size (fit: men's or women's), and the home address to send it to. Each person keeps their own, once their
+    // address (email) is proved to be theirs. Only the site's owner can see anyone else's: session staff can't. The one change he can
+    // make is to mark a uniform as sent, and that has to take the home address away in the same go. Nobody else can say that one was sent.
     match /uniform/{uid} {
       function mine() { return owner() && request.auth.uid == uid; }
       function text(v, most) { return v is string && v.size() > 0 && v.size() <= most; }
       function valid() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['email', 'name', 'size', 'address', 'town', 'postcode', 'sent', 'updated'])
+        return d.keys().hasOnly(['email', 'name', 'fit', 'size', 'address', 'town', 'postcode', 'sent', 'updated'])
           && d.keys().hasAll(['email', 'name', 'size', 'address', 'town', 'postcode', 'updated'])
           && d.email == request.auth.token.email && d.size in ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']
+          && d.get('fit', 'mens') in ['mens', 'womens']
           && text(d.name, 80) && text(d.address, 200) && text(d.town, 60)
           && d.postcode is string && d.postcode.matches('[A-Z]{1,2}[0-9][A-Z0-9]? [0-9][A-Z]{2}')
           && d.updated == request.time;
       }
       function markedSent() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['email', 'name', 'size', 'sent', 'updated'])
+        return d.keys().hasOnly(['email', 'name', 'fit', 'size', 'sent', 'updated'])
           && d.email == resource.data.email && d.name == resource.data.name && d.size == resource.data.size
+          && d.get('fit', '') == resource.data.get('fit', '')
           && d.sent == request.time && d.updated == request.time;
       }
       allow get, delete: if mine();
