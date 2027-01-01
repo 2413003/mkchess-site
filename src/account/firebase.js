@@ -52,6 +52,8 @@ async function proved() {
   return u;
 }
 const plain = (s) => { const { updated, ...d } = s.data(); if (d.sent) d.sent = d.sent.toDate(); return d; };
+// What someone has said about who is coming. A parent used to type in one school: records from before 1 January 2027 have that, until they next change something.
+const told = (s) => { const { school, ...d } = plain(s); return school && !d.schools ? { ...d, schools: [school] } : d; };
 // The site's owner can see everyone with an account. A page can't ask Firebase for that list, so each person's own page puts them on it
 // as they sign in, and puts it right if anything has changed: address, whether it is confirmed, and the name Google gave us.
 let listed = Promise.resolve();
@@ -114,7 +116,7 @@ const backend = {
   async undo(code) { const { data } = await checkActionCode(auth, code).catch(old); await applyActionCode(auth, code).catch(old); await this.signOut(); return data.email; },
   // Have they pressed the link since this page opened?
   async confirmed() { const u = auth.currentUser; if (u && !u.emailVerified) { await u.reload(); if (u.emailVerified) list(); } return !!u && u.emailVerified; },
-  async load() { const d = (await getDoc(mine())).data(); return d ? { who: d.who, city: d.city, ...(d.school ? { school: d.school } : {}) } : null; },
+  async load() { const s = await getDoc(mine()); return s.exists() ? told(s) : null; },
   async save(me) { await setDoc(mine(), { ...me, updated: serverTimestamp() }); },
   signOut() { left(true); return signOut(auth); },
   // Firebase only deletes an account just after a sign-in, so that is asked for first and nothing is ever half deleted.
@@ -140,7 +142,7 @@ const backend = {
   // For the owner: how many accounts there are, and everyone's, newest first, with what they have said about who is coming.
   async howMany() { await listed; return (await getCount(collection(db, 'accounts'))).data().count; },
   async accounts() {
-    const [all, people] = await Promise.all(['accounts', 'people'].map((c) => getDocs(collection(db, c)))), said = new Map(people.docs.map((s) => [s.id, plain(s)]));
+    const [all, people] = await Promise.all(['accounts', 'people'].map((c) => getDocs(collection(db, c)))), said = new Map(people.docs.map((s) => [s.id, told(s)]));
     return all.docs.map((s) => ({ ...said.get(s.id), ...plain(s), joined: s.data().joined.toDate() })).sort((a, b) => b.joined - a.joined);
   },
   async contacts() { return (await getDocs(collection(db, 'contacts'))).docs.map(plain); },

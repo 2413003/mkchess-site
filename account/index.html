@@ -13,7 +13,7 @@
 <link rel="preload" href="../assets/f/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/mk.css?v=2a0263a5">
 <link rel="stylesheet" href="../assets/css/session.css?v=d358bf77">
-<link rel="stylesheet" href="../assets/css/account.css?v=9495b9a7">
+<link rel="stylesheet" href="../assets/css/account.css?v=889bfdd3">
 <style id="mk-hf">
 /* The site's header and footer on every page except the home page.
    Written by tools/make-header-footer.mjs from the home page's own rules. Do not edit: change the home page, then run the tool.
@@ -625,8 +625,8 @@ window.MK_FIREBASE = { apiKey: 'AIzaSyDOgo00LWg1eTpWk-X3MLeaq2dZIxe3G3Y', authDo
 window.MK_MEMBERS = 'https://script.google.com/macros/s/AKfycbzt7ixSl-1IA9XvnRDt2pP4B7WkaVbb98yaEETpdEgeUKDe2yeLcMD7UrBlrQ6yCCHAcQ/exec';
 </script>
 <script src="../assets/js/sessions.js?v=20261226a" defer></script>
-<link rel="modulepreload" href="../assets/js/account-firebase.js?v=40f8609b">
-<script type="module" src="../assets/js/account.js?v=414dba93"></script>
+<link rel="modulepreload" href="../assets/js/account-firebase.js?v=d3540af5">
+<script type="module" src="../assets/js/account.js?v=eb7f2932"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-0M2KYCHMVW');(function(){try{if(localStorage.getItem('mk-analytics-off')==='1')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-0M2KYCHMVW';document.head.appendChild(s)})();</script>
 </head>
 <body class="mkp">
@@ -795,8 +795,14 @@ if (!known) document.getElementById('mka-in').hidden = false; else if (away) doc
 <label for="mka-c-other-phone">Their mobile</label><input id="mka-c-other-phone" type="tel" maxlength="20" autocomplete="off">
 <button type="submit" class="mka-btn mka-primary">Save</button>
 <button type="button" class="mka-link" id="mka-contact-remove" hidden>Remove</button></form></li>
-<li id="mka-school" hidden><button type="button" class="mka-row" data-edit="school" aria-expanded="false"><span>Children’s school</span><b id="mka-v-school"></b></button>
-<form class="mka-edit" data-field="school" hidden><label for="mka-f-school">Helps us choose where to run clubs.</label><input id="mka-f-school" type="text" maxlength="80" autocomplete="off"><button type="submit" class="mka-btn mka-primary">Save</button></form></li>
+<li id="mka-school" hidden><button type="button" class="mka-row" id="mka-school-open" aria-expanded="false"><span><span id="mka-l-school"></span><span id="mka-v-schools"></span></span><b id="mka-v-school"></b></button>
+<div class="mka-edit" id="mka-school-edit" hidden>
+<ul class="mka-mine" id="mka-school-mine"></ul>
+<input id="mka-school-find" type="search" role="combobox" aria-label="Search for a school" aria-expanded="false" aria-autocomplete="list" aria-controls="mka-school-list" aria-describedby="mka-school-note" maxlength="100" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="search">
+<ul class="mka-found" id="mka-school-list" role="listbox" aria-label="Schools" hidden></ul>
+<p id="mka-school-note"></p>
+<p class="mka-sr" id="mka-school-said" role="status"></p>
+</div></li>
 <li><a class="mka-row" id="mka-membership" href="../#membership"><span>Membership</span><b id="mka-v-plan"></b></a></li>
 <li id="mka-help" hidden><button type="button" class="mka-row" id="mka-help-open" aria-expanded="false"><span>Volunteering</span><b id="mka-v-help"></b></button>
 <ul class="mka-dates" id="mka-help-list" hidden></ul></li>

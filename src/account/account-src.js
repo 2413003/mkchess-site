@@ -2,8 +2,8 @@
   The account page (account/): sign in, say who is coming, see the sessions that suit.
 
   What is kept
-    In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if a parent
-    chooses to add it, their children's school. If they add an emergency contact (contacts/<their id>): their
+    In Firebase, one record per person (people/<their id>): who is coming, town or city, and, if someone under 18 or a parent
+    chooses to add it, their school or their children's. Only they and the owner can read it. If they add an emergency contact (contacts/<their id>): their
     children's names, and a name and number for them and another adult. Only they and session staff can read it.
     If they press a switch under Notifications (reminders/<their id>): their email address, and on or off for each.
     Only they and session staff can read it.
@@ -20,6 +20,7 @@
 */
 import { backend } from 'backend';
 import { codes } from './codes.js';
+import { finder, letters } from './schools.js';
 
 const $ = (id) => document.getElementById('mka-' + id);
 const HOME = 'Milton Keynes';
@@ -140,8 +141,8 @@ document.addEventListener('visibilitychange', async () => {
 // ---------- who's coming ----------
 for (const b of document.querySelectorAll('[data-who]')) b.addEventListener('click', async () => {
   const next = { who: b.dataset.who, city: (me && me.city) || HOME };
-  if (me && me.school && hasChildren(next)) next.school = me.school;
-  if (await save(b, next)) { show('you', true); draw(); }
+  const kept = ((me && me.schools) || []).slice(0, SCHOOLS[next.who]); if (kept.length) next.schools = kept;
+  if (await save(b, next)) { openSchool(false); show('you', true); draw(); }
 });
 async function save(button, next) {
   return run(button, async () => {
@@ -149,7 +150,7 @@ async function save(button, next) {
     await backend.save(next); me = next; remember();
   });
 }
-const remember = () => store.keep({ who: me.who, city: me.city, school: me.school || '' });
+const remember = () => store.keep({ who: me.who, city: me.city, schools: me.schools, school: undefined });
 $('edit-who').addEventListener('click', () => {
   for (const b of document.querySelectorAll('[data-who]')) b.setAttribute('aria-pressed', String(b.dataset.who === me.who));
   show('who', true);
@@ -176,9 +177,10 @@ function draw() {
   $('v-confirm').textContent = 'Open the link we sent to ' + (user ? user.email : '');
   $('v-who').textContent = WHO[me.who];
   $('v-city').textContent = me.city;
-  $('v-school').textContent = me.school || 'Add';
-  const more = store.me();
-  $('school').hidden = $('contact').hidden = !hasChildren(me);
+  const more = store.me(), schools = me.schools || [];
+  $('school').hidden = !SCHOOLS[me.who]; $('contact').hidden = !hasChildren(me);
+  $('l-school').textContent = me.who === 'teen' ? 'School' : schools.length > 1 ? 'Children’s schools' : 'Children’s school';
+  $('v-schools').replaceChildren(...schools.map((s) => el('small', '', justName(s)))); $('v-school').textContent = schools.length ? '' : 'Add';
   $('v-contact').textContent = more.contact ? 'Added' : 'Add';
   for (const name of Object.values(SWITCHES)) $(name).checked = !!more[name];
   $('staff').hidden = !more.staff;
@@ -200,10 +202,82 @@ for (const b of document.querySelectorAll('[data-edit]')) {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const next = { ...me }, v = tidy(input.value);
-    if (v) next[field] = field === 'city' && isHome(v) ? HOME : v; else if (field === 'school') delete next.school; else next.city = HOME;
+    next[field] = !v || isHome(v) ? HOME : v;
     if (await save(form.querySelector('button'), next)) { fold(b, form, false); draw(); b.focus(); }
   });
 }
+
+// ---------- school ----------
+// Someone under 18 has one, a parent can have several. They choose from every school within 30 miles (schools.js), which arrives when they open
+// the row and is searched on their own device. One that isn't there can be added as they typed it. What is kept is "Loughton School, Milton Keynes".
+const SCHOOLS = { adult: 0, teen: 1, parent: 5, both: 5 };   // the most each can have (as in firebase/firestore.rules)
+const schoolRow = $('school-open'), schoolBox = $('school-find'), schoolList = $('school-list');
+const justName = (s) => s.replace(/, [^,]*$/, '');
+const touch = matchMedia('(pointer: coarse)');   // a phone: its keyboard covers half the screen
+const why = () => (me && !me.schools ? 'Helps us choose where to run clubs.' : '');
+let finding = null, offered = [], marked = -1;   // the list, once asked for; the schools under the box; which one the arrow keys are on
+const getSchools = () => finding || (finding = fetch(LIST).then((r) => { if (!r.ok) throw new Error(); return r.json(); }).then((all) => finder(all.schools)).catch((e) => { finding = null; throw e; }));
+function openSchool(open) {
+  fold(schoolRow, $('school-edit'), open); schoolBox.value = ''; offer([], why()); if (!open) return;
+  const mine = me.schools || [], alone = me.who === 'teen';
+  $('school-mine').replaceChildren(...mine.map((s) => {
+    const li = el('li'), name = el('span', '', justName(s)), b = el('button', 'mka-remove', 'Remove'); b.type = 'button'; b.setAttribute('aria-label', 'Remove ' + justName(s));
+    if (s !== justName(s)) name.append(el('small', '', s.slice(justName(s).length + 2)));
+    b.addEventListener('click', () => keepSchools(mine.filter((x) => x !== s), $('school-mine'))); li.append(name, b); return li;
+  }));
+  schoolBox.hidden = !alone && mine.length >= SCHOOLS[me.who];
+  schoolBox.placeholder = !mine.length ? 'Search by name or area' : alone ? 'Change school' : 'Add another school';
+  getSchools().catch(() => {});
+  if (touch.matches || innerHeight - schoolRow.getBoundingClientRect().bottom < 380) $('school').scrollIntoView();   // to the top, for room under it
+  if (!schoolBox.hidden) schoolBox.focus({ preventScroll: true });
+}
+async function keepSchools(schools, above) {   // above: where to say so, if it doesn't save
+  const { schools: was, ...next } = me; if (schools.length) next.schools = schools;
+  if (!await save(above, next)) return schoolBox.focus({ preventScroll: true });
+  openSchool(false); draw(); $('school').scrollIntoView({ block: 'nearest' }); schoolRow.focus({ preventScroll: true, focusVisible: !touch.matches });
+}
+const pick = (s) => { const mine = me.schools || []; keepSchools(me.who === 'teen' ? [s] : [...mine.filter((x) => x !== s), s], schoolList); };   // (under the box, where they are looking)
+function mark(i) {
+  const was = schoolList.children[marked], now = schoolList.children[i]; marked = i;
+  if (was) was.setAttribute('aria-selected', 'false');
+  if (now) { now.setAttribute('aria-selected', 'true'); now.scrollIntoView({ block: 'nearest' }); schoolBox.setAttribute('aria-activedescendant', now.id); } else schoolBox.removeAttribute('aria-activedescendant');
+}
+// rows: [what to keep, its name, where it is, the words typed], and for what they typed themselves just the first two
+function offer(rows, note = '') {
+  offered = rows.map((r) => r[0]); mark(-1);
+  const found = rows.filter((r) => r[2] !== undefined).length;
+  schoolList.replaceChildren(...rows.map(([s, name, where, hit], i) => {
+    const li = el('li'); li.id = 'mka-s' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', 'false');
+    if (where === undefined) li.className = 'mka-new';
+    for (const part of name.split(/([A-Za-z0-9\u00c0-\u024f'’]+)/)) { const n = hit ? letters(part, hit) : 0; if (n) li.append(el('i', '', part.slice(0, n))); li.append(part.slice(n)); }
+    li.normalize();   // or a screen reader loses the spaces
+    if (where) li.append(el('small', '', where));
+    li.addEventListener('click', () => pick(s)); return li;
+  }));
+  schoolList.hidden = !rows.length; $('school-note').textContent = note; schoolBox.setAttribute('aria-expanded', String(!!rows.length));
+  $('school-said').textContent = !schoolBox.value.trim() ? '' : found ? found + (found === 1 ? ' school' : ' schools') : 'No match';   // for screen readers
+}
+async function search() {
+  const typed = tidy(schoolBox.value); let find = null;
+  try { find = await getSchools(); if (at === 'you') say(''); } catch (e) { say(typed ? 'Couldn’t load the schools. Check your connection.' : '', true, schoolList); }
+  if (!me || typed !== tidy(schoolBox.value)) return;   // they typed more while it loaded, or signed out
+  const { rows, more, sure } = find ? find(typed, me.city) : { rows: [] }, both = (...s) => s.filter(Boolean).join(', ');
+  const out = rows.map(({ school: s, hit }) => [both(s.name, s.town), s.name, both(s.area, s.town), hit]);
+  const own = typed === typed.toLowerCase() ? typed.replace(/(^|[ -])[a-z]/g, (c) => c.toUpperCase()) : typed;
+  if (typed.length > 2 && !sure) out.push([own, 'Add “' + own + '”']);
+  offer(out, !typed ? why() : more ? 'Keep typing to see more.' : out.length ? '' : 'No match.');
+  if (typed && touch.matches && schoolBox.getBoundingClientRect().top > 80) schoolBox.scrollIntoView();   // there are schools chosen above it
+}
+schoolRow.addEventListener('click', () => openSchool($('school-edit').hidden));
+schoolBox.addEventListener('input', search);
+schoolList.addEventListener('mousedown', (e) => e.preventDefault());   // the keyboard stays up until they have chosen
+schoolBox.addEventListener('keydown', (e) => {
+  const n = offered.length;
+  if (e.key === 'ArrowDown' && n) { e.preventDefault(); mark(marked + 1 < n ? marked + 1 : 0); }
+  else if (e.key === 'ArrowUp' && n) { e.preventDefault(); mark(marked > 0 ? marked - 1 : n - 1); }
+  else if (e.key === 'Enter') { e.preventDefault(); if (offered[marked]) pick(offered[marked]); else if (touch.matches) schoolBox.blur(); else if (n) mark(0); }   // on a phone: the keyboard goes, and more of the list shows
+  else if (e.key === 'Escape') { if (schoolBox.value) { schoolBox.value = ''; offer([], why()); } else { openSchool(false); schoolRow.focus(); } }
+});
 
 // ---------- notifications ----------
 // Two switches. Each saves on its own, moves at once, and is put back if it didn't save.
@@ -344,10 +418,11 @@ $('mail-copy').addEventListener('click', () => run($('mail-copy'), async () => {
 let everyone = [];
 const COMING = { adult: 'Adult', teen: 'Under 18', parent: 'Children', both: 'Adult and children' };
 const shortDay = (d) => d.getDate() + ' ' + MKC.MONTHS[d.getMonth()].slice(0, 3) + (d.getFullYear() === new Date().getFullYear() ? '' : ' ' + d.getFullYear());
-const about = (a) => [COMING[a.who], a.school, a.city && !isHome(a.city) && a.city, !a.confirmed && 'Email not confirmed'].filter(Boolean).join(' · ');
+const flat = (s) => s.toLowerCase().replace(/’/g, "'");
+const about = (a) => [COMING[a.who], ...(a.schools || []).map((s) => s.replace(/, Milton Keynes$/, '')), a.city && !isHome(a.city) && a.city, !a.confirmed && 'Email not confirmed'].filter(Boolean).join(' · ');
 function drawAll() {
-  const find = $('all-find').value.trim().toLowerCase();
-  const rows = everyone.filter((a) => [a.name, a.email, about(a)].join(' ').toLowerCase().includes(find)).map((a) => {
+  const find = flat($('all-find').value.trim());
+  const rows = everyone.filter((a) => flat([a.name, a.email, about(a)].join(' ')).includes(find)).map((a) => {
     const li = el('li'), top = el('div', 'mka-line'), mail = el('a', '', a.email), more = about(a); mail.href = 'mailto:' + a.email;
     const name = el('h2', '', a.name); if (!a.name) name.append(mail);
     top.append(name, el('time', '', shortDay(a.joined))); li.append(top);
@@ -482,7 +557,7 @@ if (came === 'uniform' && !linked()) history.replaceState(null, '', '#uniform');
 if (link) show('new');
 else if (came) { if (came === 'delete') $('wait').querySelector('h1').textContent = 'Deleting your account…'; show('wait'); }
 else if (last) {
-  me = { who: last, city: seen.city || HOME, ...(seen.school ? { school: seen.school } : {}) };
+  me = { who: last, city: seen.city || HOME, ...(seen.schools ? { schools: seen.schools } : {}) };
   if (seen.email) user = { email: seen.email, password: seen.password, confirm: seen.confirm };
   if (!linked()) show('you'); draw();
 } else if (!seen.email) show('in');
@@ -504,12 +579,12 @@ async function onUser(u, why) {
   user = u;
   if (why) note = [MESSAGES[why], true];
   if (link) { if (!checked) { checked = true; backend.resetFor(link).then((address) => { $('new-email').value = address; }, (e) => { if (e.code === codes.expired) oldLink(); }); } return; }
-  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); kitForm.reset(); kit = null; called = ''; helped = []; pressed = {}; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
+  if (!u) { me = null; store.keep(null); password.value = ''; fold($('contact-open'), contactForm, false); contactForm.reset(); openSchool(false); kitForm.reset(); kit = null; called = ''; helped = []; pressed = {}; fold($('help-open'), $('help-list'), false); $('help-list').replaceChildren(); forget(); show('in'); if (note) { say(...note, $('google')); note = null; } return; }
   store.keep({ email: u.email, password: u.password, confirm: u.confirm || undefined, letter: undefined, photo: undefined, from: undefined });   // the last three: from when the header showed a photo
   try { me = await backend.load(); }
   catch (e) { if (linked()) { show('uniform'); openKit(); return; } if (me) { draw(); return; } show('who'); say('Couldn’t load your details. Check your connection and reload.', true, document.querySelector('.mka-choices')); return; }
   extras();
-  if (!me) { store.keep({ who: '', city: '', school: '' }); if (!linked()) { show('who', true); return; } }
+  if (!me) { store.keep({ who: '', city: '', schools: undefined }); if (!linked()) { show('who', true); return; } }
   else remember();
   if (linked()) { if (me) draw(); if (at !== 'uniform') show('uniform', true); await openKit(); if (note) { say(...note, $('uniform-note')); note = null; } return; }
   if ($('who').hidden || !last) show('you');

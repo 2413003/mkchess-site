@@ -5,12 +5,15 @@ service cloud.firestore {
     // One record per person. Only they can change or delete it, and it can only hold these details. The site's owner can read them all.
     match /people/{uid} {
       function mine() { return owner() && request.auth.uid == uid; }
+      function school(all, n) { return all.size() <= n || (all[n] is string && all[n].size() > 0 && all[n].size() <= 120); }
       function valid() {
         let d = request.resource.data;
-        return d.keys().hasOnly(['who', 'city', 'school', 'updated'])
+        return d.keys().hasOnly(['who', 'city', 'schools', 'school', 'updated'])
           && d.keys().hasAll(['who', 'city', 'updated'])
           && d.who in ['adult', 'teen', 'parent', 'both']
           && d.city is string && d.city.size() > 0 && d.city.size() <= 60
+          && (!('schools' in d) || (d.who != 'adult' && d.schools is list && d.schools.size() > 0 && d.schools.size() <= (d.who == 'teen' ? 1 : 5)
+            && school(d.schools, 0) && school(d.schools, 1) && school(d.schools, 2) && school(d.schools, 3) && school(d.schools, 4)))
           && (!('school' in d) || (d.who in ['parent', 'both'] && d.school is string && d.school.size() > 0 && d.school.size() <= 80))
           && d.updated == request.time;
       }
